@@ -1,0 +1,2315 @@
+TEST123<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학날개 개념노트 중등</title>
+<meta name="claude:search" content="중학교 1~3학년 수학 개념노트 앱. 학년과 단원을 고르면 핵심 정리, 개념 카드와 확인 퀴즈, 백지 테스트로 공부해요. 함수 그래프를 슬라이더로 움직여 볼 수 있고 백지 테스트지를 인쇄할 수 있어요. 개념 정리 노트, 플래시카드 학습 앱과 비슷해요.">
+<meta name="theme-color" content="#3b82f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2a44; --muted:#6b7591; --line:#e4e8f1; --bg:#f6f7fb; --card:#fff;
+  --red:#e2231a; --blue:#2350c8; --accent:#3b82f6; --hl:#fff2a8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+header.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+header.top .logo{font-family:Jua;font-size:22px;letter-spacing:-.5px}
+header.top .logo small{display:block;font-family:"Gowun Dodum";font-size:12px;color:var(--muted);letter-spacing:0}
+.back{border:0;background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1,h2,h3{font-family:Jua;font-weight:400;margin:0}
+/* home */
+.units{display:grid;gap:12px}
+.unit{display:flex;align-items:center;gap:14px;background:#fff;border:0;border-radius:18px;padding:16px;text-align:left;box-shadow:0 2px 8px rgba(30,40,80,.06);border-left:7px solid var(--c)}
+.unit .em{font-size:34px}
+.unit .g{font-size:13px;color:var(--muted)}
+.unit h2{font-size:22px;margin-top:2px}
+.unit .p{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.howto{margin-top:18px;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.7;color:#3b4560}
+.howto b{font-family:Jua;font-weight:400;color:var(--ink)}
+/* unit header + tabs */
+.uhead{background:var(--c);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.uhead .g{opacity:.9;font-size:13px}
+.uhead h1{font-size:25px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e9ecf4;padding:5px;border-radius:14px;margin-bottom:14px;position:sticky;top:6px;z-index:5}
+.tabs button{border:0;background:transparent;padding:10px 4px;border-radius:10px;font-family:Jua;font-size:15.5px;color:#56607a}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tabs button span{display:block;font-family:"Gowun Dodum";font-size:11px;opacity:.75}
+/* concept cards */
+.dots{display:flex;gap:5px;justify-content:center;margin:2px 0 10px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:#cfd5e4}
+.dots i.on{background:var(--c);width:20px;border-radius:5px}
+.card{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 2px 10px rgba(30,40,80,.06)}
+.card .tag{display:inline-block;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);font-family:Jua;padding:3px 10px;border-radius:20px;font-size:14px}
+.card h2{font-size:23px;margin:8px 0 10px}
+.card p{margin:8px 0;font-size:16.5px;line-height:1.65}
+.card p.big{font-size:19px;font-family:Jua;line-height:1.55}
+.card p.sub{font-size:14.5px;color:var(--muted)}
+.card p.eq{font-size:19px;background:#f4f6fb;border-radius:12px;padding:10px 12px;text-align:center;letter-spacing:.3px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
+.rule{background:#f4f6fb;border-radius:12px;padding:10px 12px;margin:7px 0;font-size:16.5px}
+.rule span{color:var(--muted);font-size:13px}
+.widget{margin:14px 0 4px;background:#fbfcff;border:1.5px dashed #d6dcea;border-radius:16px;padding:12px}
+.wtitle{font-family:Jua;font-size:14px;color:var(--muted);margin-bottom:8px}
+.quiz{margin-top:14px;border-top:2px dotted var(--line);padding-top:12px}
+.quiz .qh{font-family:Jua;font-size:17px;margin-bottom:8px}
+.quiz .qh::before{content:"Q. ";color:var(--c)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;min-height:48px}
+.opts button.ok{border-color:#22a35a;background:#eafaf0}
+.opts button.no{border-color:var(--red);background:#fff0ef}
+.opts.shape button{padding:6px}
+.opts.shape svg{width:100%;height:auto;max-width:120px}
+.why{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:12px;display:none}
+.why.show{display:block}
+.why.ok{background:#eafaf0}.why.no{background:#fff0ef}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{flex:1;border:0;border-radius:14px;padding:14px;font-family:Jua;font-size:17px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.nav button.pri{background:var(--c);color:#fff}
+.nav button:disabled{opacity:.4}
+/* widgets */
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.btnrow button{border:1.5px solid #d6dcea;background:#fff;border-radius:10px;padding:8px 10px;font-size:14.5px}
+.btnrow button.reset{color:var(--muted)}
+.lab svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;touch-action:manipulation}
+.lab .mover{transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.numin{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px}
+.numin input{width:70px;font-size:18px;padding:6px 8px;border:1.5px solid #d6dcea;border-radius:10px;text-align:center;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{min-width:38px;text-align:center;padding:6px 9px;border-radius:10px;background:#eef1f8;font-size:16px}
+.chip.c{background:var(--c);color:#fff}
+.chip.max{outline:3px solid var(--red);outline-offset:1px}
+.pairs{font-size:15px;line-height:1.8;text-align:center;margin-top:8px;color:#3b4560}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px}
+.board div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:6px;background:#eef1f8;position:relative}
+.board div.a{background:#cfe0ff}
+.board div.b{background:#ffe1b8}
+.board div.ab{background:var(--c);color:#fff;font-weight:700}
+.board div.lcm{outline:3px solid var(--red)}
+.legend{display:flex;gap:10px;justify-content:center;font-size:13px;margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+.ladder{font-family:"Gowun Dodum";font-size:20px;margin:10px auto 0;width:max-content}
+.ladder .row{display:flex;align-items:stretch}
+.ladder .dv{width:44px;text-align:right;padding-right:6px;color:var(--red);font-weight:700}
+.ladder .nums{border-left:2.5px solid #333;border-bottom:2.5px solid #333;padding:2px 10px;display:flex;gap:24px;min-width:110px}
+.ladder .last .nums{border:0}
+.ladder .nums span{width:34px;text-align:center}
+.ladder .last .nums span{color:var(--blue);font-weight:700}
+.result{text-align:center;margin-top:10px;font-size:16px;line-height:1.7}
+.result b{color:var(--red)}
+.fig svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+.fig .piece{transition:transform .8s ease, opacity .6s}
+.slider{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0}
+.slider input{flex:1}
+/* summary */
+.sumtools{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.sumtools p{margin:0;font-size:13.5px;color:var(--muted)}
+.toggle{border:0;border-radius:20px;padding:9px 14px;background:#fff;font-family:Jua;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.08);white-space:nowrap}
+.toggle.on{background:var(--ink);color:#fff}
+.boxes{display:grid;gap:10px}
+.box{background:#fff;border:2.5px solid var(--ink);border-radius:6px;padding:12px 14px 13px;position:relative}
+.box h3{font-size:16px;color:var(--c);margin-bottom:4px}
+.box .t{font-size:17px;line-height:1.7}
+.box .t b.k{font-weight:700;border-radius:4px;transition:all .2s}
+.hide .box .t b.k{background:#ffe9a6;color:transparent;user-select:none;cursor:pointer}
+.hide .box .t b.k.shown{background:transparent;color:var(--red)}
+/* test */
+.panel{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(30,40,80,.06);margin-bottom:12px}
+.panel h3{font-size:18px;margin-bottom:8px}
+.qlist{margin:0;padding-left:0;list-style:none;counter-reset:q}
+.qlist li{counter-increment:q;padding:9px 0 9px 36px;border-bottom:1px dashed var(--line);position:relative;font-size:15.5px;line-height:1.55}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-family:Jua;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qlist li .ans{display:none;color:var(--red);font-family:"Nanum Pen Script";font-size:21px;line-height:1.2;margin-top:2px}
+.qlist.showans li .ans{display:block}
+.steps{font-size:14.5px;line-height:1.75;color:#3b4560;margin:0;padding-left:20px}
+.field{display:flex;gap:8px;align-items:center;margin:10px 0}
+.field input[type=text]{flex:1;font-size:16px;padding:10px 12px;border:1.5px solid #d6dcea;border-radius:12px;font-family:inherit}
+.upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #b9c3da;border-radius:16px;padding:22px 10px;text-align:center;background:#fafbff;font-size:15px;color:#56607a;cursor:pointer}
+.upload b{font-family:Jua;font-weight:400;font-size:18px;color:var(--ink)}
+.upload input{display:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs div{position:relative}
+.thumbs img{width:76px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#333;color:#fff;font-size:14px;line-height:24px;padding:0}
+.bigbtn{width:100%;border:0;border-radius:16px;padding:16px;font-family:Jua;font-size:19px;background:var(--red);color:#fff;margin-top:12px;box-shadow:0 3px 10px rgba(226,35,26,.25)}
+.bigbtn:disabled{opacity:.45}
+.ghost{width:100%;border:1.5px solid #d6dcea;border-radius:14px;padding:12px;font-family:Jua;font-size:16px;background:#fff;margin-top:8px}
+.status{margin-top:12px;font-size:15px;text-align:center;color:var(--muted);line-height:1.6}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #f3c7c4;border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.scorebar{display:flex;align-items:center;gap:14px}
+.score{font-family:"Nanum Pen Script";color:var(--red);font-size:58px;line-height:1;border:3px solid var(--red);border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);flex:none}
+.score small{font-size:28px}
+.scorebar .sm{font-size:15.5px;line-height:1.6}
+.scorebar .cnt{font-size:13px;color:var(--muted);margin-top:4px}
+canvas.marked{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin-top:10px;background:#fff}
+.note{background:#fffdf6;background-image:repeating-linear-gradient(transparent,transparent 33px,#dfe6f2 33px,#dfe6f2 34px);border-radius:14px;padding:12px 14px 6px 46px;position:relative;border:1px solid #efe7cf}
+.note::before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #f3b3ae}
+.ni{padding:6px 0 10px;border-bottom:1px dashed #e8dfc4}
+.ni:last-child{border-bottom:0}
+.ni .nq{font-size:13.5px;color:var(--muted);position:relative}
+.ni .mk{position:absolute;left:-40px;top:-6px;font-family:"Nanum Pen Script";color:var(--red);font-size:34px;width:32px;text-align:center}
+.ni .stu{font-family:"Nanum Pen Script";font-size:24px;color:#25324f;line-height:1.25}
+.ni .stu.empty{color:#9aa3b8}
+.ni .pen{font-family:"Nanum Pen Script";font-size:24px;color:var(--red);line-height:1.25}
+.ni .key{font-family:"Nanum Pen Script";font-size:22px;color:var(--red);opacity:.85;line-height:1.25}
+.warn{background:#fff6e6;border-radius:12px;padding:10px 12px;font-size:14px;color:#7a5a12;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a44;color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+header.top .logo .mid{font-size:13px;background:var(--accent);color:#fff;border-radius:8px;padding:2px 7px;vertical-align:3px}
+.gtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e9ecf4;padding:5px;border-radius:14px;margin-bottom:14px}
+.gtabs button{border:0;background:transparent;padding:10px 4px;border-radius:10px;font-family:Jua;font-size:18px;color:#56607a}
+.gtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.gtabs button span{display:block;font-family:"Gowun Dodum";font-size:11px;opacity:.75}
+.tbl{border-collapse:collapse;margin:8px auto;font-size:15.5px;min-width:60%}
+.tbl th,.tbl td{border:1.5px solid #cfd5e4;padding:6px 10px;text-align:center}
+.tbl th{background:color-mix(in srgb,var(--c) 12%,#fff);font-family:Jua;font-weight:400}
+.card .tbl{width:100%}
+.eqshow{text-align:center;font-family:Jua;font-size:22px;color:var(--c);margin-bottom:6px}
+.slider b{font-family:Jua;font-weight:400;width:16px;text-align:center}
+.slider span{width:34px;text-align:right;font-family:Jua}
+.fig svg text{font-family:"Gowun Dodum",sans-serif}
+.opts button{line-height:1.35}
+sup{font-size:.7em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+#printsheet{display:none}
+#printsheet.show{display:block;position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;padding:16px 18px 40px;font-size:15px;line-height:1.6}
+#printsheet .pbar{display:flex;gap:8px;position:sticky;top:0;background:#fff;padding-bottom:10px}
+#printsheet .pbar button{flex:1;border:0;border-radius:12px;padding:12px;font-family:Jua;font-size:16px;background:var(--c);color:#fff}
+#printsheet .pbar button+button{background:#e9ecf4;color:var(--ink)}
+#printsheet.show .ph{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+#printsheet.show .pline{border-bottom:1px solid #999;height:26px}
+#printsheet.show .pkey{margin-top:24px;border-top:2px dashed #ccc;padding-top:10px;color:var(--red)}
+@media print{
+  body>*:not(#printsheet){display:none!important}
+  #printsheet{display:block!important;position:static!important;padding:0!important;font-family:"Gowun Dodum",sans-serif;color:#000;font-size:13pt}
+  #printsheet .pbar{display:none!important}
+  #printsheet .ph{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;font-size:12pt}
+  #printsheet .pinfo{margin-bottom:12px;font-size:12pt}
+  #printsheet ol{padding-left:22px;margin:0}
+  #printsheet li{margin-bottom:10px;break-inside:avoid}
+  #printsheet .pline{border-bottom:1px solid #999;height:26px}
+  #printsheet .pkey{break-before:page;font-size:11pt;line-height:1.8}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== 단원 데이터 (개념 · 핵심정리 · 백지테스트) ===== */
+const UNITS = [];
+/* ================= 중1 ================= */
+UNITS.push(
+{
+  id: "m1prime", grade: "중1-1", no: "1단원", title: "소인수분해", emoji: "🧩", color: "#ef4444",
+  cards: [
+    { tag: "소수", title: "소수란 무엇일까요?",
+      body: `<p class="big">1보다 큰 자연수 중에서 <mark>1과 자기 자신만</mark>을 약수로 가지는 수를 <mark>소수</mark>라고 해요.</p>
+             <p class="sub">예) 2, 3, 5, 7, 11, 13, 17, 19, …</p>
+             <div class="rule">⚠ <b>1은 소수도 합성수도 아니에요.</b></div>
+             <div class="rule">2는 <b>가장 작은 소수</b>이고, 소수 중 <b>유일한 짝수</b>예요.</div>`,
+      widget: ["table", { head: ["수", "약수", "약수 개수", "구분"], rows: [["1", "1", "1개", "둘 다 아님"], ["2", "1, 2", "2개", "소수"], ["6", "1, 2, 3, 6", "4개", "합성수"], ["7", "1, 7", "2개", "소수"]] }],
+      quiz: { q: "다음 중 소수인 것은?", opts: ["1", "9", "15", "13"], a: 3, why: "13의 약수는 1과 13뿐이라서 소수예요. 9 = 3×3, 15 = 3×5는 합성수예요." } },
+    { tag: "합성수", title: "합성수란 무엇일까요?",
+      body: `<p class="big">1보다 큰 자연수 중에서 <mark>소수가 아닌 수</mark>를 <mark>합성수</mark>라고 해요.</p>
+             <p>합성수는 약수가 <b>3개 이상</b>이에요.</p>
+             <div class="rule">자연수 = <b>1</b> + <b>소수</b> + <b>합성수</b></div>`,
+      quiz: { q: "옳은 것은?", opts: ["1은 소수이다", "모든 소수는 홀수이다", "합성수는 약수가 3개 이상이다", "가장 작은 합성수는 2이다"], a: 2, why: "합성수는 1과 자기 자신 말고도 약수가 있어서 약수가 3개 이상이에요. 가장 작은 합성수는 4예요." } },
+    { tag: "거듭제곱", title: "거듭제곱",
+      body: `<p class="big">같은 수를 여러 번 곱한 것을 <mark>거듭제곱</mark>으로 나타내요.</p>
+             <p class="eq">2×2×2 = 2<sup>3</sup></p>
+             <div class="rule"><b>밑</b>: 곱하는 수 (2) · <b>지수</b>: 곱한 횟수 (3)</div>
+             <p class="sub">2<sup>3</sup>은 "2의 세제곱"이라고 읽어요.</p>`,
+      quiz: { q: "3×3×3×3 을 거듭제곱으로 나타내면?", opts: ["3<sup>4</sup>", "4<sup>3</sup>", "3×4", "12"], a: 0, why: "밑 3을 4번 곱했으니 3<sup>4</sup>이에요." } },
+    { tag: "소인수분해", title: "소인수분해란?",
+      body: `<p><b>인수</b>: 어떤 수의 약수 · <b>소인수</b>: 인수 중 소수인 것</p>
+             <p class="big">자연수를 <mark>소인수만의 곱</mark>으로 나타내는 것을 <mark>소인수분해</mark>라고 해요.</p>
+             <p class="eq">12 = 2<sup>2</sup> × 3</p>
+             <p class="sub">보통 작은 소인수부터 쓰고, 같은 소인수는 거듭제곱으로 나타내요.</p>`,
+      quiz: { q: "60을 소인수분해하면?", opts: ["4×15", "2×30", "2<sup>2</sup>×3×5", "2×3×10"], a: 2, why: "60 = 2×2×3×5 = 2<sup>2</sup>×3×5. 4, 15, 30, 10은 소수가 아니에요." } },
+    { tag: "소인수분해", title: "나눗셈으로 소인수분해하기",
+      body: `<p>몫이 <b>소수</b>가 될 때까지 작은 소수부터 나눠요.</p>
+             <div class="fig"><svg viewBox="0 0 220 130"><g font-size="18" font-family="Gowun Dodum"><text x="40" y="26" fill="#e2231a" text-anchor="end">2</text><text x="80" y="26">72</text><text x="40" y="58" fill="#e2231a" text-anchor="end">2</text><text x="80" y="58">36</text><text x="40" y="90" fill="#e2231a" text-anchor="end">2</text><text x="80" y="90">18</text><text x="40" y="122" fill="#e2231a" text-anchor="end">3</text><text x="86" y="122">9</text><text x="86" y="150"> </text></g><path d="M50 8 V102 M50 34 H120 M50 66 H120 M50 98 H120" stroke="#333" stroke-width="2" fill="none"/><path d="M50 98 V128 H120" stroke="#333" stroke-width="2" fill="none"/><text x="150" y="122" font-size="15" fill="#2350c8">→ 3</text></svg></div>
+             <p class="eq">72 = 2<sup>3</sup> × 3<sup>2</sup></p>`,
+      quiz: { q: "72의 소인수를 모두 고르면?", opts: ["2, 3", "2, 3, 9", "8, 9", "2, 4, 9"], a: 0, why: "72 = 2<sup>3</sup>×3<sup>2</sup>이므로 소인수는 2와 3이에요." } },
+    { tag: "약수", title: "소인수분해로 약수 구하기",
+      body: `<p>12 = 2<sup>2</sup> × 3 의 약수는 <b>2<sup>2</sup>의 약수</b>와 <b>3의 약수</b>를 곱해서 만들어요.</p>
+             <div class="rule"><b>약수의 개수</b> = (지수+1) × (지수+1) → (2+1)×(1+1) = <b>6개</b></div>`,
+      widget: ["table", { head: ["×", "1", "2", "2<sup>2</sup>"], rowhead: true, rows: [["1", "1", "2", "4"], ["3", "3", "6", "12"]] }],
+      quiz: { q: "2<sup>3</sup>×5 의 약수의 개수는?", opts: ["4개", "6개", "8개", "15개"], a: 2, why: "(3+1)×(1+1) = 8개예요." } },
+    { tag: "최대공약수", title: "최대공약수",
+      body: `<p class="big">공약수 중 가장 큰 수가 <mark>최대공약수</mark>예요.</p>
+             <p>소인수분해한 뒤 <b>공통인 소인수</b>를, 지수는 <b>작은 것</b>으로 골라 곱해요.</p>`,
+      widget: ["table", { rowhead: true, rows: [["12", "2<sup>2</sup> × 3"], ["18", "2 × 3<sup>2</sup>"], ["최대공약수", "<b style='color:#e2231a'>2 × 3 = 6</b>"]] }],
+      quiz: { q: "2<sup>2</sup>×3<sup>2</sup> 과 2<sup>3</sup>×3 의 최대공약수는?", opts: ["2×3", "2<sup>2</sup>×3", "2<sup>3</sup>×3<sup>2</sup>", "2<sup>2</sup>×3<sup>2</sup>"], a: 1, why: "공통 소인수 2, 3에서 지수가 작은 2<sup>2</sup>, 3을 골라 2<sup>2</sup>×3 이에요." } },
+    { tag: "최소공배수", title: "최소공배수",
+      body: `<p class="big">공배수 중 가장 작은 수가 <mark>최소공배수</mark>예요.</p>
+             <p>공통인 소인수와 공통이 아닌 소인수를 <b>모두</b> 고르고, 지수는 <b>큰 것</b>으로 골라 곱해요.</p>
+             <div class="rule"><b>서로소</b>: 최대공약수가 <b>1</b>인 두 자연수 (예: 4와 9)</div>`,
+      widget: ["table", { rowhead: true, rows: [["12", "2<sup>2</sup> × 3"], ["18", "2 × 3<sup>2</sup>"], ["최소공배수", "<b style='color:#e2231a'>2<sup>2</sup> × 3<sup>2</sup> = 36</b>"]] }],
+      quiz: { q: "12와 18의 최소공배수는?", opts: ["6", "36", "72", "216"], a: 1, why: "2<sup>2</sup>×3<sup>2</sup> = 36이에요." } }
+  ],
+  summary: [
+    { h: "소수", t: `1보다 큰 자연수 중 약수가 <b class="k">1과 자기 자신</b>뿐인 수 (가장 작은 소수: <b class="k">2</b>)` },
+    { h: "합성수", t: `1보다 큰 자연수 중 소수가 아닌 수 (약수가 <b class="k">3개 이상</b>)<br><b class="k">1</b>은 소수도 합성수도 아니다` },
+    { h: "거듭제곱", t: `2×2×2 = 2<sup>3</sup> → 2는 <b class="k">밑</b>, 3은 <b class="k">지수</b>` },
+    { h: "소인수분해", t: `자연수를 <b class="k">소인수</b>만의 곱으로 나타내는 것` },
+    { h: "약수의 개수", t: `a<sup>m</sup>×b<sup>n</sup> 의 약수 개수 = <b class="k">(m+1)×(n+1)</b>` },
+    { h: "최대공약수", t: `공통인 소인수, 지수는 <b class="k">작은</b> 것을 골라 곱한다` },
+    { h: "최소공배수", t: `모든 소인수, 지수는 <b class="k">큰</b> 것을 골라 곱한다` },
+    { h: "서로소", t: `최대공약수가 <b class="k">1</b>인 두 자연수` }
+  ],
+  test: [
+    { q: "소수의 뜻을 쓰세요.", a: "1보다 큰 자연수 중 1과 자기 자신만을 약수로 가지는 수" },
+    { q: "합성수의 뜻을 쓰세요.", a: "1보다 큰 자연수 중 소수가 아닌 수" },
+    { q: "1은 소수인가요, 합성수인가요?", a: "둘 다 아니다" },
+    { q: "2<sup>5</sup>에서 2와 5를 각각 무엇이라고 하나요?", a: "2: 밑, 5: 지수" },
+    { q: "소인수분해의 뜻을 쓰세요.", a: "자연수를 소인수만의 곱으로 나타내는 것" },
+    { q: "90을 소인수분해하세요.", a: "2 × 3² × 5" },
+    { q: "2²×3³ 의 약수의 개수를 구하세요.", a: "(2+1)×(3+1) = 12개" },
+    { q: "최대공약수를 소인수분해로 구하는 방법을 쓰세요.", a: "공통인 소인수를 지수가 작은 것으로 골라 곱한다" },
+    { q: "최소공배수를 소인수분해로 구하는 방법을 쓰세요.", a: "모든 소인수를 지수가 큰 것으로 골라 곱한다" },
+    { q: "서로소의 뜻을 쓰세요.", a: "최대공약수가 1인 두 자연수" }
+  ]
+},
+{
+  id: "m1int", grade: "중1-1", no: "2단원", title: "정수와 유리수", emoji: "🌡️", color: "#3b82f6",
+  cards: [
+    { tag: "부호", title: "양수와 음수",
+      body: `<p>서로 반대되는 성질의 양을 <b>+</b>, <b>−</b> 부호로 나타내요.</p>
+             <div class="rule">영상 3℃ → <b>+3</b> · 영하 3℃ → <b>−3</b></div>
+             <p class="big">0보다 큰 수는 <mark>양수</mark>, 0보다 작은 수는 <mark>음수</mark>예요.</p>
+             <p class="sub">0은 양수도 음수도 아니에요.</p>`,
+      quiz: { q: "'지하 2층'을 부호로 나타내면?", opts: ["+2층", "−2층", "2층", "0층"], a: 1, why: "지상을 +로 하면 지하는 −예요." } },
+    { tag: "정수", title: "정수",
+      body: `<div class="rule"><b>양의 정수</b>: +1, +2, +3, … (= 자연수)</div>
+             <div class="rule"><b>음의 정수</b>: −1, −2, −3, …</div>
+             <p class="big">양의 정수, <mark>0</mark>, 음의 정수를 통틀어 <mark>정수</mark>라고 해요.</p>`,
+      quiz: { q: "정수가 아닌 것은?", opts: ["0", "−5", "+3", "+1/2"], a: 3, why: "+1/2은 분수예요. 정수는 …, −1, 0, +1, … 이에요." } },
+    { tag: "유리수", title: "유리수",
+      body: `<p class="big"><mark>(정수)/(0이 아닌 정수)</mark> 꼴인 분수로 나타낼 수 있는 수를 <mark>유리수</mark>라고 해요.</p>
+             <p class="sub">정수도 유리수예요. 예) 3 = 3/1, 0 = 0/1</p>`,
+      widget: ["table", { head: ["유리수"], rows: [["<b>정수</b>: 양의 정수 · 0 · 음의 정수"], ["<b>정수가 아닌 유리수</b>: +1/2, −0.3, …"]] }],
+      quiz: { q: "옳지 않은 것은?", opts: ["0은 유리수이다", "−2는 유리수이다", "모든 정수는 유리수이다", "모든 유리수는 정수이다"], a: 3, why: "1/2처럼 정수가 아닌 유리수도 있어요." } },
+    { tag: "수직선", title: "수직선과 절댓값",
+      body: `<p>수직선 위에서 어떤 수를 나타내는 점과 <b>원점(0)</b> 사이의 거리를 그 수의 <mark>절댓값</mark>이라고 해요.</p>
+             <p class="eq">|+3| = 3, |−3| = 3, |0| = 0</p>`,
+      widget: ["numline", { min: -5, max: 5, pts: [[-3, "−3"], [3, "+3"]], arcs: [[-3, 0, "거리 3"], [0, 3, "거리 3"]] }],
+      quiz: { q: "절댓값이 4인 수는?", opts: ["+4뿐", "−4뿐", "+4와 −4", "0"], a: 2, why: "원점에서 거리가 4인 점은 +4와 −4 두 개예요." } },
+    { tag: "대소", title: "수의 대소 관계",
+      body: `<p>수직선에서 <b>오른쪽</b>에 있는 수가 더 커요.</p>
+             <div class="rule">음수 &lt; 0 &lt; 양수</div>
+             <div class="rule">양수끼리: 절댓값이 <b>큰</b> 수가 크다</div>
+             <div class="rule">음수끼리: 절댓값이 <b>큰</b> 수가 <b>작다</b> (−5 &lt; −2)</div>`,
+      widget: ["numline", { min: -6, max: 3, pts: [[-5, "−5", "#e2231a"], [-2, "−2"]] }],
+      quiz: { q: "가장 작은 수는?", opts: ["−1", "−7", "0", "−3"], a: 1, why: "음수는 절댓값이 클수록 작아요. −7이 가장 작아요." } },
+    { tag: "덧셈", title: "정수와 유리수의 덧셈",
+      body: `<div class="rule"><b>부호가 같으면</b> → 절댓값의 합에 공통 부호 (−2)+(−5) = <b>−7</b></div>
+             <div class="rule"><b>부호가 다르면</b> → 절댓값의 차에 절댓값이 큰 수의 부호 (+2)+(−5) = <b>−3</b></div>`,
+      widget: ["numline", { min: -6, max: 3, pts: [[2, "+2"], [-3, "−3", "#e2231a"]], arcs: [[2, -3, "−5만큼 이동"]] }],
+      quiz: { q: "(+4)+(−9) = ?", opts: ["+13", "−13", "+5", "−5"], a: 3, why: "부호가 다르니 9−4 = 5에 절댓값이 큰 −9의 부호 → −5" } },
+    { tag: "뺄셈", title: "정수와 유리수의 뺄셈",
+      body: `<p class="big">빼는 수의 <mark>부호를 바꾸어</mark> 더해요.</p>
+             <p class="eq">(+3) − (−5) = (+3) + (+5) = +8</p>
+             <p class="eq">(−2) − (+4) = (−2) + (−4) = −6</p>`,
+      quiz: { q: "(−6) − (−2) = ?", opts: ["−8", "−4", "+4", "+8"], a: 1, why: "(−6)+(+2) = −4" } },
+    { tag: "곱셈·나눗셈", title: "곱셈과 나눗셈의 부호",
+      body: `<div class="rule">같은 부호끼리 → <b>+</b> &nbsp; (−3)×(−4) = +12</div>
+             <div class="rule">다른 부호끼리 → <b>−</b> &nbsp; (+12)÷(−3) = −4</div>
+             <div class="rule">여러 수의 곱: 음수가 <b>짝수 개</b>면 +, <b>홀수 개</b>면 −</div>
+             <p class="sub">나눗셈은 나누는 수의 <b>역수</b>를 곱해서 계산할 수도 있어요. (2/3의 역수: 3/2)</p>`,
+      quiz: { q: "(−2)×(−3)×(−1) = ?", opts: ["+6", "−6", "+5", "−5"], a: 1, why: "음수가 3개(홀수)라서 −, 절댓값은 6 → −6" } }
+  ],
+  summary: [
+    { h: "양수와 음수", t: `0보다 큰 수: <b class="k">양수</b> · 0보다 작은 수: <b class="k">음수</b> · 0은 둘 다 아님` },
+    { h: "정수", t: `양의 정수, <b class="k">0</b>, 음의 정수` },
+    { h: "유리수", t: `<b class="k">(정수)/(0이 아닌 정수)</b> 꼴로 나타낼 수 있는 수` },
+    { h: "절댓값", t: `수직선에서 <b class="k">원점</b>과 그 수를 나타내는 점 사이의 거리` },
+    { h: "대소 관계", t: `음수 &lt; 0 &lt; 양수 · 음수끼리는 절댓값이 큰 수가 <b class="k">작다</b>` },
+    { h: "덧셈", t: `부호 같음: 절댓값의 <b class="k">합</b> + 공통 부호<br>부호 다름: 절댓값의 <b class="k">차</b> + 절댓값이 큰 수의 부호` },
+    { h: "뺄셈", t: `빼는 수의 <b class="k">부호를 바꾸어</b> 더한다` },
+    { h: "곱셈·나눗셈", t: `같은 부호 → <b class="k">+</b>, 다른 부호 → <b class="k">−</b><br>음수가 짝수 개 → +, 홀수 개 → −` }
+  ],
+  test: [
+    { q: "정수의 종류 세 가지를 쓰세요.", a: "양의 정수, 0, 음의 정수" },
+    { q: "유리수의 뜻을 쓰세요.", a: "(정수)/(0이 아닌 정수) 꼴로 나타낼 수 있는 수" },
+    { q: "절댓값의 뜻을 쓰세요.", a: "수직선에서 원점과 어떤 수를 나타내는 점 사이의 거리" },
+    { q: "|−7| 의 값은?", a: "7" },
+    { q: "음수끼리의 대소는 어떻게 비교하나요?", a: "절댓값이 큰 수가 작다" },
+    { q: "부호가 다른 두 수의 덧셈 방법을 쓰세요.", a: "절댓값의 차에 절댓값이 큰 수의 부호를 붙인다" },
+    { q: "뺄셈은 어떻게 계산하나요?", a: "빼는 수의 부호를 바꾸어 더한다" },
+    { q: "(−3)−(+5) 를 계산하세요.", a: "−8" },
+    { q: "부호가 다른 두 수의 곱의 부호는?", a: "−" },
+    { q: "(−1)×(−2)×(−3)×(−4) 를 계산하세요.", a: "+24" }
+  ]
+},
+{
+  id: "m1expr", grade: "중1-1", no: "3단원", title: "문자의 사용과 식의 계산", emoji: "🔤", color: "#10b981",
+  cards: [
+    { tag: "문자", title: "문자를 사용한 식",
+      body: `<p>값이 정해지지 않은 수를 <b>문자</b>로 나타내면 식을 간단히 쓸 수 있어요.</p>
+             <div class="rule">한 개에 500원인 연필 x자루의 값 → <b>500x 원</b></div>
+             <div class="rule">시속 a km로 3시간 간 거리 → <b>3a km</b></div>`,
+      quiz: { q: "가로 x cm, 세로 5 cm인 직사각형의 넓이는?", opts: ["x+5 cm²", "5x cm²", "2x+10 cm²", "x⁵ cm²"], a: 1, why: "넓이 = 가로×세로 = 5x cm²" } },
+    { tag: "곱셈 기호", title: "곱셈 기호 생략",
+      body: `<div class="rule">수는 문자 <b>앞</b>에: x×3 = <b>3x</b></div>
+             <div class="rule">1, −1은 생략: 1×a = <b>a</b>, (−1)×a = <b>−a</b></div>
+             <div class="rule">문자는 <b>알파벳 순</b>으로: b×a = <b>ab</b></div>
+             <div class="rule">같은 문자는 거듭제곱: a×a×a = <b>a<sup>3</sup></b></div>`,
+      quiz: { q: "y×x×(−2)×x 를 간단히 하면?", opts: ["−2x<sup>2</sup>y", "−2yx<sup>2</sup>", "x<sup>2</sup>y−2", "2x<sup>2</sup>y"], a: 0, why: "수 먼저, 문자는 알파벳 순, 같은 문자는 거듭제곱 → −2x<sup>2</sup>y" } },
+    { tag: "나눗셈 기호", title: "나눗셈 기호 생략",
+      body: `<p class="big">나눗셈은 <mark>분수 꼴</mark>로 나타내요.</p>
+             <p class="eq">a ÷ 3 = a/3 &nbsp;&nbsp; x ÷ y = x/y</p>
+             <p class="sub">또는 역수를 곱해요: a ÷ 3 = a × 1/3</p>`,
+      quiz: { q: "x ÷ 4 × y 를 간단히 하면?", opts: ["x/(4y)", "xy/4", "4xy", "4x/y"], a: 1, why: "x × 1/4 × y = xy/4" } },
+    { tag: "식의 값", title: "식의 값 구하기",
+      body: `<p class="big">문자에 수를 넣어 계산한 결과를 <mark>식의 값</mark>이라고 해요.</p>
+             <p class="eq">x = −2 일 때, 3x + 1 = 3×(−2) + 1 = −5</p>
+             <p class="sub">⚠ 음수를 넣을 때는 꼭 <b>괄호</b>를 써요.</p>`,
+      quiz: { q: "a = −3 일 때, a<sup>2</sup> 의 값은?", opts: ["−9", "9", "−6", "6"], a: 1, why: "(−3)<sup>2</sup> = (−3)×(−3) = 9" } },
+    { tag: "용어", title: "다항식의 용어",
+      body: `<p class="eq">3x − 5y + 2</p>`,
+      widget: ["table", { rowhead: true, rows: [["항", "3x, −5y, 2 (수나 문자의 곱으로 된 식)"], ["상수항", "2 (수로만 된 항)"], ["계수", "x의 계수 3, y의 계수 −5"], ["다항식", "항이 여러 개인 식"], ["단항식", "항이 1개인 식 (예: 4x)"]] }],
+      quiz: { q: "2x − 7 에서 상수항은?", opts: ["2", "x", "7", "−7"], a: 3, why: "부호까지 포함해서 상수항은 −7이에요." } },
+    { tag: "일차식", title: "차수와 일차식",
+      body: `<p><b>차수</b>: 항에서 문자가 곱해진 개수 (3x<sup>2</sup>의 차수 2)</p>
+             <p class="big">차수가 <mark>1</mark>인 다항식을 <mark>일차식</mark>이라고 해요.</p>
+             <p class="sub">예) 2x+1, −y, x/3 &nbsp; (1/x 은 일차식이 아니에요!)</p>`,
+      quiz: { q: "일차식인 것은?", opts: ["x<sup>2</sup>+1", "3", "2x−5", "1/x"], a: 2, why: "2x−5는 가장 큰 차수가 1인 다항식이에요." } },
+    { tag: "동류항", title: "동류항 정리",
+      body: `<p class="big">문자와 차수가 같은 항을 <mark>동류항</mark>이라고 해요.</p>
+             <p>동류항끼리 계수를 더하거나 빼요.</p>
+             <p class="eq">3x + 2 + 5x − 6 = 8x − 4</p>
+             <p class="sub">상수항끼리도 동류항이에요.</p>`,
+      quiz: { q: "2a와 동류항인 것은?", opts: ["2b", "a<sup>2</sup>", "−5a", "2"], a: 2, why: "문자 a, 차수 1이 같은 −5a가 동류항이에요." } },
+    { tag: "분배법칙", title: "일차식과 수의 곱셈 · 괄호 풀기",
+      body: `<p class="big"><mark>분배법칙</mark>으로 괄호를 풀어요.</p>
+             <p class="eq">−2(3x − 1) = −6x + 2</p>
+             <p class="eq">(x+3) − (2x−5) = x + 3 − 2x + 5 = −x + 8</p>
+             <p class="sub">⚠ 괄호 앞이 <b>−</b>면 괄호 안 모든 항의 부호가 바뀌어요.</p>`,
+      quiz: { q: "3(x+2) − 2(x−1) 을 간단히 하면?", opts: ["x+4", "x+8", "5x+4", "x+5"], a: 1, why: "3x+6−2x+2 = x+8" } }
+  ],
+  summary: [
+    { h: "곱셈 기호 생략", t: `수는 문자 <b class="k">앞</b>에, 문자는 <b class="k">알파벳 순</b>, 같은 문자는 <b class="k">거듭제곱</b>` },
+    { h: "나눗셈 기호 생략", t: `<b class="k">분수</b> 꼴로 나타낸다 (a÷b = a/b)` },
+    { h: "식의 값", t: `문자에 수를 <b class="k">대입</b>하여 계산한 값 · 음수는 <b class="k">괄호</b>` },
+    { h: "용어", t: `<b class="k">항</b>: 수나 문자의 곱 · <b class="k">상수항</b>: 수로만 된 항 · <b class="k">계수</b>: 문자 앞에 곱한 수` },
+    { h: "일차식", t: `<b class="k">차수가 1</b>인 다항식` },
+    { h: "동류항", t: `<b class="k">문자와 차수</b>가 같은 항 → 계수끼리 계산` },
+    { h: "괄호 풀기", t: `<b class="k">분배법칙</b> · 괄호 앞이 −면 모든 항의 <b class="k">부호가 바뀐다</b>` }
+  ],
+  test: [
+    { q: "a×(−1)×b×a 를 곱셈 기호를 생략해 나타내세요.", a: "−a²b" },
+    { q: "x÷y÷3 을 나눗셈 기호를 생략해 나타내세요.", a: "x/(3y)" },
+    { q: "x = −1 일 때 2x² − x 의 값은?", a: "3" },
+    { q: "항, 상수항, 계수의 뜻을 각각 쓰세요.", a: "항: 수나 문자의 곱으로 된 식 / 상수항: 수로만 된 항 / 계수: 문자 앞에 곱해진 수" },
+    { q: "−4x + 3 에서 x의 계수와 상수항을 쓰세요.", a: "x의 계수 −4, 상수항 3" },
+    { q: "일차식의 뜻을 쓰세요.", a: "차수가 1인 다항식" },
+    { q: "동류항의 뜻을 쓰세요.", a: "문자와 차수가 각각 같은 항" },
+    { q: "2(x−3) − (4x+1) 을 간단히 하세요.", a: "−2x − 7" }
+  ]
+},
+{
+  id: "m1eq", grade: "중1-1", no: "4단원", title: "일차방정식", emoji: "⚖️", color: "#f59e0b",
+  cards: [
+    { tag: "등식", title: "등식이란?",
+      body: `<p class="big">등호(=)를 사용하여 두 수나 식이 같음을 나타낸 식을 <mark>등식</mark>이라고 해요.</p>
+             <div class="rule"><b>좌변</b> = <b>우변</b> → 둘을 합쳐 <b>양변</b></div>
+             <p class="sub">2x + 1 = 7 (등식 ⭕) &nbsp; 2x + 1 &gt; 7 (등식 ❌)</p>`,
+      quiz: { q: "등식인 것은?", opts: ["x + 3", "2x &gt; 4", "3x − 1 = 5", "x ≤ 2"], a: 2, why: "등호(=)가 있는 식이 등식이에요." } },
+    { tag: "방정식", title: "방정식과 항등식",
+      body: `<div class="rule"><b>방정식</b>: x의 값에 따라 참이 되기도 하고 거짓이 되기도 하는 등식</div>
+             <div class="rule"><b>해(근)</b>: 방정식을 참이 되게 하는 x의 값</div>
+             <div class="rule"><b>항등식</b>: x에 <b>어떤 값</b>을 넣어도 항상 참인 등식 (예: 2x + x = 3x)</div>`,
+      quiz: { q: "항등식인 것은?", opts: ["x + 1 = 3", "2(x+1) = 2x + 2", "3x = 0", "x − 2 = 2x"], a: 1, why: "2(x+1)을 풀면 2x+2라서 좌변 = 우변이 항상 성립해요." } },
+    { tag: "등식의 성질", title: "등식의 성질",
+      body: `<p>저울이 수평일 때 양쪽에 같은 일을 하면 수평이 유지돼요.</p>
+             <div class="rule">① 양변에 같은 수를 <b>더해도</b> ② <b>빼도</b></div>
+             <div class="rule">③ 양변에 같은 수를 <b>곱해도</b> ④ 0이 아닌 같은 수로 <b>나누어도</b></div>
+             <p class="big">등식은 <mark>성립해요</mark>.</p>`,
+      quiz: { q: "a = b 일 때 옳지 않은 것은?", opts: ["a+3 = b+3", "a−5 = b−5", "2a = 2b", "a+1 = b−1"], a: 3, why: "양변에 같은 일을 해야 해요. 한쪽은 +1, 한쪽은 −1이라 성립하지 않아요." } },
+    { tag: "이항", title: "이항",
+      body: `<p class="big">등식의 한 변에 있는 항을 <mark>부호를 바꾸어</mark> 다른 변으로 옮기는 것을 <mark>이항</mark>이라고 해요.</p>
+             <p class="eq">x + 5 = 9 → x = 9 <b style="color:#e2231a">− 5</b></p>
+             <p class="eq">3x = x + 8 → 3x <b style="color:#e2231a">− x</b> = 8</p>`,
+      quiz: { q: "2x − 3 = 7 에서 −3을 이항하면?", opts: ["2x = 7 − 3", "2x = 7 + 3", "2x = −7 + 3", "2x + 3 = 7"], a: 1, why: "−3을 이항하면 +3이 되어 2x = 7 + 3" } },
+    { tag: "일차방정식", title: "일차방정식",
+      body: `<p class="big">모든 항을 좌변으로 이항하여 정리했을 때 <mark>(x에 대한 일차식) = 0</mark> 꼴이 되는 방정식을 <mark>일차방정식</mark>이라고 해요.</p>
+             <p class="sub">ax + b = 0 (단, a ≠ 0)</p>`,
+      quiz: { q: "일차방정식인 것은?", opts: ["2x + 1 = 2x", "x<sup>2</sup> = 4", "3x − 1 = x", "x + 2"], a: 2, why: "3x − 1 = x → 2x − 1 = 0 이므로 일차방정식이에요." } },
+    { tag: "풀이", title: "일차방정식 풀기",
+      body: `<div class="rule">① 괄호가 있으면 <b>풀기</b></div>
+             <div class="rule">② x항은 좌변, 상수항은 우변으로 <b>이항</b></div>
+             <div class="rule">③ ax = b 꼴로 <b>정리</b></div>
+             <div class="rule">④ 양변을 x의 계수 a로 <b>나누기</b></div>
+             <p class="eq">3(x−1) = x + 5 → 3x − 3 = x + 5 → 2x = 8 → <b>x = 4</b></p>`,
+      quiz: { q: "5x − 4 = 2x + 8 의 해는?", opts: ["x = 2", "x = 3", "x = 4", "x = 12"], a: 2, why: "3x = 12 → x = 4" } },
+    { tag: "계수 정리", title: "계수가 소수·분수일 때",
+      body: `<div class="rule"><b>소수</b> → 양변에 10, 100, … 을 곱해요.</div>
+             <p class="eq">0.3x + 0.5 = 2 → 3x + 5 = 20 → x = 5</p>
+             <div class="rule"><b>분수</b> → 양변에 분모의 <b>최소공배수</b>를 곱해요.</div>
+             <p class="eq">x/2 + x/3 = 5 → 3x + 2x = 30 → x = 6</p>
+             <p class="sub">⚠ <b>모든 항</b>에 빠짐없이 곱해야 해요.</p>`,
+      quiz: { q: "x/4 − 1 = 2 의 해는?", opts: ["x = 4", "x = 8", "x = 12", "x = 3"], a: 2, why: "양변에 4를 곱하면 x − 4 = 8 → x = 12" } },
+    { tag: "활용", title: "일차방정식의 활용",
+      body: `<div class="rule">① 구하는 것을 <b>x</b>로 놓기</div>
+             <div class="rule">② 문제의 뜻에 맞게 <b>방정식 세우기</b></div>
+             <div class="rule">③ 방정식 <b>풀기</b> → ④ 답이 맞는지 <b>확인하기</b></div>
+             <p>예) 어떤 수의 3배에 4를 더하면 19 → 3x + 4 = 19 → <b>x = 5</b></p>`,
+      widget: ["table", { head: ["", "속력", "시간", "거리"], rows: [["공식", "거리÷시간", "거리÷속력", "속력×시간"]] }],
+      quiz: { q: "연속하는 두 자연수의 합이 25일 때 작은 수는?", opts: ["11", "12", "13", "14"], a: 1, why: "x + (x+1) = 25 → 2x = 24 → x = 12" } }
+  ],
+  summary: [
+    { h: "등식", t: `<b class="k">등호(=)</b>를 사용해 나타낸 식 (좌변, 우변, 양변)` },
+    { h: "방정식 · 해", t: `x의 값에 따라 참·거짓이 정해지는 등식 · 참이 되게 하는 값: <b class="k">해(근)</b>` },
+    { h: "항등식", t: `x에 <b class="k">어떤 값</b>을 넣어도 항상 참인 등식` },
+    { h: "등식의 성질", t: `양변에 같은 수를 더하고, 빼고, 곱하고, <b class="k">0이 아닌</b> 같은 수로 나누어도 등식은 성립` },
+    { h: "이항", t: `한 변의 항을 <b class="k">부호를 바꾸어</b> 다른 변으로 옮기는 것` },
+    { h: "일차방정식", t: `정리하면 <b class="k">(일차식) = 0</b> 꼴이 되는 방정식` },
+    { h: "소수·분수 계수", t: `소수: 양변에 <b class="k">10의 거듭제곱</b> · 분수: 분모의 <b class="k">최소공배수</b>를 곱한다` }
+  ],
+  test: [
+    { q: "등식의 뜻을 쓰세요.", a: "등호를 사용하여 두 수나 식이 같음을 나타낸 식" },
+    { q: "방정식의 해(근)의 뜻을 쓰세요.", a: "방정식을 참이 되게 하는 미지수의 값" },
+    { q: "항등식의 뜻을 쓰세요.", a: "미지수에 어떤 값을 대입해도 항상 참인 등식" },
+    { q: "등식의 성질 4가지를 쓰세요.", a: "양변에 같은 수를 더해도, 빼도, 곱해도, 0이 아닌 같은 수로 나누어도 등식은 성립한다" },
+    { q: "이항의 뜻을 쓰세요.", a: "등식의 한 변에 있는 항을 부호를 바꾸어 다른 변으로 옮기는 것" },
+    { q: "일차방정식의 뜻을 쓰세요.", a: "모든 항을 좌변으로 이항해 정리했을 때 (일차식)=0 꼴이 되는 방정식" },
+    { q: "4x + 3 = x − 9 를 푸세요.", a: "x = −4" },
+    { q: "0.2x − 1 = 0.5x + 0.8 을 푸세요.", a: "x = −6" },
+    { q: "일차방정식 활용 문제를 푸는 4단계를 쓰세요.", a: "미지수 정하기 → 방정식 세우기 → 방정식 풀기 → 확인하기" }
+  ]
+},
+{
+  id: "m1coord", grade: "중1-1", no: "5단원", title: "좌표평면과 그래프", emoji: "📈", color: "#8b5cf6",
+  cards: [
+    { tag: "좌표", title: "수직선 위의 점의 좌표",
+      body: `<p>수직선 위의 점이 나타내는 수를 그 점의 <mark>좌표</mark>라고 해요.</p>
+             <p class="eq">점 A의 좌표가 −2 → A(−2)</p>`,
+      widget: ["numline", { min: -4, max: 4, pts: [[-2, "A"], [1.5, "B"], [3, "C"]] }],
+      quiz: { q: "위 그림에서 점 B의 좌표는?", opts: ["B(1)", "B(3/2)", "B(2)", "B(−3/2)"], a: 1, why: "점 B는 1과 2의 한가운데라서 3/2(=1.5)이에요." } },
+    { tag: "좌표평면", title: "좌표평면과 순서쌍",
+      body: `<p>x축과 y축이 원점 O에서 수직으로 만나는 평면을 <mark>좌표평면</mark>이라고 해요.</p>
+             <p class="big">점 P의 좌표는 <mark>(x좌표, y좌표)</mark>로 나타내요.</p>
+             <p class="sub">(2, 3)과 (3, 2)는 서로 다른 점이에요. 순서가 중요해서 <b>순서쌍</b>이라고 해요.</p>`,
+      widget: ["coord", { pts: [[2, 3, "P(2, 3)"], [3, 2, "Q(3, 2)"], [-3, -1, "R(−3, −1)"]] }],
+      quiz: { q: "원점의 좌표는?", opts: ["(1, 1)", "(0, 0)", "(0, 1)", "(1, 0)"], a: 1, why: "원점 O는 x축과 y축이 만나는 점 (0, 0)이에요." } },
+    { tag: "사분면", title: "사분면",
+      body: `<p>좌표축으로 나뉜 네 부분을 각각 <mark>제1, 2, 3, 4사분면</mark>이라고 해요.</p>`,
+      widget: ["coord", { r: 4, quad: [[2, 2, "제1사분면 (+, +)"], [-2, 2, "제2사분면 (−, +)"], [-2, -2, "제3사분면 (−, −)"], [2, -2, "제4사분면 (+, −)"]] }],
+      quiz: { q: "점 (−3, 5)는 제몇 사분면 위의 점일까요?", opts: ["제1사분면", "제2사분면", "제3사분면", "제4사분면"], a: 1, why: "x좌표 −, y좌표 + 이므로 제2사분면이에요." } },
+    { tag: "사분면", title: "좌표축 위의 점",
+      body: `<p class="big"><mark>좌표축 위의 점</mark>은 어느 사분면에도 속하지 않아요.</p>
+             <div class="rule">x축 위의 점: (a, <b>0</b>) &nbsp; y축 위의 점: (<b>0</b>, b)</div>`,
+      quiz: { q: "어느 사분면에도 속하지 않는 점은?", opts: ["(1, −2)", "(−1, −1)", "(0, 4)", "(3, 3)"], a: 2, why: "(0, 4)는 y축 위의 점이라 사분면에 속하지 않아요." } },
+    { tag: "그래프", title: "그래프 해석하기",
+      body: `<p>두 양 사이의 관계를 좌표평면에 나타낸 것을 <mark>그래프</mark>라고 해요.</p>
+             <div class="fig"><svg viewBox="0 0 300 170"><path d="M30 150 H285 M30 150 V12" stroke="#56607a" stroke-width="1.5"/><text x="282" y="166" font-size="11" text-anchor="end" fill="#56607a">시간(분)</text><text x="34" y="14" font-size="11" fill="#56607a">거리(m)</text><path d="M30 150 L110 70 L170 70 L260 30" fill="none" stroke="var(--c)" stroke-width="3"/><text x="70" y="100" font-size="12" fill="#e2231a">걸어감</text><text x="140" y="62" font-size="12" text-anchor="middle" fill="#e2231a">멈춤</text><text x="215" y="44" font-size="12" fill="#e2231a">다시 걸음</text></svg></div>
+             <p class="sub">그래프가 수평이면 그동안 <b>변화가 없다</b>는 뜻이에요.</p>`,
+      quiz: { q: "위 그래프에서 거리가 변하지 않는 구간은 무엇을 뜻할까요?", opts: ["빠르게 걸었다", "멈춰 있었다", "뒤로 걸었다", "뛰었다"], a: 1, why: "시간은 흐르는데 거리가 그대로면 멈춰 있었던 거예요." } },
+    { tag: "정비례", title: "정비례",
+      body: `<p class="big">x가 2배, 3배, …로 변할 때 y도 2배, 3배, …로 변하면 <mark>y는 x에 정비례</mark>한다고 해요.</p>
+             <p class="eq">y = ax (a ≠ 0)</p>`,
+      widget: ["table", { rowhead: true, head: ["x", "1", "2", "3", "4"], rows: [["y = 2x", "2", "4", "6", "8"]] }],
+      quiz: { q: "y가 x에 정비례하고, x = 3일 때 y = 12이면 관계식은?", opts: ["y = 3x", "y = 4x", "y = 12x", "y = x + 9"], a: 1, why: "12 = a×3 → a = 4, y = 4x" } },
+    { tag: "정비례 그래프", title: "y = ax 의 그래프",
+      body: `<p class="big">원점을 지나는 <mark>직선</mark>이에요.</p>
+             <div class="rule">a &gt; 0: 오른쪽 위로 향함 (제1·3사분면)</div>
+             <div class="rule">a &lt; 0: 오른쪽 아래로 향함 (제2·4사분면)</div>
+             <p class="sub">a의 절댓값이 클수록 y축에 가까워요.</p>`,
+      widget: ["plot", { kind: "prop", a: 2 }],
+      quiz: { q: "y = −3x 의 그래프가 지나는 사분면은?", opts: ["제1·3사분면", "제2·4사분면", "제1·2사분면", "제3·4사분면"], a: 1, why: "a = −3 &lt; 0 이므로 제2·4사분면을 지나요." } },
+    { tag: "반비례", title: "반비례와 그 그래프",
+      body: `<p class="big">x가 2배, 3배, …로 변할 때 y는 1/2배, 1/3배, …로 변하면 <mark>y는 x에 반비례</mark>한다고 해요.</p>
+             <p class="eq">y = a/x (a ≠ 0) &nbsp;→&nbsp; xy = a (일정)</p>
+             <div class="rule">그래프: 좌표축에 한없이 가까워지는 <b>한 쌍의 매끄러운 곡선</b></div>`,
+      widget: ["plot", { kind: "inv", a: 4 }],
+      quiz: { q: "y가 x에 반비례하고 x = 2일 때 y = 6이면 관계식은?", opts: ["y = 3/x", "y = 12/x", "y = 3x", "y = 6/x"], a: 1, why: "a = xy = 2×6 = 12 → y = 12/x" } }
+  ],
+  summary: [
+    { h: "좌표", t: `수직선 위의 점이 나타내는 <b class="k">수</b> · 좌표평면에서는 <b class="k">(x좌표, y좌표)</b>` },
+    { h: "순서쌍", t: `두 수의 <b class="k">순서</b>를 정해 짝 지어 나타낸 쌍` },
+    { h: "사분면", t: `제1(+,+) 제2(<b class="k">−,+</b>) 제3(−,−) 제4(<b class="k">+,−</b>)<br>좌표축 위의 점은 <b class="k">어느 사분면에도 속하지 않는다</b>` },
+    { h: "정비례", t: `<b class="k">y = ax</b> (a≠0) · 그래프는 <b class="k">원점</b>을 지나는 직선` },
+    { h: "y=ax 그래프", t: `a&gt;0: 제<b class="k">1·3</b>사분면 · a&lt;0: 제<b class="k">2·4</b>사분면` },
+    { h: "반비례", t: `<b class="k">y = a/x</b> (a≠0), xy = a 일정 · 그래프는 한 쌍의 매끄러운 <b class="k">곡선</b>` }
+  ],
+  test: [
+    { q: "좌표평면에서 원점의 좌표를 쓰세요.", a: "(0, 0)" },
+    { q: "제2사분면 위의 점의 x좌표, y좌표의 부호를 쓰세요.", a: "x좌표 −, y좌표 +" },
+    { q: "점 (5, 0)은 어느 사분면에 속하나요?", a: "어느 사분면에도 속하지 않는다 (x축 위의 점)" },
+    { q: "정비례의 뜻을 쓰세요.", a: "x가 2배, 3배, …로 변할 때 y도 2배, 3배, …로 변하는 관계" },
+    { q: "정비례 관계식을 쓰세요.", a: "y = ax (a ≠ 0)" },
+    { q: "y = ax에서 a &gt; 0일 때 그래프가 지나는 사분면은?", a: "제1사분면과 제3사분면" },
+    { q: "반비례 관계식을 쓰세요.", a: "y = a/x (a ≠ 0)" },
+    { q: "y = 6/x 의 그래프가 지나는 사분면은?", a: "제1사분면과 제3사분면" }
+  ]
+}
+);
+
+UNITS.push(
+{
+  id: "m1basic", grade: "중1-2", no: "6단원", title: "기본 도형", emoji: "📐", color: "#ec4899",
+  cards: [
+    { tag: "점·선·면", title: "점, 선, 면",
+      body: `<p>도형의 기본 요소는 <b>점, 선, 면</b>이에요.</p>
+             <div class="rule"><b>교점</b>: 선과 선 또는 선과 면이 만나서 생기는 점</div>
+             <div class="rule"><b>교선</b>: 면과 면이 만나서 생기는 선</div>
+             <p class="sub">직육면체에서 교점의 개수 = 꼭짓점 개수(8), 교선의 개수 = 모서리 개수(12)</p>`,
+      quiz: { q: "삼각기둥에서 교선의 개수는?", opts: ["6", "8", "9", "12"], a: 2, why: "교선의 개수는 모서리 개수와 같아요. 삼각기둥의 모서리는 9개예요." } },
+    { tag: "직선·반직선·선분", title: "직선, 반직선, 선분",
+      body: `<div class="fig"><svg viewBox="0 0 300 120"><defs><marker id="m1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#333"/></marker></defs>
+             <g font-size="13"><text x="4" y="24">직선 AB</text><line x1="90" y1="20" x2="290" y2="20" stroke="#333" stroke-width="2" marker-end="url(#m1)" marker-start="url(#m1)"/><circle cx="140" cy="20" r="4"/><circle cx="240" cy="20" r="4"/>
+             <text x="4" y="64">반직선 AB</text><line x1="140" y1="60" x2="290" y2="60" stroke="#333" stroke-width="2" marker-end="url(#m1)"/><circle cx="140" cy="60" r="4"/><circle cx="240" cy="60" r="4"/>
+             <text x="4" y="104">선분 AB</text><line x1="140" y1="100" x2="240" y2="100" stroke="#333" stroke-width="2"/><circle cx="140" cy="100" r="4"/><circle cx="240" cy="100" r="4"/>
+             <text x="136" y="40">A</text><text x="236" y="40">B</text></g></svg></div>
+             <div class="rule">AB↔ = BA↔ &nbsp; AB̅ = BA̅ &nbsp; 하지만 반직선 AB ≠ 반직선 BA</div>
+             <p class="sub">두 점 A, B 사이의 거리 = 선분 AB의 길이</p>`,
+      quiz: { q: "항상 같은 도형끼리 짝 지은 것이 아닌 것은?", opts: ["직선 AB와 직선 BA", "선분 AB와 선분 BA", "반직선 AB와 반직선 BA", "모두 같다"], a: 2, why: "반직선은 시작점과 방향이 달라지면 다른 도형이에요." } },
+    { tag: "중점", title: "선분의 중점",
+      body: `<p class="big">선분 AB 위에 있고 AM = MB 인 점 M을 선분 AB의 <mark>중점</mark>이라고 해요.</p>
+             <p class="eq">AM = MB = ½ AB</p>`,
+      quiz: { q: "AB = 10 cm 이고 점 M이 AB의 중점일 때 AM의 길이는?", opts: ["2 cm", "5 cm", "10 cm", "20 cm"], a: 1, why: "AM = ½ × 10 = 5 cm" } },
+    { tag: "각", title: "각의 분류",
+      widget: ["table", { head: ["예각", "직각", "둔각", "평각"], rows: [["0° &lt; x &lt; 90°", "90°", "90° &lt; x &lt; 180°", "180°"]] }],
+      body: `<p>크기에 따라 각을 분류해요.</p>`,
+      quiz: { q: "둔각인 것은?", opts: ["45°", "90°", "120°", "180°"], a: 2, why: "90°보다 크고 180°보다 작은 각이 둔각이에요." } },
+    { tag: "맞꼭지각", title: "맞꼭지각",
+      body: `<p>두 직선이 한 점에서 만날 때 생기는 네 각 중 <b>서로 마주 보는 각</b>을 <mark>맞꼭지각</mark>이라고 해요.</p>
+             <p class="big">맞꼭지각의 크기는 <mark>서로 같아요</mark>.</p>
+             <div class="fig"><svg viewBox="0 0 240 140"><line x1="20" y1="120" x2="220" y2="20" stroke="#333" stroke-width="2"/><line x1="20" y1="20" x2="220" y2="120" stroke="#333" stroke-width="2"/><text x="150" y="75" fill="#e2231a" font-size="15">∠a</text><text x="70" y="75" fill="#e2231a" font-size="15">∠c</text><text x="112" y="45" fill="#2350c8" font-size="15">∠b</text><text x="112" y="110" fill="#2350c8" font-size="15">∠d</text></svg></div>
+             <p class="eq">∠a = ∠c, ∠b = ∠d</p>`,
+      quiz: { q: "맞꼭지각 중 한 각이 70°이면 그 맞꼭지각은?", opts: ["20°", "70°", "110°", "180°"], a: 1, why: "맞꼭지각의 크기는 서로 같아요." } },
+    { tag: "수직", title: "수직과 수선",
+      body: `<p>두 직선이 만나서 이루는 각이 <b>직각</b>이면 두 직선은 <mark>직교</mark>한다고 해요. (AB ⊥ CD)</p>
+             <div class="rule"><b>수선</b>: 직교하는 두 직선에서 한 직선을 다른 직선의 수선이라고 해요.</div>
+             <div class="rule"><b>수직이등분선</b>: 선분의 중점을 지나고 그 선분에 수직인 직선</div>
+             <div class="rule"><b>점과 직선 사이의 거리</b>: 점에서 직선에 내린 <b>수선의 발</b>까지의 거리</div>`,
+      quiz: { q: "선분의 중점을 지나고 그 선분에 수직인 직선은?", opts: ["수선", "수직이등분선", "교선", "평행선"], a: 1, why: "중점 + 수직 → 수직이등분선이에요." } },
+    { tag: "위치 관계", title: "점과 직선, 두 직선의 위치 관계",
+      body: `<p>평면에서 두 직선의 위치 관계는 3가지예요.</p>
+             <div class="rule">① 한 점에서 만난다 ② <b>평행하다</b> (l ∥ m) ③ 일치한다</div>
+             <p>공간에서는 하나가 더 있어요.</p>
+             <div class="rule">④ <b>꼬인 위치</b>: 만나지도 않고 평행하지도 않다</div>`,
+      quiz: { q: "공간에서만 생기는 두 직선의 위치 관계는?", opts: ["한 점에서 만난다", "평행하다", "일치한다", "꼬인 위치에 있다"], a: 3, why: "꼬인 위치는 공간에서만 생겨요." } },
+    { tag: "평행선", title: "평행선의 성질 (동위각 · 엇각)",
+      body: `<div class="fig"><svg viewBox="0 0 260 150"><line x1="10" y1="40" x2="250" y2="40" stroke="#333" stroke-width="2"/><line x1="10" y1="110" x2="250" y2="110" stroke="#333" stroke-width="2"/><line x1="70" y1="145" x2="190" y2="5" stroke="#333" stroke-width="2"/><text x="245" y="34" font-size="13">l</text><text x="245" y="104" font-size="13">m</text>
+             <text x="165" y="34" fill="#e2231a" font-size="14">a</text><text x="108" y="104" fill="#e2231a" font-size="14">b</text><text x="122" y="128" fill="#2350c8" font-size="14">c</text></svg></div>
+             <div class="rule"><b>동위각</b>: 같은 위치에 있는 각 (∠a와 ∠b)</div>
+             <div class="rule"><b>엇각</b>: 엇갈린 위치에 있는 각</div>
+             <p class="big">l ∥ m 이면 <mark>동위각의 크기가 같고, 엇각의 크기도 같아요</mark>.</p>
+             <p class="sub">거꾸로, 동위각(또는 엇각)의 크기가 같으면 두 직선은 평행해요.</p>`,
+      quiz: { q: "평행한 두 직선이 다른 한 직선과 만날 때 옳은 것은?", opts: ["동위각의 크기가 같다", "엇각의 합이 90°이다", "동위각의 합이 180°이다", "엇각은 항상 직각이다"], a: 0, why: "두 직선이 평행하면 동위각, 엇각의 크기가 각각 같아요." } }
+  ],
+  summary: [
+    { h: "교점 · 교선", t: `선과 선(면)이 만나는 점: <b class="k">교점</b> · 면과 면이 만나는 선: <b class="k">교선</b>` },
+    { h: "직선·반직선·선분", t: `직선 AB = 직선 BA, 선분 AB = 선분 BA, 반직선 AB <b class="k">≠</b> 반직선 BA` },
+    { h: "중점", t: `AM = MB = <b class="k">½ AB</b>` },
+    { h: "각의 분류", t: `예각 (0°~90°) · 직각 <b class="k">90°</b> · 둔각 (90°~180°) · 평각 <b class="k">180°</b>` },
+    { h: "맞꼭지각", t: `맞꼭지각의 크기는 <b class="k">서로 같다</b>` },
+    { h: "수직", t: `수직이등분선: 선분의 <b class="k">중점</b>을 지나고 <b class="k">수직</b>인 직선` },
+    { h: "위치 관계", t: `만난다 · 평행 · 일치 + 공간에서 <b class="k">꼬인 위치</b>` },
+    { h: "평행선의 성질", t: `l ∥ m ⇔ <b class="k">동위각</b>의 크기가 같다 ⇔ <b class="k">엇각</b>의 크기가 같다` }
+  ],
+  test: [
+    { q: "교점과 교선의 뜻을 쓰세요.", a: "교점: 선과 선 또는 선과 면이 만나서 생기는 점 / 교선: 면과 면이 만나서 생기는 선" },
+    { q: "선분 AB의 중점 M에 대해 AM을 AB로 나타내세요.", a: "AM = ½ AB" },
+    { q: "예각, 직각, 둔각, 평각의 크기 범위를 쓰세요.", a: "예각 0°~90°, 직각 90°, 둔각 90°~180°, 평각 180°" },
+    { q: "맞꼭지각의 성질을 쓰세요.", a: "맞꼭지각의 크기는 서로 같다" },
+    { q: "수직이등분선의 뜻을 쓰세요.", a: "선분의 중점을 지나고 그 선분에 수직인 직선" },
+    { q: "공간에서 두 직선의 위치 관계 4가지를 쓰세요.", a: "한 점에서 만난다, 평행하다, 일치한다, 꼬인 위치에 있다" },
+    { q: "꼬인 위치의 뜻을 쓰세요.", a: "공간에서 두 직선이 만나지도 않고 평행하지도 않은 위치 관계" },
+    { q: "평행선의 성질을 쓰세요.", a: "두 직선이 평행하면 동위각의 크기와 엇각의 크기가 각각 같다" }
+  ]
+},
+{
+  id: "m1cong", grade: "중1-2", no: "7단원", title: "작도와 합동", emoji: "🧭", color: "#14b8a6",
+  cards: [
+    { tag: "작도", title: "작도란?",
+      body: `<p class="big"><mark>눈금 없는 자</mark>와 <mark>컴퍼스</mark>만 사용하여 도형을 그리는 것을 <mark>작도</mark>라고 해요.</p>
+             <div class="rule"><b>눈금 없는 자</b>: 두 점을 잇는 선분 그리기, 선분 연장하기</div>
+             <div class="rule"><b>컴퍼스</b>: 원 그리기, 선분의 길이를 옮기기</div>`,
+      quiz: { q: "작도에서 선분의 길이를 옮길 때 쓰는 도구는?", opts: ["눈금 있는 자", "각도기", "컴퍼스", "삼각자"], a: 2, why: "길이를 재서 옮기는 건 컴퍼스로 해요." } },
+    { tag: "작도", title: "길이가 같은 선분 · 크기가 같은 각",
+      body: `<div class="rule">① 자로 직선을 긋고 ② 컴퍼스로 AB의 길이를 재어 ③ 옮겨요.</div>
+             <p>크기가 같은 각도 컴퍼스로 원을 그려 <b>같은 길이</b>를 옮기는 방법으로 작도해요.</p>
+             <p class="sub">이 방법으로 평행선도 작도할 수 있어요. (동위각·엇각의 크기가 같으면 평행)</p>`,
+      quiz: { q: "크기가 같은 각의 작도를 이용해 평행선을 작도할 수 있는 이유는?", opts: ["맞꼭지각이 같아서", "동위각(엇각)의 크기가 같으면 평행해서", "두 변의 길이가 같아서", "중점이 같아서"], a: 1, why: "동위각이나 엇각의 크기가 같으면 두 직선은 평행해요." } },
+    { tag: "삼각형", title: "삼각형 ABC",
+      body: `<div class="fig"><svg viewBox="0 0 240 150"><path d="M120 15 L25 130 L215 130 Z" fill="color-mix(in srgb,var(--c) 10%,#fff)" stroke="#333" stroke-width="2"/><g font-size="15"><text x="114" y="12">A</text><text x="8" y="140">B</text><text x="220" y="140">C</text><text x="120" y="148" fill="#2350c8">a</text><text x="176" y="72" fill="#2350c8">b</text><text x="55" y="72" fill="#2350c8">c</text></g></svg></div>
+             <div class="rule"><b>대변</b>: 한 각과 마주 보는 변 (∠A의 대변 → BC = a)</div>
+             <div class="rule"><b>대각</b>: 한 변과 마주 보는 각 (변 BC의 대각 → ∠A)</div>`,
+      quiz: { q: "삼각형 ABC에서 ∠B의 대변은?", opts: ["AB", "BC", "CA", "∠C"], a: 2, why: "∠B와 마주 보는 변은 CA예요." } },
+    { tag: "삼각형", title: "삼각형의 세 변의 길이 사이의 관계",
+      body: `<p class="big">(가장 긴 변의 길이) <mark>&lt;</mark> (나머지 두 변의 길이의 합)</p>
+             <p>이 조건을 만족해야 삼각형을 만들 수 있어요.</p>
+             <div class="rule">3, 4, 5 → 5 &lt; 3+4 ⭕ &nbsp; 2, 3, 6 → 6 &gt; 2+3 ❌</div>`,
+      quiz: { q: "삼각형을 만들 수 있는 세 변의 길이는?", opts: ["1, 2, 3", "2, 3, 6", "4, 5, 8", "3, 3, 7"], a: 2, why: "8 &lt; 4+5 = 9 이므로 만들 수 있어요. 1, 2, 3은 3 = 1+2라서 안 돼요." } },
+    { tag: "삼각형 작도", title: "삼각형이 하나로 정해지는 경우",
+      body: `<div class="rule">① <b>세 변</b>의 길이가 주어질 때</div>
+             <div class="rule">② <b>두 변</b>의 길이와 그 <b>끼인각</b>의 크기가 주어질 때</div>
+             <div class="rule">③ <b>한 변</b>의 길이와 그 <b>양 끝 각</b>의 크기가 주어질 때</div>
+             <p class="sub">⚠ 세 각의 크기만 주어지면 모양은 같아도 크기가 여러 가지라 하나로 정해지지 않아요.</p>`,
+      quiz: { q: "삼각형 ABC가 하나로 정해지지 않는 것은?", opts: ["AB, BC, CA", "AB, BC, ∠B", "BC, ∠B, ∠C", "∠A, ∠B, ∠C"], a: 3, why: "세 각만 알면 크기가 다른 삼각형이 무수히 많아요." } },
+    { tag: "합동", title: "합동",
+      body: `<p class="big">모양과 크기가 같아서 <mark>완전히 포개어지는</mark> 두 도형을 <mark>합동</mark>이라고 해요. (△ABC ≡ △DEF)</p>
+             <div class="rule">포개어지는 꼭짓점, 변, 각을 각각 <b>대응점, 대응변, 대응각</b>이라고 해요.</div>
+             <div class="rule">합동인 도형은 대응변의 길이와 대응각의 크기가 각각 <b>같아요</b>.</div>`,
+      quiz: { q: "△ABC ≡ △DEF 일 때 ∠B의 대응각은?", opts: ["∠D", "∠E", "∠F", "∠A"], a: 1, why: "쓴 순서대로 A↔D, B↔E, C↔F가 대응해요." } },
+    { tag: "합동 조건", title: "삼각형의 합동 조건",
+      widget: ["table", { head: ["조건", "뜻"], rows: [["<b>SSS</b> 합동", "세 쌍의 대응변의 길이가 각각 같다"], ["<b>SAS</b> 합동", "두 쌍의 대응변의 길이가 같고, 그 끼인각의 크기가 같다"], ["<b>ASA</b> 합동", "한 쌍의 대응변의 길이가 같고, 그 양 끝 각의 크기가 각각 같다"]] }],
+      body: `<p>S는 변(Side), A는 각(Angle)이에요.</p>`,
+      quiz: { q: "AB=DE, BC=EF, ∠B=∠E 일 때 △ABC ≡ △DEF 인 합동 조건은?", opts: ["SSS", "SAS", "ASA", "AAA"], a: 1, why: "두 변과 그 끼인각이 같으니 SAS 합동이에요." } },
+    { tag: "합동 조건", title: "합동 조건 찾기 연습",
+      body: `<p>주어진 조건에서 <b>변(S)</b>과 <b>각(A)</b>의 순서를 살펴봐요.</p>
+             <div class="rule">변-각-변 → SAS · 각-변-각 → ASA</div>
+             <p class="sub">⚠ 두 변과 끼인각이 <b>아닌</b> 각이 같으면 합동이라고 할 수 없어요.</p>`,
+      quiz: { q: "BC=EF, ∠B=∠E, ∠C=∠F 일 때 합동 조건은?", opts: ["SSS", "SAS", "ASA", "합동 아님"], a: 2, why: "변 BC와 그 양 끝 각 ∠B, ∠C가 같으니 ASA 합동이에요." } }
+  ],
+  summary: [
+    { h: "작도", t: `<b class="k">눈금 없는 자</b>와 <b class="k">컴퍼스</b>만으로 도형을 그리는 것` },
+    { h: "대변 · 대각", t: `한 각과 마주 보는 변: <b class="k">대변</b> · 한 변과 마주 보는 각: <b class="k">대각</b>` },
+    { h: "세 변의 관계", t: `가장 긴 변 <b class="k">&lt;</b> 나머지 두 변의 합` },
+    { h: "삼각형이 하나로 정해질 때", t: `<b class="k">세 변</b> · <b class="k">두 변과 끼인각</b> · <b class="k">한 변과 양 끝 각</b>` },
+    { h: "합동", t: `모양과 크기가 같아 완전히 포개어지는 도형 (기호 <b class="k">≡</b>)` },
+    { h: "합동 조건", t: `<b class="k">SSS</b> · <b class="k">SAS</b> (끼인각) · <b class="k">ASA</b> (양 끝 각)` }
+  ],
+  test: [
+    { q: "작도의 뜻을 쓰세요.", a: "눈금 없는 자와 컴퍼스만을 사용하여 도형을 그리는 것" },
+    { q: "작도에서 컴퍼스의 쓰임 두 가지를 쓰세요.", a: "원 그리기, 선분의 길이를 재어 옮기기" },
+    { q: "삼각형의 세 변의 길이 사이의 관계를 쓰세요.", a: "가장 긴 변의 길이는 나머지 두 변의 길이의 합보다 작다" },
+    { q: "삼각형이 하나로 정해지는 세 가지 경우를 쓰세요.", a: "세 변의 길이 / 두 변의 길이와 그 끼인각의 크기 / 한 변의 길이와 그 양 끝 각의 크기" },
+    { q: "합동의 뜻을 쓰세요.", a: "모양과 크기가 같아서 완전히 포개어지는 두 도형" },
+    { q: "SSS 합동의 뜻을 쓰세요.", a: "세 쌍의 대응변의 길이가 각각 같다" },
+    { q: "SAS 합동의 뜻을 쓰세요.", a: "두 쌍의 대응변의 길이가 각각 같고, 그 끼인각의 크기가 같다" },
+    { q: "ASA 합동의 뜻을 쓰세요.", a: "한 쌍의 대응변의 길이가 같고, 그 양 끝 각의 크기가 각각 같다" }
+  ]
+},
+{
+  id: "m1plane", grade: "중1-2", no: "8단원", title: "평면도형의 성질", emoji: "⬡", color: "#f97316",
+  cards: [
+    { tag: "다각형", title: "다각형과 내각·외각",
+      body: `<p>선분으로만 둘러싸인 평면도형을 <mark>다각형</mark>이라고 해요.</p>
+             <div class="rule"><b>내각</b>: 다각형의 이웃하는 두 변이 이루는 내부의 각</div>
+             <div class="rule"><b>외각</b>: 한 변과 그 이웃한 변의 연장선이 이루는 각</div>
+             <p class="big">(내각) + (외각) = <mark>180°</mark></p>
+             <p class="sub"><b>정다각형</b>: 모든 변의 길이와 모든 내각의 크기가 같은 다각형</p>`,
+      quiz: { q: "한 내각이 100°이면 그 외각의 크기는?", opts: ["80°", "100°", "180°", "260°"], a: 0, why: "180° − 100° = 80°" } },
+    { tag: "대각선", title: "대각선의 개수",
+      body: `<p>n각형의 한 꼭짓점에서 그을 수 있는 대각선: <b>(n − 3)개</b></p>
+             <p class="big">n각형의 대각선 개수 = <mark>n(n − 3) / 2</mark></p>`,
+      widget: ["table", { head: ["다각형", "사각형", "오각형", "육각형"], rows: [["한 꼭짓점에서", "1", "2", "3"], ["대각선 전체", "2", "5", "9"]] }],
+      quiz: { q: "칠각형의 대각선의 개수는?", opts: ["7개", "12개", "14개", "21개"], a: 2, why: "7×(7−3)÷2 = 14개" } },
+    { tag: "삼각형", title: "삼각형의 내각과 외각",
+      body: `<p class="big">삼각형의 세 내각의 크기의 합은 <mark>180°</mark>예요.</p>
+             <p class="big">한 외각의 크기는 그와 이웃하지 않는 <mark>두 내각의 크기의 합</mark>과 같아요.</p>
+             <div class="fig"><svg viewBox="0 0 260 130"><path d="M90 15 L20 115 L190 115 Z" fill="none" stroke="#333" stroke-width="2"/><line x1="190" y1="115" x2="250" y2="115" stroke="#333" stroke-width="2" stroke-dasharray="5 4"/><g font-size="13"><text x="84" y="40" fill="#2350c8">50°</text><text x="34" y="108" fill="#2350c8">60°</text><text x="204" y="108" fill="#e2231a">110°</text></g></svg></div>`,
+      quiz: { q: "두 내각이 40°, 75°인 삼각형에서 나머지 한 내각의 외각은?", opts: ["65°", "115°", "105°", "140°"], a: 1, why: "이웃하지 않는 두 내각의 합 40° + 75° = 115°" } },
+    { tag: "내각의 합", title: "다각형의 내각의 크기의 합",
+      body: `<p>n각형은 한 꼭짓점에서 대각선을 그으면 삼각형 <b>(n − 2)개</b>로 나뉘어요.</p>
+             <p class="big">n각형의 내각의 합 = <mark>180° × (n − 2)</mark></p>
+             <p class="sub">정n각형의 한 내각 = 180° × (n − 2) / n</p>`,
+      widget: ["table", { head: ["", "삼각형", "사각형", "오각형", "육각형"], rows: [["내각의 합", "180°", "360°", "540°", "720°"]] }],
+      quiz: { q: "정육각형의 한 내각의 크기는?", opts: ["108°", "120°", "135°", "720°"], a: 1, why: "720° ÷ 6 = 120°" } },
+    { tag: "외각의 합", title: "다각형의 외각의 크기의 합",
+      body: `<p class="big">다각형의 외각의 크기의 합은 항상 <mark>360°</mark>예요.</p>
+             <p class="sub">정n각형의 한 외각 = 360° / n</p>`,
+      quiz: { q: "한 외각의 크기가 45°인 정다각형은?", opts: ["정육각형", "정팔각형", "정십각형", "정오각형"], a: 1, why: "360° ÷ 45° = 8 → 정팔각형" } },
+    { tag: "원", title: "원과 부채꼴",
+      body: `<div class="fig"><svg viewBox="0 0 240 170"><circle cx="110" cy="90" r="70" fill="none" stroke="#333" stroke-width="2"/><path d="M110 90 L180 90 A70 70 0 0 0 145 29.4 Z" fill="color-mix(in srgb,var(--c) 25%,#fff)" stroke="var(--c)" stroke-width="2"/><line x1="40" y1="90" x2="180" y2="90" stroke="#333" stroke-dasharray="4 3"/><circle cx="110" cy="90" r="3"/><g font-size="13"><text x="100" y="105">O</text><path d="M128 90 A18 18 0 0 0 119 74.4" fill="none" stroke="#2350c8" stroke-width="1.5"/><text x="146" y="58" fill="var(--c)">부채꼴</text><text x="170" y="40" fill="#e2231a">호</text><text x="131" y="84" font-size="11" fill="#2350c8">중심각</text></g></svg></div>
+             <div class="rule"><b>호</b>: 원 위의 두 점을 양 끝으로 하는 원의 일부</div>
+             <div class="rule"><b>현</b>: 원 위의 두 점을 이은 선분 (가장 긴 현 = 지름)</div>
+             <div class="rule"><b>부채꼴</b>: 두 반지름과 호로 이루어진 도형 · <b>중심각</b>: 두 반지름이 이루는 각</div>`,
+      quiz: { q: "원에서 가장 긴 현은?", opts: ["반지름", "지름", "호", "부채꼴"], a: 1, why: "원의 중심을 지나는 현인 지름이 가장 길어요." } },
+    { tag: "중심각", title: "중심각과 호·넓이·현",
+      body: `<p class="big">부채꼴의 <mark>호의 길이와 넓이는 중심각의 크기에 정비례</mark>해요.</p>
+             <div class="rule">⚠ <b>현의 길이</b>는 중심각의 크기에 정비례하지 <b>않아요</b>.</div>
+             <p class="sub">크기가 같은 중심각에 대한 호의 길이와 현의 길이는 각각 같아요.</p>`,
+      quiz: { q: "중심각의 크기에 정비례하지 않는 것은?", opts: ["호의 길이", "부채꼴의 넓이", "현의 길이", "모두 정비례"], a: 2, why: "중심각이 2배가 되어도 현의 길이는 2배가 되지 않아요." } },
+    { tag: "부채꼴", title: "원의 둘레·넓이와 부채꼴",
+      body: `<p>반지름이 r인 원: 둘레 <b>2πr</b>, 넓이 <b>πr<sup>2</sup></b> (π: 원주율)</p>
+             <div class="rule">부채꼴 호의 길이 l = 2πr × (x/360)</div>
+             <div class="rule">부채꼴의 넓이 S = πr<sup>2</sup> × (x/360) = <b>½ r l</b></div>`,
+      quiz: { q: "반지름 6 cm, 중심각 60°인 부채꼴의 호의 길이는?", opts: ["π cm", "2π cm", "6π cm", "12π cm"], a: 1, why: "2π×6×60/360 = 2π cm" } }
+  ],
+  summary: [
+    { h: "내각 + 외각", t: `한 꼭짓점에서 (내각) + (외각) = <b class="k">180°</b>` },
+    { h: "대각선 개수", t: `n각형: <b class="k">n(n−3)/2</b> (한 꼭짓점에서 n−3개)` },
+    { h: "삼각형", t: `내각의 합 <b class="k">180°</b> · 한 외각 = 이웃하지 않는 <b class="k">두 내각의 합</b>` },
+    { h: "내각의 합", t: `n각형: <b class="k">180°×(n−2)</b>` },
+    { h: "외각의 합", t: `모든 다각형: <b class="k">360°</b>` },
+    { h: "부채꼴", t: `호의 길이와 넓이는 중심각에 <b class="k">정비례</b> · 현의 길이는 정비례 <b class="k">하지 않는다</b>` },
+    { h: "공식", t: `l = 2πr × x/360 · S = πr² × x/360 = <b class="k">½rl</b>` }
+  ],
+  test: [
+    { q: "n각형의 대각선의 개수 공식을 쓰세요.", a: "n(n−3)/2" },
+    { q: "삼각형의 외각의 성질을 쓰세요.", a: "한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합과 같다" },
+    { q: "n각형의 내각의 크기의 합을 쓰세요.", a: "180° × (n−2)" },
+    { q: "다각형의 외각의 크기의 합은?", a: "360°" },
+    { q: "정오각형의 한 내각의 크기는?", a: "108°" },
+    { q: "현과 부채꼴의 뜻을 쓰세요.", a: "현: 원 위의 두 점을 이은 선분 / 부채꼴: 두 반지름과 호로 이루어진 도형" },
+    { q: "중심각의 크기에 정비례하는 것 두 가지를 쓰세요.", a: "호의 길이, 부채꼴의 넓이" },
+    { q: "반지름 r, 호의 길이 l인 부채꼴의 넓이를 쓰세요.", a: "½ r l" }
+  ]
+},
+{
+  id: "m1solid", grade: "중1-2", no: "9단원", title: "입체도형의 성질", emoji: "🧊", color: "#0ea5e9",
+  cards: [
+    { tag: "다면체", title: "다면체",
+      body: `<p class="big">다각형인 면으로만 둘러싸인 입체도형을 <mark>다면체</mark>라고 해요.</p>
+             <div class="rule"><b>면</b>: 둘러싼 다각형 · <b>모서리</b>: 면과 면이 만나는 선분 · <b>꼭짓점</b>: 모서리와 모서리가 만나는 점</div>
+             <p class="sub">면이 4개 → 사면체, 5개 → 오면체, …</p>`,
+      quiz: { q: "다면체가 아닌 것은?", opts: ["삼각기둥", "사각뿔", "원기둥", "정육면체"], a: 2, why: "원기둥은 곡면이 있어서 다면체가 아니에요." } },
+    { tag: "다면체", title: "각기둥 · 각뿔 · 각뿔대",
+      widget: ["table", { head: ["n각", "기둥", "뿔", "뿔대"], rows: [["면", "n+2", "n+1", "n+2"], ["모서리", "3n", "2n", "3n"], ["꼭짓점", "2n", "n+1", "2n"]] }],
+      body: `<p><b>각뿔대</b>: 각뿔을 밑면에 평행한 평면으로 잘라 생긴 두 입체도형 중 각뿔이 아닌 쪽</p>`,
+      quiz: { q: "오각뿔의 모서리의 개수는?", opts: ["5개", "6개", "10개", "15개"], a: 2, why: "n각뿔의 모서리는 2n개 → 10개" } },
+    { tag: "정다면체", title: "정다면체",
+      body: `<p>모든 면이 <b>합동인 정다각형</b>이고, 각 꼭짓점에 모인 면의 개수가 <b>같은</b> 다면체예요.</p>
+             <p class="big">정다면체는 <mark>5가지</mark>뿐이에요.</p>`,
+      widget: ["table", { head: ["이름", "면 모양", "한 꼭짓점의 면 수"], rows: [["정사면체", "정삼각형", "3"], ["정육면체", "정사각형", "3"], ["정팔면체", "정삼각형", "4"], ["정십이면체", "정오각형", "3"], ["정이십면체", "정삼각형", "5"]] }],
+      quiz: { q: "면의 모양이 정오각형인 정다면체는?", opts: ["정육면체", "정팔면체", "정십이면체", "정이십면체"], a: 2, why: "정오각형 면은 정십이면체뿐이에요." } },
+    { tag: "회전체", title: "회전체",
+      body: `<p class="big">평면도형을 한 직선을 축으로 하여 <mark>1회전</mark>시켜 만든 입체도형을 <mark>회전체</mark>라고 해요.</p>
+             <div class="rule"><b>회전축</b>: 축이 되는 직선 · <b>모선</b>: 옆면을 만드는 선분</div>
+             <div class="rule">직사각형 → <b>원기둥</b> · 직각삼각형 → <b>원뿔</b> · 반원 → <b>구</b> · 사다리꼴 → <b>원뿔대</b></div>`,
+      quiz: { q: "직각삼각형을 한 변을 축으로 1회전 시키면?", opts: ["원기둥", "원뿔", "구", "원뿔대"], a: 1, why: "직각을 낀 한 변을 축으로 돌리면 원뿔이 돼요." } },
+    { tag: "회전체", title: "회전체의 단면",
+      body: `<div class="rule">회전축에 <b>수직</b>인 평면으로 자르면 → 항상 <b>원</b></div>
+             <div class="rule">회전축을 <b>포함</b>하는 평면으로 자르면 → 회전축에 대해 <b>선대칭</b>인 도형 (모두 합동)</div>
+             <p class="sub">예) 원기둥을 회전축을 포함하는 평면으로 자르면 직사각형</p>`,
+      quiz: { q: "원뿔을 회전축을 포함하는 평면으로 자른 단면은?", opts: ["원", "직사각형", "이등변삼각형", "사다리꼴"], a: 2, why: "원뿔의 회전축을 포함하는 단면은 이등변삼각형이에요." } },
+    { tag: "겉넓이", title: "기둥의 겉넓이와 부피",
+      body: `<div class="rule"><b>겉넓이</b> = (밑넓이) × 2 + (옆넓이)</div>
+             <div class="rule"><b>부피</b> = (밑넓이) × (높이)</div>
+             <p>원기둥 (반지름 r, 높이 h)</p>
+             <p class="eq">겉넓이 = 2πr<sup>2</sup> + 2πrh &nbsp; 부피 = πr<sup>2</sup>h</p>`,
+      quiz: { q: "반지름 3 cm, 높이 5 cm인 원기둥의 부피는?", opts: ["15π cm³", "30π cm³", "45π cm³", "75π cm³"], a: 2, why: "π×3²×5 = 45π cm³" } },
+    { tag: "부피", title: "뿔의 겉넓이와 부피",
+      body: `<div class="rule"><b>겉넓이</b> = (밑넓이) + (옆넓이)</div>
+             <p class="big">뿔의 부피 = <mark>⅓ × (밑넓이) × (높이)</mark></p>
+             <p class="sub">밑면과 높이가 같은 기둥 부피의 ⅓이에요.</p>
+             <p class="eq">원뿔 (반지름 r, 모선 l, 높이 h): 겉넓이 = πr<sup>2</sup> + πrl, 부피 = ⅓πr<sup>2</sup>h</p>`,
+      quiz: { q: "밑넓이 12 cm², 높이 5 cm인 사각뿔의 부피는?", opts: ["20 cm³", "60 cm³", "17 cm³", "30 cm³"], a: 0, why: "⅓ × 12 × 5 = 20 cm³" } },
+    { tag: "구", title: "구의 겉넓이와 부피",
+      body: `<p>반지름이 r인 구</p>
+             <p class="eq">겉넓이 = 4πr<sup>2</sup> &nbsp;&nbsp; 부피 = 4/3 πr<sup>3</sup></p>
+             <div class="rule">원뿔 : 구 : 원기둥 의 부피 비 = <b>1 : 2 : 3</b> (원기둥에 꼭 맞게 들어갈 때)</div>`,
+      quiz: { q: "반지름 3 cm인 구의 겉넓이는?", opts: ["9π cm²", "12π cm²", "36π cm²", "36 cm²"], a: 2, why: "4π×3² = 36π cm²" } }
+  ],
+  summary: [
+    { h: "다면체", t: `<b class="k">다각형</b>인 면으로만 둘러싸인 입체도형` },
+    { h: "정다면체", t: `<b class="k">5가지</b>: 정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체` },
+    { h: "회전체", t: `평면도형을 한 직선을 축으로 <b class="k">1회전</b>시켜 만든 입체도형` },
+    { h: "회전체의 단면", t: `축에 수직 → <b class="k">원</b> · 축을 포함 → <b class="k">선대칭</b> 도형` },
+    { h: "기둥", t: `겉넓이 = 밑넓이×2 + 옆넓이 · 부피 = <b class="k">밑넓이 × 높이</b>` },
+    { h: "뿔", t: `부피 = <b class="k">⅓ × 밑넓이 × 높이</b>` },
+    { h: "구", t: `겉넓이 = <b class="k">4πr²</b> · 부피 = <b class="k">4/3 πr³</b>` }
+  ],
+  test: [
+    { q: "다면체의 뜻을 쓰세요.", a: "다각형인 면으로만 둘러싸인 입체도형" },
+    { q: "n각기둥의 면, 모서리, 꼭짓점의 개수를 쓰세요.", a: "면 n+2, 모서리 3n, 꼭짓점 2n" },
+    { q: "정다면체의 조건 두 가지를 쓰세요.", a: "모든 면이 합동인 정다각형이다 / 각 꼭짓점에 모인 면의 개수가 같다" },
+    { q: "정다면체 5가지를 쓰세요.", a: "정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체" },
+    { q: "회전체의 뜻을 쓰세요.", a: "평면도형을 한 직선을 축으로 하여 1회전 시킬 때 생기는 입체도형" },
+    { q: "회전체를 회전축에 수직인 평면으로 자른 단면은?", a: "원" },
+    { q: "뿔의 부피 공식을 쓰세요.", a: "⅓ × (밑넓이) × (높이)" },
+    { q: "반지름 r인 구의 겉넓이와 부피를 쓰세요.", a: "겉넓이 4πr², 부피 4/3 πr³" }
+  ]
+},
+{
+  id: "m1data", grade: "중1-2", no: "10단원", title: "자료의 정리와 해석", emoji: "📊", color: "#6366f1",
+  cards: [
+    { tag: "줄기와 잎 그림", title: "줄기와 잎 그림",
+      body: `<p>자료를 <b>줄기</b>(십의 자리)와 <b>잎</b>(일의 자리)으로 나눠 나타낸 그림이에요.</p>`,
+      widget: ["table", { head: ["줄기", "잎"], rows: [["1", "2 5 8"], ["2", "0 3 3 7 9"], ["3", "1 4"]] }],
+      quiz: { q: "위 줄기와 잎 그림에서 자료의 개수는?", opts: ["3개", "8개", "10개", "12개"], a: 2, why: "잎의 개수를 모두 세면 3 + 5 + 2 = 10개예요." } },
+    { tag: "도수분포표", title: "도수분포표의 용어",
+      widget: ["table", { head: ["몸무게 (kg)", "학생 수 (명)"], rows: [["40 이상 ~ 45 미만", "3"], ["45 ~ 50", "7"], ["50 ~ 55", "6"], ["55 ~ 60", "4"], ["합계", "20"]] }],
+      body: `<div class="rule"><b>변량</b>: 자료를 수량으로 나타낸 것 · <b>계급</b>: 변량을 일정한 간격으로 나눈 구간</div>
+             <div class="rule"><b>계급의 크기</b>: 구간의 너비 (5 kg) · <b>도수</b>: 각 계급에 속하는 자료의 개수</div>`,
+      quiz: { q: "위 도수분포표에서 도수가 가장 큰 계급은?", opts: ["40~45", "45~50", "50~55", "55~60"], a: 1, why: "45 kg 이상 50 kg 미만의 도수가 7명으로 가장 커요." } },
+    { tag: "히스토그램", title: "히스토그램",
+      body: `<p>가로축에 <b>계급</b>, 세로축에 <b>도수</b>를 나타내어 직사각형으로 그린 그래프예요.</p>
+             <div class="fig"><svg viewBox="0 0 300 170"><path d="M40 140 H290 M40 140 V10" stroke="#56607a" stroke-width="1.5"/><g fill="color-mix(in srgb,var(--c) 35%,#fff)" stroke="var(--c)"><rect x="50" y="98" width="55" height="42"/><rect x="105" y="42" width="55" height="98"/><rect x="160" y="56" width="55" height="84"/><rect x="215" y="84" width="55" height="56"/></g><g font-size="11" fill="#56607a" text-anchor="middle"><text x="50" y="155">40</text><text x="105" y="155">45</text><text x="160" y="155">50</text><text x="215" y="155">55</text><text x="270" y="155">60</text></g><g font-size="11" fill="#56607a" text-anchor="end"><text x="34" y="102">3</text><text x="34" y="46">7</text><text x="34" y="60">6</text><text x="34" y="88">4</text></g><path d="M77 98 L132 42 L187 56 L242 84" fill="none" stroke="#e2231a" stroke-width="2"/><g fill="#e2231a"><circle cx="77" cy="98" r="3"/><circle cx="132" cy="42" r="3"/><circle cx="187" cy="56" r="3"/><circle cx="242" cy="84" r="3"/></g></svg></div>
+             <div class="rule">직사각형의 넓이의 합 = (계급의 크기) × (도수의 총합)</div>`,
+      quiz: { q: "히스토그램에서 직사각형의 넓이는 무엇에 정비례할까요?", opts: ["계급의 크기", "도수", "계급값", "변량"], a: 1, why: "가로(계급의 크기)가 모두 같아서 넓이는 도수에 정비례해요." } },
+    { tag: "도수분포다각형", title: "도수분포다각형",
+      body: `<p>히스토그램에서 각 직사각형 윗변의 <b>중앙</b>에 점을 찍고, 양 끝에 도수가 0인 계급을 하나씩 더해 선분으로 이은 그래프예요. (위 그림의 빨간 선)</p>
+             <div class="rule">도수분포다각형과 가로축으로 둘러싸인 넓이 = <b>히스토그램의 직사각형 넓이의 합</b></div>
+             <p class="sub">두 자료의 분포를 한 그래프에 겹쳐서 비교하기 좋아요.</p>`,
+      quiz: { q: "두 집단의 분포를 비교하기에 편리한 그래프는?", opts: ["줄기와 잎 그림", "히스토그램", "도수분포다각형", "도수분포표"], a: 2, why: "도수분포다각형은 겹쳐 그려서 비교하기 편해요." } },
+    { tag: "상대도수", title: "상대도수",
+      body: `<p class="big">(상대도수) = <mark>(그 계급의 도수) ÷ (도수의 총합)</mark></p>
+             <div class="rule">상대도수의 총합은 항상 <b>1</b></div>
+             <p class="sub">도수의 총합이 다른 두 집단을 비교할 때 써요.</p>`,
+      widget: ["table", { head: ["계급(kg)", "도수", "상대도수"], rows: [["40~45", "3", "0.15"], ["45~50", "7", "0.35"], ["50~55", "6", "0.3"], ["55~60", "4", "0.2"], ["합계", "20", "1"]] }],
+      quiz: { q: "도수의 총합이 40, 어떤 계급의 도수가 10이면 상대도수는?", opts: ["0.1", "0.25", "0.4", "4"], a: 1, why: "10 ÷ 40 = 0.25" } },
+    { tag: "상대도수", title: "상대도수의 분포를 나타낸 그래프",
+      body: `<p>가로축에 계급, 세로축에 <b>상대도수</b>를 나타내어 히스토그램이나 도수분포다각형 모양으로 그려요.</p>
+             <p class="sub">도수의 총합이 다른 두 집단(예: 1반 25명, 2반 30명)을 공정하게 비교할 수 있어요.</p>`,
+      quiz: { q: "학생 수가 다른 두 반의 성적 분포를 비교할 때 알맞은 것은?", opts: ["도수", "상대도수", "계급의 크기", "변량"], a: 1, why: "총합이 다르면 도수 대신 상대도수로 비교해요." } },
+    { tag: "통계 탐구", title: "통계적 탐구 문제 해결",
+      body: `<div class="rule">① <b>문제 설정</b> → ② <b>계획 및 자료 수집</b> → ③ <b>자료 분석</b> (표, 그래프) → ④ <b>결과 해석</b></div>
+             <p class="sub">알맞은 표나 그래프를 골라 자료의 특징을 설명하고, 결론을 내려요.</p>`,
+      quiz: { q: "통계적 탐구에서 표와 그래프를 만드는 단계는?", opts: ["문제 설정", "자료 수집", "자료 분석", "결과 해석"], a: 2, why: "모은 자료를 표와 그래프로 정리하는 것은 자료 분석 단계예요." } },
+    { tag: "정리", title: "어떤 그래프를 쓸까?",
+      widget: ["table", { head: ["표·그래프", "좋은 점"], rows: [["줄기와 잎 그림", "원래 자료의 값을 알 수 있다"], ["도수분포표", "분포를 한눈에 정리"], ["히스토그램", "분포를 넓이로 쉽게 비교"], ["도수분포다각형", "두 자료를 겹쳐 비교"], ["상대도수 그래프", "총합이 다른 자료 비교"]] }],
+      body: `<p>목적에 맞는 표와 그래프를 골라 써요.</p>`,
+      quiz: { q: "원래 자료의 정확한 값을 알 수 있는 것은?", opts: ["히스토그램", "줄기와 잎 그림", "도수분포다각형", "도수분포표"], a: 1, why: "줄기와 잎 그림은 자료의 값이 그대로 남아 있어요." } }
+  ],
+  summary: [
+    { h: "도수분포표 용어", t: `<b class="k">변량</b>: 자료의 수량 · <b class="k">계급</b>: 구간 · <b class="k">도수</b>: 계급에 속하는 자료의 개수` },
+    { h: "히스토그램", t: `가로축 <b class="k">계급</b>, 세로축 <b class="k">도수</b> · 넓이의 합 = 계급의 크기 × 도수의 총합` },
+    { h: "도수분포다각형", t: `직사각형 윗변의 <b class="k">중앙</b>을 이은 그래프 · 넓이 = 히스토그램 넓이의 합` },
+    { h: "상대도수", t: `(그 계급의 도수) ÷ <b class="k">(도수의 총합)</b> · 총합은 항상 <b class="k">1</b>` },
+    { h: "통계적 탐구", t: `문제 설정 → 계획·자료 수집 → <b class="k">자료 분석</b> → 결과 해석` }
+  ],
+  test: [
+    { q: "변량, 계급, 도수의 뜻을 쓰세요.", a: "변량: 자료를 수량으로 나타낸 것 / 계급: 변량을 일정한 간격으로 나눈 구간 / 도수: 각 계급에 속하는 자료의 개수" },
+    { q: "히스토그램의 직사각형 넓이의 합을 구하는 식을 쓰세요.", a: "(계급의 크기) × (도수의 총합)" },
+    { q: "도수분포다각형은 어떻게 그리나요?", a: "히스토그램 각 직사각형 윗변의 중앙에 점을 찍고 양 끝에 도수 0인 계급을 추가해 선분으로 잇는다" },
+    { q: "상대도수를 구하는 식을 쓰세요.", a: "(그 계급의 도수) ÷ (도수의 총합)" },
+    { q: "상대도수의 총합은?", a: "1" },
+    { q: "도수의 총합이 다른 두 집단을 비교할 때 쓰는 것은?", a: "상대도수" },
+    { q: "통계적 탐구의 4단계를 쓰세요.", a: "문제 설정 → 계획 및 자료 수집 → 자료 분석 → 결과 해석" }
+  ]
+}
+);
+
+/* ================= 중2 ================= */
+UNITS.push(
+{
+  id: "m2rational", grade: "중2-1", no: "1단원", title: "유리수와 순환소수", emoji: "🔁", color: "#ef4444",
+  cards: [
+    { tag: "소수", title: "유한소수와 무한소수",
+      body: `<div class="rule"><b>유한소수</b>: 소수점 아래 0이 아닌 숫자가 <b>유한 개</b> (0.25, 1.4)</div>
+             <div class="rule"><b>무한소수</b>: 소수점 아래 0이 아닌 숫자가 <b>무한히</b> 계속됨 (0.333…, π)</div>`,
+      quiz: { q: "유한소수인 것은?", opts: ["0.333…", "0.125", "π", "1.0101…"], a: 1, why: "0.125는 소수점 아래 숫자가 3개로 끝나요." } },
+    { tag: "순환소수", title: "순환소수와 순환마디",
+      body: `<p class="big">소수점 아래 어떤 자리부터 같은 숫자의 배열이 <mark>한없이 되풀이</mark>되는 무한소수를 <mark>순환소수</mark>라고 해요.</p>
+             <div class="rule"><b>순환마디</b>: 되풀이되는 한 부분</div>
+             <p class="eq">0.272727… = 0.<span style="text-decoration:overline">27</span> &nbsp; 1.2555… = 1.2<span style="text-decoration:overline">5</span></p>
+             <p class="sub">순환마디의 양 끝 숫자 위에 점을 찍어 나타내요.</p>`,
+      quiz: { q: "3.1454545…의 순환마디는?", opts: ["45", "54", "145", "4545"], a: 0, why: "소수점 아래 둘째 자리부터 45가 되풀이돼요." } },
+    { tag: "유한소수 판별", title: "유한소수로 나타낼 수 있는 분수",
+      body: `<p>기약분수로 나타낸 뒤 <b>분모를 소인수분해</b>해요.</p>
+             <p class="big">분모의 소인수가 <mark>2나 5뿐</mark>이면 유한소수로 나타낼 수 있어요.</p>
+             <div class="rule">3/20 = 3/(2<sup>2</sup>×5) → 유한소수 ⭕ (0.15)</div>
+             <div class="rule">1/6 = 1/(2×3) → 3이 있어서 순환소수 ❌</div>`,
+      quiz: { q: "유한소수로 나타낼 수 있는 것은?", opts: ["1/3", "2/15", "7/40", "5/12"], a: 2, why: "40 = 2<sup>3</sup>×5 → 소인수가 2와 5뿐이에요." } },
+    { tag: "주의", title: "꼭 기약분수로 만든 뒤 판별!",
+      body: `<p class="eq">3/12 = 1/4 = 1/2<sup>2</sup> → 유한소수 ⭕</p>
+             <p>분모에 3이 있어 보여도 약분하면 사라질 수 있어요.</p>
+             <p class="sub">⚠ 분자와 분모를 먼저 약분하고 판별해요.</p>`,
+      quiz: { q: "21/(2×3×7) 은?", opts: ["유한소수", "순환소수", "정수", "판별할 수 없다"], a: 0, why: "약분하면 1/2이라서 유한소수예요." } },
+    { tag: "분수로", title: "순환소수를 분수로 (원리)",
+      body: `<p>x = 0.<span style="text-decoration:overline">4</span> 라고 하면</p>
+             <p class="eq">10x = 4.444… <br>− &nbsp;&nbsp;x = 0.444…<br>9x = 4 → x = 4/9</p>
+             <p class="sub">소수점 아래 순환하는 부분이 같아지도록 10의 거듭제곱을 곱해서 빼요.</p>`,
+      quiz: { q: "0.<span style='text-decoration:overline'>7</span> 을 분수로 나타내면?", opts: ["7/10", "7/9", "7/99", "1/7"], a: 1, why: "10x − x = 7 → x = 7/9" } },
+    { tag: "분수로", title: "순환소수를 분수로 (공식)",
+      body: `<div class="rule">분모: 순환마디 숫자 개수만큼 <b>9</b>, 소수점 아래 순환하지 않는 숫자 개수만큼 <b>0</b></div>
+             <div class="rule">분자: (전체 수) − (순환하지 않는 부분)</div>
+             <p class="eq">0.<span style="text-decoration:overline">23</span> = 23/99 &nbsp;&nbsp; 0.1<span style="text-decoration:overline">6</span> = (16−1)/90 = 15/90 = 1/6</p>`,
+      quiz: { q: "1.<span style='text-decoration:overline'>2</span> 를 분수로 나타내면?", opts: ["12/9", "11/9", "12/10", "11/10"], a: 1, why: "(12 − 1)/9 = 11/9" } },
+    { tag: "유리수", title: "유리수와 소수의 관계",
+      body: `<p class="big">유한소수와 순환소수는 모두 <mark>유리수</mark>예요.</p>
+             <div class="rule">유리수 = 정수 + 유한소수 + 순환소수</div>
+             <div class="rule">순환하지 않는 무한소수(π 등)는 유리수가 <b>아니에요</b>.</div>`,
+      quiz: { q: "옳지 않은 것은?", opts: ["순환소수는 유리수이다", "유한소수는 유리수이다", "모든 무한소수는 유리수이다", "정수는 유리수이다"], a: 2, why: "순환하지 않는 무한소수(π)는 유리수가 아니에요." } },
+    { tag: "정리", title: "한눈에 정리",
+      widget: ["table", { head: ["분수 (기약분수)", "분모의 소인수", "소수"], rows: [["7/20", "2, 5", "유한소수 0.35"], ["5/6", "2, 3", "순환소수 0.8<span style='text-decoration:overline'>3</span>"], ["4/11", "11", "순환소수 0.<span style='text-decoration:overline'>36</span>"]] }],
+      body: `<p>분모의 소인수에 2, 5 이외의 수가 있으면 순환소수가 돼요.</p>`,
+      quiz: { q: "a/(2×3²) 가 유한소수가 되려면 a는 어떤 수의 배수여야 할까요?", opts: ["2", "3", "6", "9"], a: 3, why: "분모의 3²이 약분되어 사라져야 하므로 a는 9의 배수예요." } }
+  ],
+  summary: [
+    { h: "유한소수 · 무한소수", t: `0이 아닌 숫자가 <b class="k">유한 개</b> / <b class="k">무한히</b> 계속` },
+    { h: "순환소수", t: `같은 숫자의 배열이 한없이 <b class="k">되풀이</b>되는 무한소수 · 되풀이 부분: <b class="k">순환마디</b>` },
+    { h: "유한소수 판별", t: `<b class="k">기약분수</b>로 만든 뒤 분모의 소인수가 <b class="k">2나 5뿐</b>이면 유한소수` },
+    { h: "순환소수 → 분수", t: `분모: 순환마디 숫자 수만큼 <b class="k">9</b>, 순환하지 않는 숫자 수만큼 <b class="k">0</b>` },
+    { h: "유리수", t: `유한소수, <b class="k">순환소수</b>는 모두 유리수` }
+  ],
+  test: [
+    { q: "순환소수의 뜻을 쓰세요.", a: "소수점 아래 어떤 자리부터 같은 숫자의 배열이 한없이 되풀이되는 무한소수" },
+    { q: "순환마디의 뜻을 쓰세요.", a: "순환소수에서 되풀이되는 한 부분" },
+    { q: "분수가 유한소수가 되는 조건을 쓰세요.", a: "기약분수로 나타냈을 때 분모의 소인수가 2나 5뿐이다" },
+    { q: "11/40 은 유한소수인가요? 이유는?", a: "유한소수, 40 = 2³×5 로 소인수가 2와 5뿐" },
+    { q: "0.<span style='text-decoration:overline'>45</span> 를 분수로 나타내세요.", a: "45/99 = 5/11" },
+    { q: "0.3<span style='text-decoration:overline'>2</span> 를 분수로 나타내세요.", a: "(32−3)/90 = 29/90" },
+    { q: "유리수와 소수의 관계를 쓰세요.", a: "유한소수와 순환소수는 모두 유리수이다" }
+  ]
+},
+{
+  id: "m2expr", grade: "중2-1", no: "2단원", title: "식의 계산", emoji: "✖️", color: "#10b981",
+  cards: [
+    { tag: "지수법칙", title: "지수법칙 ① 곱셈",
+      body: `<p class="big">a<sup>m</sup> × a<sup>n</sup> = <mark>a<sup>m+n</sup></mark></p>
+             <p class="eq">2<sup>3</sup> × 2<sup>4</sup> = 2<sup>7</sup></p>
+             <p class="sub">밑이 같을 때 지수끼리 더해요.</p>`,
+      quiz: { q: "x<sup>2</sup> × x<sup>5</sup> = ?", opts: ["x<sup>7</sup>", "x<sup>10</sup>", "2x<sup>7</sup>", "x<sup>3</sup>"], a: 0, why: "지수끼리 더해서 x<sup>7</sup>" } },
+    { tag: "지수법칙", title: "지수법칙 ② 거듭제곱의 거듭제곱",
+      body: `<p class="big">(a<sup>m</sup>)<sup>n</sup> = <mark>a<sup>mn</sup></mark></p>
+             <p class="eq">(x<sup>3</sup>)<sup>2</sup> = x<sup>6</sup></p>`,
+      quiz: { q: "(a<sup>4</sup>)<sup>3</sup> = ?", opts: ["a<sup>7</sup>", "a<sup>12</sup>", "a<sup>64</sup>", "3a<sup>4</sup>"], a: 1, why: "지수끼리 곱해서 a<sup>12</sup>" } },
+    { tag: "지수법칙", title: "지수법칙 ③ 나눗셈",
+      body: `<div class="rule">m &gt; n 이면 a<sup>m</sup> ÷ a<sup>n</sup> = <b>a<sup>m−n</sup></b></div>
+             <div class="rule">m = n 이면 <b>1</b></div>
+             <div class="rule">m &lt; n 이면 <b>1 / a<sup>n−m</sup></b></div>`,
+      quiz: { q: "x<sup>3</sup> ÷ x<sup>7</sup> = ?", opts: ["x<sup>4</sup>", "x<sup>−4</sup>", "1/x<sup>4</sup>", "1"], a: 2, why: "m &lt; n 이므로 1/x<sup>7−3</sup> = 1/x<sup>4</sup>" } },
+    { tag: "지수법칙", title: "지수법칙 ④ 곱·몫의 거듭제곱",
+      body: `<p class="eq">(ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup> &nbsp;&nbsp; (a/b)<sup>n</sup> = a<sup>n</sup>/b<sup>n</sup></p>
+             <p class="eq">(−2x<sup>2</sup>)<sup>3</sup> = −8x<sup>6</sup></p>
+             <p class="sub">⚠ 계수와 부호도 모두 거듭제곱해요.</p>`,
+      quiz: { q: "(3a<sup>2</sup>b)<sup>2</sup> = ?", opts: ["6a<sup>4</sup>b<sup>2</sup>", "9a<sup>4</sup>b<sup>2</sup>", "9a<sup>4</sup>b", "3a<sup>4</sup>b<sup>2</sup>"], a: 1, why: "3<sup>2</sup>a<sup>4</sup>b<sup>2</sup> = 9a<sup>4</sup>b<sup>2</sup>" } },
+    { tag: "단항식", title: "단항식의 곱셈과 나눗셈",
+      body: `<div class="rule"><b>곱셈</b>: 계수끼리, 문자끼리 곱해요. 3x × 4x<sup>2</sup> = <b>12x<sup>3</sup></b></div>
+             <div class="rule"><b>나눗셈</b>: 분수로 만들거나 역수를 곱해요. 8a<sup>3</sup> ÷ 2a = <b>4a<sup>2</sup></b></div>`,
+      quiz: { q: "6x<sup>2</sup>y ÷ 3xy = ?", opts: ["2x", "2xy", "3x", "18x<sup>3</sup>y<sup>2</sup>"], a: 0, why: "6/3 = 2, x<sup>2</sup>/x = x, y/y = 1 → 2x" } },
+    { tag: "다항식", title: "다항식의 덧셈과 뺄셈",
+      body: `<p>괄호를 풀고 <b>동류항</b>끼리 계산해요.</p>
+             <p class="eq">(2x + 3y) − (x − y) = x + 4y</p>
+             <div class="rule"><b>이차식</b>: 차수가 가장 큰 항의 차수가 2인 다항식 (x<sup>2</sup> − 3x + 1)</div>`,
+      quiz: { q: "(3a − 2b) − (a + b) = ?", opts: ["2a − b", "2a − 3b", "4a − 3b", "2a + 3b"], a: 1, why: "3a − 2b − a − b = 2a − 3b" } },
+    { tag: "다항식", title: "단항식과 다항식의 곱셈",
+      body: `<p class="big"><mark>분배법칙</mark>으로 전개해요.</p>
+             <p class="eq">2x(3x − y) = 6x<sup>2</sup> − 2xy</p>
+             <p class="sub">전개: 괄호를 풀어 하나의 다항식으로 나타내는 것</p>`,
+      quiz: { q: "−a(a − 4) 를 전개하면?", opts: ["−a<sup>2</sup> − 4a", "−a<sup>2</sup> + 4a", "a<sup>2</sup> − 4a", "−a<sup>2</sup> + 4"], a: 1, why: "−a×a = −a<sup>2</sup>, −a×(−4) = +4a" } },
+    { tag: "다항식", title: "다항식 ÷ 단항식",
+      body: `<p>다항식의 <b>각 항</b>을 단항식으로 나눠요.</p>
+             <p class="eq">(6x<sup>2</sup> + 4x) ÷ 2x = 3x + 2</p>`,
+      quiz: { q: "(9a<sup>2</sup>b − 3ab) ÷ 3a = ?", opts: ["3ab − b", "3ab − 3b", "3a − b", "3ab − ab"], a: 0, why: "9a<sup>2</sup>b/3a = 3ab, 3ab/3a = b → 3ab − b" } }
+  ],
+  summary: [
+    { h: "지수법칙 ①", t: `a<sup>m</sup> × a<sup>n</sup> = <b class="k">a<sup>m+n</sup></b>` },
+    { h: "지수법칙 ②", t: `(a<sup>m</sup>)<sup>n</sup> = <b class="k">a<sup>mn</sup></b>` },
+    { h: "지수법칙 ③", t: `a<sup>m</sup> ÷ a<sup>n</sup>: m&gt;n → <b class="k">a<sup>m−n</sup></b>, m=n → <b class="k">1</b>, m&lt;n → <b class="k">1/a<sup>n−m</sup></b>` },
+    { h: "지수법칙 ④", t: `(ab)<sup>n</sup> = <b class="k">a<sup>n</sup>b<sup>n</sup></b> · (a/b)<sup>n</sup> = <b class="k">a<sup>n</sup>/b<sup>n</sup></b>` },
+    { h: "단항식 계산", t: `곱셈: 계수끼리·문자끼리 곱 · 나눗셈: <b class="k">역수</b>를 곱하거나 분수로` },
+    { h: "다항식 계산", t: `괄호를 풀고 <b class="k">동류항</b>끼리 · 곱셈은 <b class="k">분배법칙</b>` }
+  ],
+  test: [
+    { q: "지수법칙 4가지를 쓰세요.", a: "aᵐ×aⁿ=aᵐ⁺ⁿ / (aᵐ)ⁿ=aᵐⁿ / aᵐ÷aⁿ (m>n: aᵐ⁻ⁿ, m=n: 1, m<n: 1/aⁿ⁻ᵐ) / (ab)ⁿ=aⁿbⁿ, (a/b)ⁿ=aⁿ/bⁿ" },
+    { q: "2³ × 2⁵ ÷ 2⁴ 을 계산하세요.", a: "2⁴ = 16" },
+    { q: "(−x²y)³ 을 계산하세요.", a: "−x⁶y³" },
+    { q: "4a²b × 3ab³ 을 계산하세요.", a: "12a³b⁴" },
+    { q: "이차식의 뜻을 쓰세요.", a: "차수가 가장 큰 항의 차수가 2인 다항식" },
+    { q: "3x(x − 2y) 를 전개하세요.", a: "3x² − 6xy" },
+    { q: "(8x² − 4xy) ÷ 4x 를 계산하세요.", a: "2x − y" }
+  ]
+},
+{
+  id: "m2ineq", grade: "중2-1", no: "3단원", title: "일차부등식", emoji: "↔️", color: "#f59e0b",
+  cards: [
+    { tag: "부등식", title: "부등식이란?",
+      body: `<p class="big">부등호(&lt;, &gt;, ≤, ≥)를 사용하여 수나 식의 대소 관계를 나타낸 식을 <mark>부등식</mark>이라고 해요.</p>
+             <div class="rule">x는 3 <b>이상</b> → x ≥ 3 · x는 3 <b>미만</b> → x &lt; 3</div>
+             <div class="rule">x는 3 <b>이하</b> → x ≤ 3 · x는 3 <b>초과</b> → x &gt; 3</div>`,
+      quiz: { q: "'x의 2배는 10보다 크지 않다'를 부등식으로 나타내면?", opts: ["2x &lt; 10", "2x ≤ 10", "2x &gt; 10", "2x ≥ 10"], a: 1, why: "크지 않다 = 작거나 같다 → 2x ≤ 10" } },
+    { tag: "해", title: "부등식의 해",
+      body: `<p class="big">부등식을 참이 되게 하는 x의 값을 <mark>부등식의 해</mark>라고 해요.</p>
+             <p>x의 값이 −1, 0, 1, 2일 때 2x − 1 &lt; 2 의 해는?</p>`,
+      widget: ["table", { head: ["x", "−1", "0", "1", "2"], rows: [["2x−1", "−3", "−1", "1", "3"], ["참/거짓", "⭕", "⭕", "⭕", "❌"]] }],
+      quiz: { q: "x = 3 이 해가 되는 부등식은?", opts: ["x + 1 &lt; 3", "2x ≥ 7", "x − 2 ≤ 1", "3x &lt; 8"], a: 2, why: "3 − 2 = 1 ≤ 1 이므로 참이에요." } },
+    { tag: "성질", title: "부등식의 성질",
+      body: `<div class="rule">① 양변에 같은 수를 더하거나 빼도 부등호의 방향은 <b>그대로</b></div>
+             <div class="rule">② 양변에 같은 <b>양수</b>를 곱하거나 나누어도 <b>그대로</b></div>
+             <div class="rule">③ 양변에 같은 <b>음수</b>를 곱하거나 나누면 부등호의 방향이 <b style="color:#e2231a">바뀐다!</b></div>
+             <p class="eq">a &lt; b → −2a &gt; −2b</p>`,
+      quiz: { q: "a &lt; b 일 때 옳지 않은 것은?", opts: ["a + 3 &lt; b + 3", "a/2 &lt; b/2", "−a &lt; −b", "a − 5 &lt; b − 5"], a: 2, why: "음수 −1을 곱하면 방향이 바뀌어 −a &gt; −b 예요." } },
+    { tag: "일차부등식", title: "일차부등식",
+      body: `<p class="big">우변의 모든 항을 좌변으로 이항해 정리했을 때 <mark>(일차식) &gt; 0</mark> 꼴 (또는 &lt;, ≥, ≤)이 되는 부등식이에요.</p>
+             <p class="sub">예) 2x − 3 &gt; 0, x + 1 ≤ 4</p>`,
+      quiz: { q: "일차부등식인 것은?", opts: ["x + 1 &gt; x", "x<sup>2</sup> ≥ 1", "3x − 2 &lt; x", "2x = 4"], a: 2, why: "3x − 2 &lt; x → 2x − 2 &lt; 0 이므로 일차부등식이에요." } },
+    { tag: "풀이", title: "일차부등식 풀기",
+      body: `<div class="rule">① x항은 좌변, 상수항은 우변으로 <b>이항</b> ② ax &gt; b 꼴로 정리 ③ 양변을 a로 나누기</div>
+             <p class="eq">−3x + 1 ≤ 7 → −3x ≤ 6 → <b>x ≥ −2</b></p>
+             <p class="sub">⚠ 음수로 나눌 때 부등호 방향을 꼭 바꿔요.</p>`,
+      widget: ["numline", { min: -5, max: 3, rays: [[-2, 1, true]], title: "x ≥ −2 (● 포함)" }],
+      quiz: { q: "−2x &gt; 8 의 해는?", opts: ["x &gt; −4", "x &lt; −4", "x &gt; 4", "x &lt; 4"], a: 1, why: "양변을 −2로 나누면 방향이 바뀌어 x &lt; −4" } },
+    { tag: "수직선", title: "해를 수직선에 나타내기",
+      body: `<div class="rule"><b>●</b> (색칠한 점): 그 수를 <b>포함</b> (≤, ≥)</div>
+             <div class="rule"><b>○</b> (빈 점): 그 수를 <b>포함하지 않음</b> (&lt;, &gt;)</div>`,
+      widget: ["numline", { min: -2, max: 6, rays: [[3, -1, false]], title: "x &lt; 3 (○ 포함 안 함)" }],
+      quiz: { q: "x &gt; 1 을 수직선에 나타낼 때 1에 찍는 점은?", opts: ["●", "○", "점을 찍지 않는다", "■"], a: 1, why: "1을 포함하지 않으니 빈 점 ○" } },
+    { tag: "복잡한 부등식", title: "괄호·소수·분수가 있을 때",
+      body: `<div class="rule">괄호 → <b>분배법칙</b>으로 풀기</div>
+             <div class="rule">소수 → 양변에 <b>10의 거듭제곱</b> · 분수 → 분모의 <b>최소공배수</b>를 곱하기</div>
+             <p class="eq">x/2 − 1 &lt; x/3 → 3x − 6 &lt; 2x → x &lt; 6</p>`,
+      quiz: { q: "0.3x + 0.2 ≥ 0.5 의 해는?", opts: ["x ≥ 1", "x ≤ 1", "x ≥ 0.1", "x ≥ 3"], a: 0, why: "10을 곱하면 3x + 2 ≥ 5 → x ≥ 1" } },
+    { tag: "활용", title: "일차부등식의 활용",
+      body: `<p>"~ 이상", "최대", "최소" 같은 말이 나오면 부등식을 세워요.</p>
+             <div class="rule">한 개 800원인 빵을 사서 5000원 이하로 쓰려면? → 800x ≤ 5000 → x ≤ 6.25 → <b>최대 6개</b></div>
+             <p class="sub">⚠ 개수, 사람 수는 <b>자연수</b>인지 확인해요.</p>`,
+      quiz: { q: "한 개 300원 사탕을 1000원 봉투값과 함께 사서 4000원 이하로 하려면 사탕은 최대 몇 개?", opts: ["9개", "10개", "11개", "13개"], a: 1, why: "300x + 1000 ≤ 4000 → x ≤ 10 → 최대 10개" } }
+  ],
+  summary: [
+    { h: "부등식", t: `<b class="k">부등호</b>를 사용하여 대소 관계를 나타낸 식` },
+    { h: "부등식의 성질", t: `같은 수를 더하고 빼거나 양수를 곱하고 나누면 방향 그대로<br><b class="k">음수</b>를 곱하거나 나누면 부등호의 <b class="k">방향이 바뀐다</b>` },
+    { h: "일차부등식", t: `정리하면 <b class="k">(일차식) &gt; 0</b> 꼴 (&lt;, ≥, ≤)` },
+    { h: "수직선 표시", t: `≤, ≥ → <b class="k">●</b> · &lt;, &gt; → <b class="k">○</b>` },
+    { h: "활용", t: `개수·사람 수는 <b class="k">자연수</b>인지 확인` }
+  ],
+  test: [
+    { q: "부등식의 뜻을 쓰세요.", a: "부등호를 사용하여 수나 식의 대소 관계를 나타낸 식" },
+    { q: "'x는 5 미만이다'를 부등식으로 쓰세요.", a: "x < 5" },
+    { q: "부등식의 성질 3가지를 쓰세요.", a: "같은 수를 더하거나 빼도 / 양수를 곱하거나 나누어도 방향은 그대로 / 음수를 곱하거나 나누면 방향이 바뀐다" },
+    { q: "일차부등식의 뜻을 쓰세요.", a: "모든 항을 좌변으로 이항해 정리했을 때 (일차식)>0, <0, ≥0, ≤0 꼴이 되는 부등식" },
+    { q: "5 − 2x ≥ 11 을 푸세요.", a: "x ≤ −3" },
+    { q: "x ≥ 2 를 수직선에 나타낼 때 2에 찍는 점은?", a: "● (색칠한 점)" },
+    { q: "2(x − 1) &lt; x + 3 을 푸세요.", a: "x < 5" }
+  ]
+},
+{
+  id: "m2sys", grade: "중2-1", no: "4단원", title: "연립일차방정식", emoji: "🔗", color: "#8b5cf6",
+  cards: [
+    { tag: "미지수 2개", title: "미지수가 2개인 일차방정식",
+      body: `<p class="big">미지수가 2개이고 차수가 모두 1인 방정식이에요.</p>
+             <p class="eq">ax + by + c = 0 (a ≠ 0, b ≠ 0)</p>
+             <p>x, y가 자연수일 때 x + y = 4 의 해: (1, 3), (2, 2), (3, 1)</p>`,
+      quiz: { q: "미지수가 2개인 일차방정식은?", opts: ["x + 2 = 5", "x + y = 3", "x<sup>2</sup> + y = 1", "xy = 4"], a: 1, why: "x, y 둘 다 차수가 1이에요." } },
+    { tag: "연립방정식", title: "연립방정식과 그 해",
+      body: `<p class="big">두 일차방정식을 한 쌍으로 묶어 나타낸 것을 <mark>연립방정식</mark>이라고 해요.</p>
+             <p class="big">두 방정식을 <mark>동시에</mark> 만족하는 x, y의 값이 연립방정식의 해예요.</p>`,
+      widget: ["table", { rowhead: true, head: ["", "해 (x, y 자연수)"], rows: [["x + y = 5", "(1,4) (2,3) <b style='color:#e2231a'>(3,2)</b> (4,1)"], ["x − y = 1", "(2,1) <b style='color:#e2231a'>(3,2)</b> (4,3) …"]] }],
+      quiz: { q: "위 표에서 연립방정식의 해는?", opts: ["(2, 3)", "(3, 2)", "(4, 1)", "(2, 1)"], a: 1, why: "두 방정식에 공통으로 있는 해 (3, 2)예요." } },
+    { tag: "가감법", title: "가감법",
+      body: `<p class="big">두 방정식을 <mark>더하거나 빼서</mark> 한 미지수를 없애는 방법이에요.</p>
+             <p class="eq">x + y = 7 <br> x − y = 1 <br> 더하면 2x = 8 → x = 4, y = 3</p>
+             <p class="sub">계수가 다르면 적당한 수를 곱해 계수의 절댓값을 맞춰요.</p>`,
+      quiz: { q: "2x + y = 8, x − y = 1 의 해는?", opts: ["x = 2, y = 4", "x = 3, y = 2", "x = 4, y = 0", "x = 1, y = 6"], a: 1, why: "더하면 3x = 9 → x = 3, y = 2" } },
+    { tag: "대입법", title: "대입법",
+      body: `<p class="big">한 방정식을 <mark>x = ~</mark> 또는 <mark>y = ~</mark> 꼴로 바꿔 다른 방정식에 대입하는 방법이에요.</p>
+             <p class="eq">y = 2x <br> x + y = 9 → x + 2x = 9 → x = 3, y = 6</p>`,
+      quiz: { q: "y = x + 1, 3x + y = 9 의 해는?", opts: ["x = 1, y = 2", "x = 2, y = 3", "x = 3, y = 4", "x = 2, y = 5"], a: 1, why: "3x + x + 1 = 9 → x = 2, y = 3" } },
+    { tag: "여러 연립방정식", title: "괄호·계수가 복잡할 때",
+      body: `<div class="rule">괄호 → 풀어서 정리 · 소수 → 10의 거듭제곱 · 분수 → 최소공배수를 곱하기</div>
+             <div class="rule"><b>A = B = C</b> 꼴 → A = B, B = C 처럼 두 식으로 묶어 풀기</div>`,
+      quiz: { q: "x + y = 2x − y = 6 을 연립방정식으로 바르게 나타낸 것은?", opts: ["x + y = 6, 2x − y = 6", "x + y = 2x, x − y = 6", "x = 6, y = 6", "x + y = 2x − y"], a: 0, why: "A = B = C 는 A = C, B = C 처럼 나눠요." } },
+    { tag: "해의 개수", title: "해가 특수한 연립방정식",
+      body: `<div class="rule">두 방정식이 <b>같아지면</b> (x + y = 2, 2x + 2y = 4) → 해가 <b>무수히 많다</b></div>
+             <div class="rule">x, y 계수는 같은데 상수항만 다르면 (x + y = 2, x + y = 5) → 해가 <b>없다</b></div>`,
+      quiz: { q: "x + 2y = 3, 2x + 4y = 6 의 해는?", opts: ["한 개", "없다", "무수히 많다", "두 개"], a: 2, why: "두 번째 식을 2로 나누면 첫 번째 식과 같아져요." } },
+    { tag: "활용", title: "연립방정식의 활용",
+      body: `<div class="rule">① 구하는 두 값을 <b>x, y</b>로 놓기 ② 연립방정식 세우기 ③ 풀기 ④ 확인</div>
+             <p>예) 닭과 토끼 10마리, 다리 수 28개<br>x + y = 10, 2x + 4y = 28 → 닭 6마리, 토끼 4마리</p>`,
+      quiz: { q: "합이 20, 차가 4인 두 수 중 큰 수는?", opts: ["8", "10", "12", "14"], a: 2, why: "x + y = 20, x − y = 4 → x = 12" } },
+    { tag: "활용", title: "거리·속력·시간 활용",
+      widget: ["table", { head: ["", "갈 때", "올 때", "합계"], rows: [["거리", "x km", "y km", "10 km"], ["속력", "시속 4 km", "시속 3 km", ""], ["시간", "x/4", "y/3", "3시간"]] }],
+      body: `<p>표를 만들어 정리하면 식을 세우기 쉬워요.</p>
+             <p class="eq">x + y = 10, x/4 + y/3 = 3</p>`,
+      quiz: { q: "위 연립방정식의 해에서 x는?", opts: ["4", "5", "6", "8"], a: 0, why: "3x + 4y = 36, x + y = 10 → y = 6, x = 4" } }
+  ],
+  summary: [
+    { h: "미지수가 2개인 일차방정식", t: `<b class="k">ax + by + c = 0</b> (a≠0, b≠0)` },
+    { h: "연립방정식의 해", t: `두 방정식을 <b class="k">동시에</b> 만족하는 x, y의 값` },
+    { h: "가감법", t: `두 식을 <b class="k">더하거나 빼서</b> 한 미지수를 없앤다` },
+    { h: "대입법", t: `한 식을 x=~(y=~) 꼴로 바꿔 다른 식에 <b class="k">대입</b>` },
+    { h: "A = B = C", t: `<b class="k">두 개</b>의 식으로 묶어 연립하여 푼다` },
+    { h: "해의 개수", t: `두 식이 같아짐 → <b class="k">무수히 많다</b> · 계수 같고 상수항만 다름 → <b class="k">없다</b>` }
+  ],
+  test: [
+    { q: "연립방정식의 해의 뜻을 쓰세요.", a: "두 방정식을 동시에 만족하는 x, y의 값 또는 그 순서쌍" },
+    { q: "가감법의 뜻을 쓰세요.", a: "두 방정식을 더하거나 빼서 한 미지수를 없애 해를 구하는 방법" },
+    { q: "대입법의 뜻을 쓰세요.", a: "한 방정식을 한 미지수에 대해 정리하여 다른 방정식에 대입해 해를 구하는 방법" },
+    { q: "3x + 2y = 12, x − 2y = 4 를 푸세요.", a: "x = 4, y = 0" },
+    { q: "y = 2x − 1, x + y = 5 를 푸세요.", a: "x = 2, y = 3" },
+    { q: "해가 무수히 많은 연립방정식의 특징은?", a: "두 일차방정식을 정리하면 같아진다" },
+    { q: "해가 없는 연립방정식의 특징은?", a: "x, y의 계수는 각각 같고 상수항만 다르다" }
+  ]
+}
+);
+
+UNITS.push(
+{
+  id: "m2func", grade: "중2-1", no: "5단원", title: "일차함수와 그래프", emoji: "📈", color: "#0ea5e9",
+  cards: [
+    { tag: "함수", title: "함수란?",
+      body: `<p class="big">x의 값이 하나 정해지면 y의 값이 <mark>오직 하나</mark> 정해질 때, y를 x의 <mark>함수</mark>라고 해요.</p>
+             <p class="eq">y = f(x)</p>
+             <p class="sub">f(2): x = 2일 때의 함숫값</p>`,
+      widget: ["table", { head: ["x", "1", "2", "3", "4"], rows: [["y (= 2x)", "2", "4", "6", "8"], ["y (x의 약수)", "1", "1, 2", "1, 3", "1, 2, 4"]] }],
+      quiz: { q: "위 표에서 y가 x의 함수가 <b>아닌</b> 것은?", opts: ["y = 2x", "y = (x의 약수)", "둘 다 함수", "둘 다 함수 아님"], a: 1, why: "x = 2일 때 y가 1, 2 두 개라서 함수가 아니에요." } },
+    { tag: "함숫값", title: "함숫값 구하기",
+      body: `<p>f(x) = 3x − 1 일 때</p>
+             <p class="eq">f(2) = 3×2 − 1 = 5 &nbsp; f(−1) = 3×(−1) − 1 = −4</p>`,
+      quiz: { q: "f(x) = −2x + 5 일 때 f(3) 의 값은?", opts: ["−1", "1", "11", "−11"], a: 0, why: "−2×3 + 5 = −1" } },
+    { tag: "일차함수", title: "일차함수",
+      body: `<p class="big">y = <mark>ax + b</mark> (a ≠ 0) 꼴로 나타낼 수 있는 함수를 <mark>일차함수</mark>라고 해요.</p>
+             <p class="sub">y = 2x − 3 ⭕ &nbsp; y = 5 ❌ &nbsp; y = x<sup>2</sup> ❌ &nbsp; y = 1/x ❌</p>`,
+      quiz: { q: "일차함수인 것은?", opts: ["y = 3", "y = x<sup>2</sup> + 1", "y = −x/2 + 4", "y = 2/x"], a: 2, why: "y = −½x + 4 는 ax + b 꼴이에요." } },
+    { tag: "평행이동", title: "평행이동과 그래프",
+      body: `<p class="big">y = ax + b 의 그래프는 y = ax 의 그래프를 <mark>y축의 방향으로 b만큼 평행이동</mark>한 직선이에요.</p>
+             <p class="sub">점선: y = ax · 실선: y = ax + b. 슬라이더 b를 움직여 보세요.</p>`,
+      widget: ["plot", { kind: "lin", a: 1, b: 2, ghost: true }],
+      quiz: { q: "y = 2x 를 y축 방향으로 −3만큼 평행이동한 식은?", opts: ["y = 2x + 3", "y = 2x − 3", "y = −x", "y = 2(x − 3)"], a: 1, why: "y = 2x + (−3) = 2x − 3" } },
+    { tag: "절편", title: "x절편과 y절편",
+      body: `<div class="rule"><b>x절편</b>: 그래프가 <b>x축</b>과 만나는 점의 x좌표 (y = 0을 대입)</div>
+             <div class="rule"><b>y절편</b>: 그래프가 <b>y축</b>과 만나는 점의 y좌표 (x = 0을 대입) = <b>b</b></div>
+             <p class="eq">y = 2x − 4 → x절편 2, y절편 −4</p>`,
+      widget: ["plot", { kind: "lin", a: 2, b: -4 }],
+      quiz: { q: "y = −3x + 6 의 x절편은?", opts: ["−3", "2", "6", "−2"], a: 1, why: "0 = −3x + 6 → x = 2" } },
+    { tag: "기울기", title: "기울기",
+      body: `<p class="big">기울기 = <mark>(y의 값의 증가량) / (x의 값의 증가량)</mark> = <mark>a</mark></p>
+             <div class="rule">a &gt; 0: 오른쪽 <b>위</b>로 향하는 직선 (증가)</div>
+             <div class="rule">a &lt; 0: 오른쪽 <b>아래</b>로 향하는 직선 (감소)</div>
+             <p class="sub">|a|가 클수록 y축에 가까워요(가팔라요).</p>`,
+      quiz: { q: "두 점 (1, 2), (3, 8)을 지나는 직선의 기울기는?", opts: ["2", "3", "5", "6"], a: 1, why: "(8 − 2)/(3 − 1) = 6/2 = 3" } },
+    { tag: "그래프 그리기", title: "일차함수의 그래프 그리기",
+      body: `<div class="rule">① <b>두 점</b>을 찾아 잇기</div>
+             <div class="rule">② <b>x절편, y절편</b>을 이용하기</div>
+             <div class="rule">③ <b>y절편</b>에서 시작해 <b>기울기</b>만큼 이동한 점과 잇기</div>
+             <p class="sub">기울기 2/3 → x가 3 증가할 때 y가 2 증가</p>`,
+      quiz: { q: "y = ½x + 1 의 그래프 위의 점이 <b>아닌</b> 것은?", opts: ["(0, 1)", "(2, 2)", "(−2, 0)", "(4, 2)"], a: 3, why: "x = 4이면 y = 3이라서 (4, 2)는 지나지 않아요." } },
+    { tag: "식 구하기", title: "일차함수의 식 구하기",
+      body: `<div class="rule"><b>기울기 a, y절편 b</b> → y = ax + b</div>
+             <div class="rule"><b>기울기 a, 한 점 (p, q)</b> → y = ax + b에 대입해 b 구하기</div>
+             <div class="rule"><b>두 점</b> → 기울기 먼저 구하고, 한 점 대입</div>
+             <div class="rule"><b>평행</b>: 기울기가 같고 y절편이 다름 · <b>일치</b>: 기울기, y절편 모두 같음</div>`,
+      quiz: { q: "기울기가 2이고 점 (1, 5)를 지나는 직선의 식은?", opts: ["y = 2x + 5", "y = 2x + 3", "y = 2x − 3", "y = 5x + 2"], a: 1, why: "5 = 2×1 + b → b = 3" } }
+  ],
+  summary: [
+    { h: "함수", t: `x의 값에 따라 y의 값이 <b class="k">오직 하나</b> 정해지는 관계` },
+    { h: "일차함수", t: `<b class="k">y = ax + b</b> (a≠0)` },
+    { h: "평행이동", t: `y = ax + b는 y = ax를 <b class="k">y축 방향으로 b만큼</b> 평행이동` },
+    { h: "절편", t: `x절편: <b class="k">y = 0</b> 대입 · y절편: <b class="k">x = 0</b> 대입 (= b)` },
+    { h: "기울기", t: `<b class="k">(y의 증가량)/(x의 증가량)</b> = a · a&gt;0 오른쪽 위 · a&lt;0 오른쪽 아래` },
+    { h: "평행 · 일치", t: `평행: 기울기 <b class="k">같고</b> y절편 <b class="k">다름</b> · 일치: 둘 다 같음` }
+  ],
+  test: [
+    { q: "함수의 뜻을 쓰세요.", a: "x의 값이 하나 정해지면 y의 값이 오직 하나씩 정해지는 관계" },
+    { q: "일차함수의 뜻을 쓰세요.", a: "y = ax + b (a≠0) 꼴로 나타낼 수 있는 함수" },
+    { q: "x절편, y절편의 뜻을 쓰세요.", a: "x절편: 그래프가 x축과 만나는 점의 x좌표 / y절편: 그래프가 y축과 만나는 점의 y좌표" },
+    { q: "기울기를 구하는 식을 쓰세요.", a: "(y의 값의 증가량) / (x의 값의 증가량)" },
+    { q: "y = −2x + 4 의 기울기, x절편, y절편을 쓰세요.", a: "기울기 −2, x절편 2, y절편 4" },
+    { q: "두 점 (0, 1), (2, 7)을 지나는 직선의 식을 구하세요.", a: "y = 3x + 1" },
+    { q: "두 일차함수의 그래프가 평행할 조건은?", a: "기울기가 같고 y절편이 다르다" }
+  ]
+},
+{
+  id: "m2funceq", grade: "중2-1", no: "6단원", title: "일차함수와 일차방정식의 관계", emoji: "✳️", color: "#6366f1",
+  cards: [
+    { tag: "직선의 방정식", title: "일차방정식의 그래프",
+      body: `<p>ax + by + c = 0 (a ≠ 0 또는 b ≠ 0)의 해를 좌표평면에 나타내면 <b>직선</b>이 돼요.</p>
+             <p class="big">일차방정식 ax + by + c = 0 의 그래프는 일차함수 <mark>y = −(a/b)x − c/b</mark> 의 그래프와 같아요. (b ≠ 0)</p>
+             <p class="eq">2x + y − 4 = 0 → y = −2x + 4</p>`,
+      quiz: { q: "x − 2y + 6 = 0 의 그래프의 기울기는?", opts: ["−2", "½", "2", "−½"], a: 1, why: "y = ½x + 3 이므로 기울기 ½" } },
+    { tag: "축에 평행", title: "x = p, y = q 의 그래프",
+      body: `<div class="rule"><b>x = p</b>: 점 (p, 0)을 지나고 <b>y축에 평행</b>한 직선 (세로선)</div>
+             <div class="rule"><b>y = q</b>: 점 (0, q)를 지나고 <b>x축에 평행</b>한 직선 (가로선)</div>
+             <p class="sub">x = p 는 함수가 아니에요. (x 하나에 y가 무수히 많아요)</p>`,
+      widget: ["svg", `<svg viewBox="0 0 220 220"><g stroke="#e8ecf4">${[...Array(11)].map((_, k) => `<line x1="${k * 20 + 10}" y1="10" x2="${k * 20 + 10}" y2="210"/><line x1="10" y1="${k * 20 + 10}" x2="210" y2="${k * 20 + 10}"/>`).join("")}</g><line x1="10" y1="110" x2="210" y2="110" stroke="#56607a"/><line x1="110" y1="10" x2="110" y2="210" stroke="#56607a"/><line x1="150" y1="10" x2="150" y2="210" stroke="#e2231a" stroke-width="3"/><line x1="10" y1="170" x2="210" y2="170" stroke="#2350c8" stroke-width="3"/><text x="154" y="24" fill="#e2231a" font-size="13">x = 2</text><text x="16" y="164" fill="#2350c8" font-size="13">y = −3</text></svg>`],
+      quiz: { q: "점 (3, −1)을 지나고 x축에 평행한 직선의 방정식은?", opts: ["x = 3", "y = −1", "y = 3", "x = −1"], a: 1, why: "x축에 평행 → y = (y좌표) → y = −1" } },
+    { tag: "교점", title: "연립방정식의 해와 그래프",
+      body: `<p class="big">연립방정식의 해 = 두 그래프의 <mark>교점의 좌표</mark></p>
+             <p class="eq">x + y = 3, x − y = 1 → 해 (2, 1) → 두 직선은 점 (2, 1)에서 만나요</p>`,
+      widget: ["svg", `<svg viewBox="0 0 220 220"><g stroke="#e8ecf4">${[...Array(11)].map((_, k) => `<line x1="${k * 20 + 10}" y1="10" x2="${k * 20 + 10}" y2="210"/><line x1="10" y1="${k * 20 + 10}" x2="210" y2="${k * 20 + 10}"/>`).join("")}</g><line x1="10" y1="110" x2="210" y2="110" stroke="#56607a"/><line x1="110" y1="10" x2="110" y2="210" stroke="#56607a"/><line x1="70" y1="10" x2="210" y2="150" stroke="#e2231a" stroke-width="2.5"/><line x1="30" y1="210" x2="210" y2="30" stroke="#2350c8" stroke-width="2.5"/><circle cx="150" cy="90" r="5" fill="#111"/><text x="158" y="86" font-size="13">(2, 1)</text><text x="150" y="166" font-size="12" fill="#e2231a">x + y = 3</text><text x="150" y="26" font-size="12" fill="#2350c8">x − y = 1</text></svg>`],
+      quiz: { q: "두 직선 y = x + 1, y = −x + 5 의 교점은?", opts: ["(1, 2)", "(2, 3)", "(3, 2)", "(2, 4)"], a: 1, why: "x + 1 = −x + 5 → x = 2, y = 3" } },
+    { tag: "해의 개수", title: "해의 개수와 두 직선의 위치",
+      widget: ["table", { head: ["두 직선", "교점", "연립방정식의 해"], rows: [["한 점에서 만남", "1개", "한 쌍"], ["평행", "없음", "없다"], ["일치", "무수히 많음", "무수히 많다"]] }],
+      body: `<p>두 직선의 기울기와 y절편을 비교해요.</p>`,
+      quiz: { q: "해가 없는 연립방정식의 두 그래프는?", opts: ["한 점에서 만난다", "평행하다", "일치한다", "수직이다"], a: 1, why: "평행하면 만나지 않으니 해가 없어요." } },
+    { tag: "넓이", title: "직선과 좌표축으로 둘러싸인 넓이",
+      body: `<p>x절편과 y절편을 구하면 삼각형의 밑변과 높이가 돼요.</p>
+             <p class="eq">2x + 3y = 6 → x절편 3, y절편 2 → 넓이 = ½ × 3 × 2 = 3</p>`,
+      quiz: { q: "y = −x + 4 와 x축, y축으로 둘러싸인 도형의 넓이는?", opts: ["4", "8", "16", "2"], a: 1, why: "x절편 4, y절편 4 → ½ × 4 × 4 = 8" } },
+    { tag: "활용", title: "일차함수의 활용",
+      body: `<p>변하는 두 양을 x, y로 놓고 <b>y = ax + b</b>로 나타내요.</p>
+             <div class="rule">물이 20 L 들어 있는 통에 1분에 3 L씩 물을 넣으면 → y = 3x + 20</div>
+             <div class="rule">길이 30 cm 양초가 1분에 0.5 cm씩 타면 → y = −0.5x + 30</div>`,
+      quiz: { q: "위 양초가 다 타는 데 걸리는 시간은?", opts: ["15분", "30분", "60분", "90분"], a: 2, why: "0 = −0.5x + 30 → x = 60분" } },
+    { tag: "그래프 읽기", title: "그래프로 식 구하기",
+      body: `<p>그래프가 지나는 <b>두 점</b>을 읽어 기울기를 구하고, y절편을 읽어 식을 써요.</p>`,
+      widget: ["plot", { kind: "lin", a: -0.5, b: 3, title: "y절편 3, x절편 6인 직선" }],
+      quiz: { q: "x절편이 6, y절편이 3인 직선의 식은?", opts: ["y = −2x + 3", "y = −½x + 3", "y = ½x + 3", "y = 2x + 6"], a: 1, why: "기울기 = (0 − 3)/(6 − 0) = −½, y절편 3" } },
+    { tag: "정리", title: "일차방정식 ↔ 일차함수",
+      body: `<div class="rule">ax + by + c = 0 (a≠0, b≠0) → <b>y = −(a/b)x − c/b</b> (일차함수)</div>
+             <div class="rule">a = 0 → <b>y = 상수</b> (x축에 평행) · b = 0 → <b>x = 상수</b> (y축에 평행)</div>`,
+      quiz: { q: "3x − 6 = 0 의 그래프는?", opts: ["x축에 평행", "y축에 평행", "원점을 지나는 직선", "기울기 3인 직선"], a: 1, why: "x = 2 이므로 y축에 평행한 직선이에요." } }
+  ],
+  summary: [
+    { h: "일차방정식의 그래프", t: `ax + by + c = 0 의 그래프 = 일차함수 <b class="k">y = −(a/b)x − c/b</b> 의 그래프` },
+    { h: "축에 평행한 직선", t: `x = p: <b class="k">y축</b>에 평행 · y = q: <b class="k">x축</b>에 평행` },
+    { h: "연립방정식의 해", t: `두 그래프의 <b class="k">교점의 좌표</b>` },
+    { h: "해의 개수", t: `한 점에서 만남 → 한 쌍 · 평행 → <b class="k">없다</b> · 일치 → <b class="k">무수히 많다</b>` }
+  ],
+  test: [
+    { q: "2x − y + 3 = 0 을 y = ax + b 꼴로 바꾸세요.", a: "y = 2x + 3" },
+    { q: "x = 4 의 그래프는 어떤 직선인가요?", a: "점 (4, 0)을 지나고 y축에 평행한 직선" },
+    { q: "y = −2 의 그래프는 어떤 직선인가요?", a: "점 (0, −2)를 지나고 x축에 평행한 직선" },
+    { q: "연립방정식의 해와 두 그래프 사이의 관계를 쓰세요.", a: "연립방정식의 해는 두 그래프의 교점의 좌표와 같다" },
+    { q: "두 직선이 평행할 때 연립방정식의 해는?", a: "해가 없다" },
+    { q: "x + 2y = 4 와 두 좌표축으로 둘러싸인 넓이는?", a: "4 (x절편 4, y절편 2)" }
+  ]
+},
+{
+  id: "m2tri", grade: "중2-2", no: "7단원", title: "삼각형의 성질", emoji: "🔺", color: "#ec4899",
+  cards: [
+    { tag: "이등변삼각형", title: "이등변삼각형의 용어",
+      body: `<div class="fig"><svg viewBox="0 0 240 160"><path d="M120 15 L35 140 L205 140 Z" fill="color-mix(in srgb,var(--c) 10%,#fff)" stroke="#333" stroke-width="2"/><line x1="120" y1="15" x2="120" y2="140" stroke="#e2231a" stroke-dasharray="5 4"/><g font-size="13"><text x="114" y="12">A</text><text x="20" y="150">B</text><text x="210" y="150">C</text><text x="125" y="44" fill="#2350c8">꼭지각</text><text x="40" y="132" fill="#2350c8">밑각</text><text x="168" y="132" fill="#2350c8">밑각</text><text x="108" y="156">밑변</text></g><path d="M74 74 l6 6 M166 74 l-6 6" stroke="#333" stroke-width="2"/></svg></div>
+             <p>두 변의 길이가 같은 삼각형 (AB = AC)</p>`,
+      quiz: { q: "이등변삼각형 ABC (AB = AC)에서 밑변은?", opts: ["AB", "AC", "BC", "AD"], a: 2, why: "길이가 같은 두 변 사이의 각(꼭지각)의 대변 BC가 밑변이에요." } },
+    { tag: "이등변삼각형", title: "이등변삼각형의 성질",
+      body: `<div class="rule">① 두 <b>밑각</b>의 크기는 같다. (∠B = ∠C)</div>
+             <div class="rule">② 꼭지각의 이등분선은 밑변을 <b>수직이등분</b>한다.</div>
+             <p class="sub">거꾸로, 두 내각의 크기가 같은 삼각형은 이등변삼각형이에요.</p>`,
+      quiz: { q: "AB = AC 인 이등변삼각형에서 ∠A = 40°일 때 ∠B는?", opts: ["40°", "50°", "70°", "140°"], a: 2, why: "(180° − 40°) ÷ 2 = 70°" } },
+    { tag: "직각삼각형", title: "직각삼각형의 합동 조건",
+      body: `<div class="rule"><b>RHA 합동</b>: 빗변의 길이와 한 예각의 크기가 각각 같을 때</div>
+             <div class="rule"><b>RHS 합동</b>: 빗변의 길이와 다른 한 변의 길이가 각각 같을 때</div>
+             <p class="sub">R: 직각(Right angle), H: 빗변(Hypotenuse), A: 각, S: 변</p>`,
+      quiz: { q: "빗변의 길이와 다른 한 변의 길이가 같은 두 직각삼각형의 합동 조건은?", opts: ["RHA", "RHS", "SAS", "ASA"], a: 1, why: "빗변(H)과 변(S) → RHS 합동" } },
+    { tag: "각의 이등분선", title: "각의 이등분선의 성질",
+      body: `<p class="big">각의 이등분선 위의 한 점에서 각의 두 변까지의 거리는 <mark>같아요</mark>.</p>
+             <p class="sub">거꾸로, 각의 두 변에서 같은 거리에 있는 점은 그 각의 이등분선 위에 있어요. (RHA·RHS 합동으로 설명)</p>`,
+      quiz: { q: "각의 이등분선 위의 점에서 두 변까지의 거리는?", opts: ["항상 같다", "항상 다르다", "합이 일정", "알 수 없다"], a: 0, why: "RHA 합동이라 두 거리가 같아요." } },
+    { tag: "외심", title: "삼각형의 외심",
+      body: `<p class="big">세 변의 <mark>수직이등분선</mark>의 교점 = <mark>외심 O</mark></p>
+             <div class="rule">외심에서 세 <b>꼭짓점</b>까지의 거리는 같다. (OA = OB = OC = 외접원의 반지름)</div>
+             <div class="rule">외심의 위치: 예각삼각형 → 내부 · 직각삼각형 → <b>빗변의 중점</b> · 둔각삼각형 → 외부</div>`,
+      quiz: { q: "직각삼각형의 외심의 위치는?", opts: ["삼각형 내부", "빗변의 중점", "직각인 꼭짓점", "삼각형 외부"], a: 1, why: "직각삼각형의 외심은 빗변의 중점이에요." } },
+    { tag: "외심", title: "외심의 활용",
+      body: `<p>O가 △ABC의 외심일 때</p>
+             <p class="eq">∠x + ∠y + ∠z = 90° &nbsp;&nbsp; ∠BOC = 2∠A</p>
+             <p class="sub">OA = OB = OC 이므로 이등변삼각형 3개가 생겨요.</p>`,
+      quiz: { q: "O가 △ABC의 외심이고 ∠A = 50°일 때 ∠BOC는?", opts: ["50°", "80°", "100°", "130°"], a: 2, why: "∠BOC = 2∠A = 100°" } },
+    { tag: "내심", title: "삼각형의 내심",
+      body: `<p class="big">세 내각의 <mark>이등분선</mark>의 교점 = <mark>내심 I</mark></p>
+             <div class="rule">내심에서 세 <b>변</b>까지의 거리는 같다. (= 내접원의 반지름)</div>
+             <div class="rule">내심은 항상 삼각형의 <b>내부</b>에 있다.</div>`,
+      quiz: { q: "삼각형의 내심에서 같은 거리에 있는 것은?", opts: ["세 꼭짓점", "세 변", "세 변의 중점", "무게중심"], a: 1, why: "내심은 세 변까지의 거리가 같아요." } },
+    { tag: "내심", title: "내심의 활용",
+      body: `<p class="eq">∠x + ∠y + ∠z = 90° &nbsp;&nbsp; ∠BIC = 90° + ½∠A</p>
+             <div class="rule">△ABC의 넓이 = ½ × r × (세 변의 길이의 합) (r: 내접원의 반지름)</div>`,
+      quiz: { q: "I가 △ABC의 내심이고 ∠A = 60°일 때 ∠BIC는?", opts: ["90°", "120°", "150°", "60°"], a: 1, why: "90° + ½×60° = 120°" } }
+  ],
+  summary: [
+    { h: "이등변삼각형", t: `두 <b class="k">밑각</b>의 크기가 같다 · 꼭지각의 이등분선은 밑변을 <b class="k">수직이등분</b>` },
+    { h: "직각삼각형 합동", t: `<b class="k">RHA</b> (빗변, 한 예각) · <b class="k">RHS</b> (빗변, 다른 한 변)` },
+    { h: "외심", t: `세 변의 <b class="k">수직이등분선</b>의 교점 · 세 <b class="k">꼭짓점</b>까지 거리 같음<br>직각삼각형: <b class="k">빗변의 중점</b> · ∠BOC = <b class="k">2∠A</b>` },
+    { h: "내심", t: `세 내각의 <b class="k">이등분선</b>의 교점 · 세 <b class="k">변</b>까지 거리 같음<br>∠BIC = <b class="k">90° + ½∠A</b>` },
+    { h: "넓이", t: `△ABC = <b class="k">½ r (a + b + c)</b>` }
+  ],
+  test: [
+    { q: "이등변삼각형의 성질 두 가지를 쓰세요.", a: "두 밑각의 크기가 같다 / 꼭지각의 이등분선은 밑변을 수직이등분한다" },
+    { q: "RHA 합동의 뜻을 쓰세요.", a: "빗변의 길이와 한 예각의 크기가 각각 같은 두 직각삼각형은 합동" },
+    { q: "RHS 합동의 뜻을 쓰세요.", a: "빗변의 길이와 다른 한 변의 길이가 각각 같은 두 직각삼각형은 합동" },
+    { q: "외심의 뜻과 성질을 쓰세요.", a: "세 변의 수직이등분선의 교점, 세 꼭짓점까지의 거리가 같다" },
+    { q: "직각삼각형의 외심의 위치는?", a: "빗변의 중점" },
+    { q: "내심의 뜻과 성질을 쓰세요.", a: "세 내각의 이등분선의 교점, 세 변까지의 거리가 같다" },
+    { q: "I가 내심일 때 ∠BIC를 ∠A로 나타내세요.", a: "90° + ½∠A" }
+  ]
+},
+{
+  id: "m2quad", grade: "중2-2", no: "8단원", title: "사각형의 성질", emoji: "▱", color: "#f97316",
+  cards: [
+    { tag: "평행사변형", title: "평행사변형의 뜻과 성질",
+      body: `<p class="big">두 쌍의 대변이 각각 <mark>평행</mark>한 사각형</p>
+             <div class="rule">① 두 쌍의 대변의 길이가 각각 같다</div>
+             <div class="rule">② 두 쌍의 대각의 크기가 각각 같다</div>
+             <div class="rule">③ 두 대각선은 서로를 <b>이등분</b>한다</div>
+             <p class="sub">이웃하는 두 각의 크기의 합은 180°</p>`,
+      quiz: { q: "평행사변형 ABCD에서 ∠A = 110°일 때 ∠B는?", opts: ["70°", "110°", "90°", "250°"], a: 0, why: "이웃하는 두 각의 합은 180° → 70°" } },
+    { tag: "평행사변형", title: "평행사변형이 되는 조건",
+      body: `<div class="rule">① 두 쌍의 대변이 각각 평행 ② 두 쌍의 대변의 길이가 각각 같다</div>
+             <div class="rule">③ 두 쌍의 대각의 크기가 각각 같다 ④ 두 대각선이 서로를 이등분</div>
+             <div class="rule">⑤ <b>한 쌍의 대변이 평행하고 그 길이가 같다</b></div>`,
+      quiz: { q: "평행사변형이 되는 조건이 <b>아닌</b> 것은?", opts: ["두 대각선이 서로를 이등분한다", "한 쌍의 대변이 평행하고 길이가 같다", "한 쌍의 대변이 평행하고 다른 한 쌍의 대변의 길이가 같다", "두 쌍의 대각의 크기가 각각 같다"], a: 2, why: "이 경우 등변사다리꼴이 될 수도 있어요." } },
+    { tag: "넓이", title: "평행사변형과 넓이",
+      body: `<div class="rule">두 대각선을 그으면 생기는 네 삼각형의 넓이는 모두 <b>같다</b> (평행사변형의 ¼)</div>
+             <div class="rule">내부의 한 점 P에 대해 △PAB + △PCD = △PDA + △PBC = <b>½ × 평행사변형</b></div>`,
+      quiz: { q: "넓이가 40인 평행사변형의 내부 한 점 P에서 △PAB + △PCD는?", opts: ["10", "20", "30", "40"], a: 1, why: "평행사변형 넓이의 절반 → 20" } },
+    { tag: "직사각형·마름모", title: "직사각형과 마름모",
+      body: `<div class="rule"><b>직사각형</b>: 네 각이 모두 직각 → 두 대각선의 길이가 <b>같고</b>, 서로를 이등분</div>
+             <div class="rule"><b>마름모</b>: 네 변의 길이가 모두 같음 → 두 대각선이 서로를 <b>수직이등분</b></div>`,
+      quiz: { q: "두 대각선이 서로를 수직이등분하는 평행사변형은?", opts: ["직사각형", "마름모", "등변사다리꼴", "사다리꼴"], a: 1, why: "마름모의 대각선은 서로를 수직이등분해요." } },
+    { tag: "정사각형", title: "정사각형",
+      body: `<p class="big">네 변의 길이가 같고 네 각이 모두 직각인 사각형</p>
+             <div class="rule">두 대각선은 길이가 <b>같고</b>, 서로를 <b>수직이등분</b>한다.</div>
+             <p class="sub">정사각형 = 직사각형 + 마름모의 성질을 모두 가져요.</p>`,
+      quiz: { q: "직사각형이 정사각형이 되기 위한 조건은?", opts: ["두 대각선의 길이가 같다", "두 대각선이 수직이다", "한 각이 직각이다", "대변이 평행하다"], a: 1, why: "직사각형에 대각선이 수직이라는 조건이 더해지면 정사각형이에요." } },
+    { tag: "등변사다리꼴", title: "등변사다리꼴",
+      body: `<p class="big">아랫변의 양 끝 각의 크기가 같은 사다리꼴</p>
+             <div class="rule">평행하지 않은 한 쌍의 대변의 길이가 같다</div>
+             <div class="rule">두 대각선의 길이가 같다</div>`,
+      quiz: { q: "등변사다리꼴의 성질이 <b>아닌</b> 것은?", opts: ["두 대각선의 길이가 같다", "평행하지 않은 대변의 길이가 같다", "두 대각선이 수직이다", "밑각의 크기가 같다"], a: 2, why: "등변사다리꼴의 대각선은 수직이 아닐 수 있어요." } },
+    { tag: "관계", title: "여러 가지 사각형의 관계",
+      widget: ["table", { head: ["", "평행사변형", "직사각형", "마름모", "정사각형"], rows: [["대각선 서로 이등분", "⭕", "⭕", "⭕", "⭕"], ["대각선 길이 같음", "", "⭕", "", "⭕"], ["대각선 수직", "", "", "⭕", "⭕"]] }],
+      body: `<p>사다리꼴 ⊃ 평행사변형 ⊃ 직사각형·마름모 ⊃ 정사각형</p>`,
+      quiz: { q: "대각선의 길이가 같은 사각형을 모두 고르면?", opts: ["평행사변형, 마름모", "직사각형, 정사각형, 등변사다리꼴", "마름모, 정사각형", "사다리꼴, 마름모"], a: 1, why: "직사각형, 정사각형, 등변사다리꼴의 대각선 길이가 같아요." } },
+    { tag: "평행선과 넓이", title: "평행선과 삼각형의 넓이",
+      body: `<p class="big">l ∥ m 이면 밑변이 같고 높이가 같은 △ABC와 △DBC의 넓이는 <mark>같아요</mark>.</p>
+             <div class="fig"><svg viewBox="0 0 260 130"><line x1="10" y1="25" x2="250" y2="25" stroke="#333"/><line x1="10" y1="110" x2="250" y2="110" stroke="#333"/><path d="M70 25 L80 110 L180 110 Z" fill="color-mix(in srgb,#e2231a 18%,#fff)" stroke="#e2231a" stroke-width="2"/><path d="M200 25 L80 110 L180 110 Z" fill="none" stroke="#2350c8" stroke-width="2"/><g font-size="13"><text x="64" y="18">A</text><text x="196" y="18">D</text><text x="70" y="126">B</text><text x="178" y="126">C</text><text x="240" y="20">l</text><text x="240" y="105">m</text></g></svg></div>`,
+      quiz: { q: "위 그림에서 △ABC와 넓이가 같은 것은?", opts: ["△ABD", "△DBC", "△ACD", "없다"], a: 1, why: "밑변 BC가 같고 높이(평행선 사이 거리)가 같아요." } }
+  ],
+  summary: [
+    { h: "평행사변형의 성질", t: `대변의 길이·대각의 크기가 각각 같다 · 대각선은 서로를 <b class="k">이등분</b>` },
+    { h: "평행사변형이 되는 조건", t: `위 성질 + <b class="k">한 쌍의 대변이 평행하고 그 길이가 같다</b>` },
+    { h: "직사각형", t: `두 대각선의 길이가 <b class="k">같고</b> 서로를 이등분` },
+    { h: "마름모", t: `두 대각선이 서로를 <b class="k">수직이등분</b>` },
+    { h: "정사각형", t: `대각선 길이가 같고 <b class="k">수직이등분</b>` },
+    { h: "등변사다리꼴", t: `평행하지 않은 대변의 길이가 같다 · 대각선의 길이가 <b class="k">같다</b>` },
+    { h: "평행선과 넓이", t: `l∥m 이면 밑변이 같은 두 삼각형의 넓이는 <b class="k">같다</b>` }
+  ],
+  test: [
+    { q: "평행사변형의 뜻을 쓰세요.", a: "두 쌍의 대변이 각각 평행한 사각형" },
+    { q: "평행사변형의 성질 3가지를 쓰세요.", a: "두 쌍의 대변의 길이가 각각 같다 / 두 쌍의 대각의 크기가 각각 같다 / 두 대각선은 서로를 이등분한다" },
+    { q: "평행사변형이 되는 조건 5가지를 쓰세요.", a: "두 쌍의 대변이 평행 / 두 쌍의 대변의 길이가 같다 / 두 쌍의 대각의 크기가 같다 / 두 대각선이 서로를 이등분 / 한 쌍의 대변이 평행하고 길이가 같다" },
+    { q: "직사각형의 대각선의 성질을 쓰세요.", a: "두 대각선의 길이가 같고 서로를 이등분한다" },
+    { q: "마름모의 대각선의 성질을 쓰세요.", a: "두 대각선이 서로를 수직이등분한다" },
+    { q: "등변사다리꼴의 뜻을 쓰세요.", a: "아랫변의 양 끝 각의 크기가 같은 사다리꼴" }
+  ]
+}
+);
+
+UNITS.push(
+{
+  id: "m2sim", grade: "중2-2", no: "9단원", title: "도형의 닮음", emoji: "🔍", color: "#14b8a6",
+  cards: [
+    { tag: "닮음", title: "닮은 도형",
+      body: `<p class="big">한 도형을 일정한 비율로 <mark>확대하거나 축소</mark>한 것이 다른 도형과 합동일 때, 두 도형은 <mark>닮음</mark>이라고 해요. (△ABC ∽ △DEF)</p>
+             <div class="rule">대응변의 길이의 비는 <b>일정</b>하다 → 이 비를 <b>닮음비</b>라고 해요.</div>
+             <div class="rule">대응각의 크기는 각각 <b>같다</b>.</div>`,
+      quiz: { q: "항상 닮은 도형이 <b>아닌</b> 것은?", opts: ["두 원", "두 정삼각형", "두 직사각형", "두 구"], a: 2, why: "직사각형은 가로세로 비율이 다를 수 있어요." } },
+    { tag: "닮음비", title: "닮음비 구하기",
+      body: `<p>△ABC ∽ △DEF, AB = 4, DE = 6 → 닮음비 <b>4 : 6 = 2 : 3</b></p>
+             <p class="eq">BC = 6 이면 EF = 6 × 3/2 = 9</p>`,
+      quiz: { q: "닮음비가 2 : 5이고 작은 도형의 변이 4 cm일 때 대응변의 길이는?", opts: ["8 cm", "10 cm", "12 cm", "20 cm"], a: 1, why: "2 : 5 = 4 : x → x = 10" } },
+    { tag: "넓이·부피", title: "닮은 도형의 넓이의 비와 부피의 비",
+      widget: ["table", { head: ["닮음비", "둘레의 비", "넓이의 비", "부피의 비"], rows: [["m : n", "m : n", "m² : n²", "m³ : n³"], ["1 : 2", "1 : 2", "1 : 4", "1 : 8"]] }],
+      body: `<p>닮음비가 m : n 일 때</p>`,
+      quiz: { q: "닮음비가 2 : 3인 두 원기둥의 부피의 비는?", opts: ["2 : 3", "4 : 9", "8 : 27", "6 : 9"], a: 2, why: "부피의 비 = 2³ : 3³ = 8 : 27" } },
+    { tag: "닮음 조건", title: "삼각형의 닮음 조건",
+      widget: ["table", { head: ["조건", "뜻"], rows: [["<b>SSS</b> 닮음", "세 쌍의 대응변의 길이의 비가 같다"], ["<b>SAS</b> 닮음", "두 쌍의 대응변의 길이의 비가 같고, 그 끼인각의 크기가 같다"], ["<b>AA</b> 닮음", "두 쌍의 대응각의 크기가 각각 같다"]] }],
+      body: `<p>합동 조건과 비슷하지만 <b>길이의 비</b>가 같으면 돼요.</p>`,
+      quiz: { q: "두 쌍의 대응각의 크기가 각각 같을 때의 닮음 조건은?", opts: ["SSS", "SAS", "AA", "ASA"], a: 2, why: "두 각이 같으면 나머지 한 각도 같아서 AA 닮음이에요." } },
+    { tag: "직각삼각형", title: "직각삼각형의 닮음",
+      body: `<p>∠A = 90°인 △ABC에서 AH ⊥ BC 일 때 (AA 닮음)</p>
+             <div class="rule">AB<sup>2</sup> = BH × BC</div>
+             <div class="rule">AC<sup>2</sup> = CH × CB</div>
+             <div class="rule">AH<sup>2</sup> = BH × CH</div>`,
+      quiz: { q: "위에서 BH = 4, CH = 9 일 때 AH는?", opts: ["5", "6", "13", "36"], a: 1, why: "AH² = 4 × 9 = 36 → AH = 6" } },
+    { tag: "평행선", title: "삼각형과 평행선",
+      body: `<p>△ABC에서 BC ∥ DE 이면</p>
+             <div class="rule">AB : AD = AC : AE = BC : DE</div>
+             <div class="rule">AD : DB = AE : EC</div>
+             <div class="fig"><svg viewBox="0 0 240 150"><path d="M110 12 L20 140 L220 140 Z" fill="none" stroke="#333" stroke-width="2"/><line x1="65" y1="76" x2="165" y2="76" stroke="#e2231a" stroke-width="2"/><g font-size="13"><text x="104" y="10">A</text><text x="6" y="146">B</text><text x="224" y="146">C</text><text x="50" y="76">D</text><text x="170" y="76">E</text></g></svg></div>`,
+      quiz: { q: "BC ∥ DE, AD = 3, DB = 6, AE = 4일 때 EC는?", opts: ["2", "6", "8", "12"], a: 2, why: "3 : 6 = 4 : EC → EC = 8" } },
+    { tag: "중점연결정리", title: "삼각형의 두 변의 중점을 연결한 선분",
+      body: `<p class="big">두 변의 중점을 연결한 선분은 나머지 한 변과 <mark>평행</mark>하고, 그 길이는 나머지 한 변의 <mark>½</mark>이에요.</p>
+             <p class="eq">AM = MB, AN = NC → MN ∥ BC, MN = ½BC</p>`,
+      quiz: { q: "BC = 14 cm일 때 두 변의 중점을 이은 MN은?", opts: ["7 cm", "14 cm", "28 cm", "3.5 cm"], a: 0, why: "MN = ½ × 14 = 7 cm" } },
+    { tag: "무게중심", title: "삼각형의 무게중심",
+      body: `<div class="rule"><b>중선</b>: 꼭짓점과 대변의 중점을 이은 선분 (중선은 삼각형의 넓이를 이등분)</div>
+             <p class="big">세 중선의 교점 = <mark>무게중심 G</mark></p>
+             <div class="rule">무게중심은 각 중선을 꼭짓점으로부터 <b>2 : 1</b>로 나눈다.</div>
+             <div class="rule">세 중선으로 나뉜 6개 삼각형의 넓이는 모두 같다. (각각 ⅙)</div>`,
+      quiz: { q: "중선 AD의 길이가 12 cm일 때 AG의 길이는?", opts: ["4 cm", "6 cm", "8 cm", "9 cm"], a: 2, why: "AG : GD = 2 : 1 → AG = 12 × ⅔ = 8 cm" } }
+  ],
+  summary: [
+    { h: "닮음", t: `확대·축소하여 합동이 되는 도형 (기호 <b class="k">∽</b>) · 대응변의 길이의 비: <b class="k">닮음비</b>` },
+    { h: "넓이·부피의 비", t: `닮음비 m:n → 넓이의 비 <b class="k">m²:n²</b>, 부피의 비 <b class="k">m³:n³</b>` },
+    { h: "닮음 조건", t: `<b class="k">SSS</b> · <b class="k">SAS</b> · <b class="k">AA</b> 닮음` },
+    { h: "직각삼각형의 닮음", t: `AB²=BH×BC · AC²=CH×CB · <b class="k">AH²=BH×CH</b>` },
+    { h: "평행선과 길이의 비", t: `BC∥DE 이면 AD:DB = <b class="k">AE:EC</b>` },
+    { h: "중점연결정리", t: `MN ∥ BC, MN = <b class="k">½BC</b>` },
+    { h: "무게중심", t: `세 <b class="k">중선</b>의 교점 · 중선을 꼭짓점으로부터 <b class="k">2:1</b>로 나눈다` }
+  ],
+  test: [
+    { q: "닮음비의 뜻을 쓰세요.", a: "닮은 두 도형에서 대응변의 길이의 비" },
+    { q: "닮음비가 m:n일 때 넓이의 비와 부피의 비를 쓰세요.", a: "넓이의 비 m²:n², 부피의 비 m³:n³" },
+    { q: "삼각형의 닮음 조건 3가지를 쓰세요.", a: "SSS 닮음, SAS 닮음, AA 닮음" },
+    { q: "삼각형의 두 변의 중점을 연결한 선분의 성질을 쓰세요.", a: "나머지 한 변과 평행하고, 길이는 나머지 한 변의 ½이다" },
+    { q: "무게중심의 뜻을 쓰세요.", a: "삼각형의 세 중선의 교점" },
+    { q: "무게중심은 중선을 어떤 비로 나누나요?", a: "꼭짓점으로부터 2 : 1" }
+  ]
+},
+{
+  id: "m2pyth", grade: "중2-2", no: "10단원", title: "피타고라스 정리", emoji: "📏", color: "#a855f7",
+  cards: [
+    { tag: "정리", title: "피타고라스 정리",
+      body: `<p class="big">직각삼각형에서 직각을 낀 두 변의 길이를 a, b, 빗변의 길이를 c라고 하면</p>
+             <p class="eq" style="font-size:24px">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></p>
+             <div class="fig"><svg viewBox="0 0 220 150"><path d="M30 130 L190 130 L30 20 Z" fill="color-mix(in srgb,var(--c) 12%,#fff)" stroke="#333" stroke-width="2"/><path d="M30 118 h12 v12" fill="none" stroke="#333"/><g font-size="16"><text x="106" y="148" fill="#2350c8">a</text><text x="12" y="80" fill="#2350c8">b</text><text x="116" y="66" fill="#e2231a">c (빗변)</text></g></svg></div>`,
+      quiz: { q: "직각을 낀 두 변이 3, 4일 때 빗변의 길이는?", opts: ["5", "6", "7", "25"], a: 0, why: "3² + 4² = 25 = 5²" } },
+    { tag: "확인", title: "피타고라스 정리의 확인",
+      body: `<p>각 변을 한 변으로 하는 정사각형을 그리면</p>
+             <p class="big">(빗변 위 정사각형 넓이) = (다른 두 정사각형 넓이의 합)</p>
+             <p class="sub">9 + 16 = 25 (3, 4, 5인 직각삼각형)</p>`,
+      quiz: { q: "직각을 낀 두 변 위 정사각형의 넓이가 5, 11일 때 빗변 위 정사각형의 넓이는?", opts: ["6", "16", "55", "√16"], a: 1, why: "5 + 11 = 16" } },
+    { tag: "길이 구하기", title: "변의 길이 구하기",
+      body: `<p class="eq">빗변 13, 한 변 5 → 나머지 변² = 13² − 5² = 144 → 12</p>
+             <div class="rule">자주 쓰는 직각삼각형: (3, 4, 5) (5, 12, 13) (6, 8, 10) (8, 15, 17)</div>`,
+      quiz: { q: "빗변 10, 한 변 6인 직각삼각형의 나머지 한 변은?", opts: ["4", "8", "12", "16"], a: 1, why: "10² − 6² = 64 → 8" } },
+    { tag: "역", title: "직각삼각형이 되는 조건",
+      body: `<p class="big">세 변의 길이가 a, b, c인 삼각형에서 <mark>a² + b² = c²</mark>이면 이 삼각형은 빗변이 c인 <mark>직각삼각형</mark>이에요.</p>`,
+      quiz: { q: "직각삼각형인 것은?", opts: ["2, 3, 4", "4, 5, 6", "5, 12, 13", "6, 7, 8"], a: 2, why: "5² + 12² = 169 = 13²" } },
+    { tag: "삼각형 판별", title: "예각·직각·둔각삼각형 판별",
+      body: `<p>가장 긴 변을 c라고 할 때</p>
+             <div class="rule">c² &lt; a² + b² → <b>예각삼각형</b></div>
+             <div class="rule">c² = a² + b² → <b>직각삼각형</b></div>
+             <div class="rule">c² &gt; a² + b² → <b>둔각삼각형</b></div>`,
+      quiz: { q: "세 변이 4, 5, 7인 삼각형은?", opts: ["예각삼각형", "직각삼각형", "둔각삼각형", "삼각형이 아니다"], a: 2, why: "7² = 49 &gt; 4² + 5² = 41 → 둔각삼각형" } },
+    { tag: "활용", title: "직사각형의 대각선",
+      body: `<p>가로 a, 세로 b인 직사각형의 대각선의 길이 l은</p>
+             <p class="eq">l<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></p>`,
+      quiz: { q: "가로 8, 세로 6인 직사각형의 대각선 길이는?", opts: ["10", "12", "14", "100"], a: 0, why: "8² + 6² = 100 → 10" } },
+    { tag: "활용", title: "좌표평면 위의 두 점 사이의 거리",
+      body: `<p>두 점을 잇는 선분을 빗변으로 하는 직각삼각형을 만들어요.</p>
+             <p class="eq">A(1, 1), B(4, 5) → AB² = 3² + 4² = 25 → AB = 5</p>`,
+      widget: ["coord", { r: 6, pts: [[1, 1, "A"], [4, 5, "B"], [4, 1, ""]] }],
+      quiz: { q: "원점과 점 (6, 8) 사이의 거리는?", opts: ["10", "14", "48", "100"], a: 0, why: "6² + 8² = 100 → 10" } },
+    { tag: "활용", title: "실생활 활용",
+      body: `<p>사다리, 그림자, 지도의 거리처럼 직각이 생기는 곳에서 써요.</p>
+             <div class="rule">길이 13 m 사다리를 벽에서 5 m 떨어진 곳에 세우면 → 높이 √(13² − 5²) = <b>12 m</b></div>`,
+      quiz: { q: "높이 8 m 나무 꼭대기에서 땅에 줄을 맸어요. 줄이 나무 밑동에서 6 m 떨어진 곳에 닿으면 줄의 길이는?", opts: ["10 m", "12 m", "14 m", "100 m"], a: 0, why: "8² + 6² = 100 → 10 m" } }
+  ],
+  summary: [
+    { h: "피타고라스 정리", t: `직각삼각형에서 <b class="k">a² + b² = c²</b> (c: 빗변)` },
+    { h: "직각삼각형이 되는 조건", t: `세 변이 <b class="k">a² + b² = c²</b> 를 만족하면 빗변이 c인 직각삼각형` },
+    { h: "삼각형 판별", t: `c² &lt; a²+b² → <b class="k">예각</b> · c² = a²+b² → 직각 · c² &gt; a²+b² → <b class="k">둔각</b>` },
+    { h: "자주 쓰는 세 변", t: `(3,4,5) (<b class="k">5,12,13</b>) (6,8,10) (<b class="k">8,15,17</b>)` }
+  ],
+  test: [
+    { q: "피타고라스 정리를 쓰세요.", a: "직각삼각형에서 직각을 낀 두 변의 길이를 a, b, 빗변의 길이를 c라 하면 a² + b² = c²" },
+    { q: "직각을 낀 두 변이 5, 12일 때 빗변의 길이는?", a: "13" },
+    { q: "직각삼각형이 되는 조건을 쓰세요.", a: "세 변의 길이가 a² + b² = c² 를 만족하면 빗변이 c인 직각삼각형" },
+    { q: "가장 긴 변이 c일 때 둔각삼각형이 되는 조건은?", a: "c² > a² + b²" },
+    { q: "가로 5, 세로 12인 직사각형의 대각선의 길이는?", a: "13" },
+    { q: "두 점 (−1, 2), (2, 6) 사이의 거리는?", a: "5" }
+  ]
+},
+{
+  id: "m2prob", grade: "중2-2", no: "11단원", title: "경우의 수와 확률", emoji: "🎲", color: "#22c55e",
+  cards: [
+    { tag: "경우의 수", title: "사건과 경우의 수",
+      body: `<div class="rule"><b>사건</b>: 같은 조건에서 반복할 수 있는 실험이나 관찰의 결과</div>
+             <div class="rule"><b>경우의 수</b>: 사건이 일어나는 가짓수</div>
+             <p>주사위를 던져 짝수가 나오는 경우: 2, 4, 6 → <b>3가지</b></p>`,
+      quiz: { q: "주사위를 던져 3의 배수가 나오는 경우의 수는?", opts: ["1", "2", "3", "6"], a: 1, why: "3, 6 → 2가지" } },
+    { tag: "합의 법칙", title: "사건 A 또는 사건 B",
+      body: `<p class="big">두 사건이 <mark>동시에 일어나지 않을 때</mark> A 또는 B가 일어나는 경우의 수 = <mark>m + n</mark></p>
+             <p class="sub">"또는", "~이거나" → 더하기</p>
+             <p>버스 3가지, 지하철 2가지 → 가는 방법 <b>3 + 2 = 5가지</b></p>`,
+      quiz: { q: "주사위를 던져 2 이하 또는 5 이상이 나오는 경우의 수는?", opts: ["2", "3", "4", "6"], a: 2, why: "1, 2 (2가지) + 5, 6 (2가지) = 4" } },
+    { tag: "곱의 법칙", title: "사건 A와 사건 B가 동시에",
+      body: `<p class="big">A가 일어나는 경우 m가지 각각에 대해 B가 n가지 → 동시에 일어나는 경우의 수 = <mark>m × n</mark></p>
+             <p class="sub">"동시에", "그리고", "~하고 나서" → 곱하기</p>`,
+      widget: ["table", { head: ["", "H", "T"], rowhead: true, rows: [["1", "1H", "1T"], ["2", "2H", "2T"], ["…", "…", "…"], ["6", "6H", "6T"]] }],
+      quiz: { q: "주사위 1개와 동전 1개를 동시에 던질 때 경우의 수는?", opts: ["8", "12", "36", "6"], a: 1, why: "6 × 2 = 12" } },
+    { tag: "여러 경우의 수", title: "한 줄로 세우기 · 대표 뽑기",
+      widget: ["table", { head: ["상황 (n명 중)", "경우의 수"], rows: [["n명을 한 줄로", "n × (n−1) × … × 1"], ["2명을 뽑아 한 줄로", "n × (n−1)"], ["자격이 같은 대표 2명", "n × (n−1) ÷ 2"]] }],
+      body: `<p>순서가 <b>있으면</b> 곱하기만, 순서가 <b>없으면</b> 같은 것끼리 나눠 줘요.</p>`,
+      quiz: { q: "5명 중 대표 2명을 뽑는 경우의 수는?", opts: ["10", "20", "25", "120"], a: 0, why: "5 × 4 ÷ 2 = 10" } },
+    { tag: "확률", title: "확률의 뜻",
+      body: `<p class="big">(사건 A가 일어날 확률) = <mark>(A가 일어나는 경우의 수) / (모든 경우의 수)</mark></p>
+             <p class="sub">단, 각 경우가 일어날 가능성이 모두 같을 때</p>
+             <p class="eq">주사위에서 짝수가 나올 확률 = 3/6 = ½</p>`,
+      quiz: { q: "1~10 카드에서 한 장을 뽑을 때 소수가 나올 확률은?", opts: ["3/10", "2/5", "½", "3/5"], a: 1, why: "2, 3, 5, 7 → 4/10 = 2/5" } },
+    { tag: "성질", title: "확률의 성질",
+      body: `<div class="rule">0 ≤ p ≤ 1</div>
+             <div class="rule">반드시 일어나는 사건의 확률 = <b>1</b></div>
+             <div class="rule">절대로 일어나지 않는 사건의 확률 = <b>0</b></div>
+             <div class="rule">(A가 일어나지 않을 확률) = <b>1 − p</b></div>`,
+      quiz: { q: "동전 2개를 던질 때 적어도 한 개는 앞면이 나올 확률은?", opts: ["¼", "½", "¾", "1"], a: 2, why: "1 − (둘 다 뒷면 ¼) = ¾" } },
+    { tag: "덧셈", title: "확률의 덧셈",
+      body: `<p class="big">두 사건이 동시에 일어나지 않을 때 A <mark>또는</mark> B가 일어날 확률 = <mark>p + q</mark></p>
+             <p class="eq">주사위에서 1 또는 6이 나올 확률 = 1/6 + 1/6 = ⅓</p>`,
+      quiz: { q: "빨간 공 3개, 파란 공 2개, 흰 공 5개 중 하나를 꺼낼 때 빨간 공 또는 파란 공일 확률은?", opts: ["½", "⅓", "3/10", "1/5"], a: 0, why: "3/10 + 2/10 = 5/10 = ½" } },
+    { tag: "곱셈", title: "확률의 곱셈",
+      body: `<p class="big">두 사건이 서로 영향을 주지 않을 때 A와 B가 <mark>동시에</mark> 일어날 확률 = <mark>p × q</mark></p>
+             <p class="eq">동전은 앞면, 주사위는 짝수 = ½ × ½ = ¼</p>
+             <p class="sub">꺼낸 것을 다시 넣지 않으면 두 번째 확률이 달라져요.</p>`,
+      quiz: { q: "명중률 0.8인 선수가 두 번 쏘아 모두 맞힐 확률은?", opts: ["0.16", "0.64", "0.8", "1.6"], a: 1, why: "0.8 × 0.8 = 0.64" } }
+  ],
+  summary: [
+    { h: "경우의 수", t: `사건이 일어나는 <b class="k">가짓수</b>` },
+    { h: "합의 법칙", t: `동시에 일어나지 않는 A <b class="k">또는</b> B → <b class="k">m + n</b>` },
+    { h: "곱의 법칙", t: `A와 B가 <b class="k">동시에</b> → <b class="k">m × n</b>` },
+    { h: "대표 뽑기", t: `n명 중 순서 있게 2명: n(n−1) · 자격이 같은 2명: <b class="k">n(n−1)/2</b>` },
+    { h: "확률", t: `(사건 A의 경우의 수) ÷ <b class="k">(모든 경우의 수)</b>` },
+    { h: "확률의 성질", t: `0 ≤ p ≤ 1 · 일어나지 않을 확률 = <b class="k">1 − p</b>` },
+    { h: "확률의 계산", t: `또는 → <b class="k">p + q</b> · 동시에 → <b class="k">p × q</b>` }
+  ],
+  test: [
+    { q: "경우의 수의 합의 법칙을 쓰세요.", a: "두 사건 A, B가 동시에 일어나지 않을 때 A 또는 B가 일어나는 경우의 수는 m + n" },
+    { q: "경우의 수의 곱의 법칙을 쓰세요.", a: "A가 일어나는 경우의 수 m, 그 각각에 대해 B가 일어나는 경우의 수 n이면 동시에 일어나는 경우의 수는 m × n" },
+    { q: "4명을 한 줄로 세우는 경우의 수는?", a: "24" },
+    { q: "6명 중 대표 2명을 뽑는 경우의 수는?", a: "15" },
+    { q: "확률의 뜻을 쓰세요.", a: "(사건 A가 일어나는 경우의 수) / (모든 경우의 수)" },
+    { q: "사건 A가 일어날 확률이 p일 때 일어나지 않을 확률은?", a: "1 − p" },
+    { q: "주사위 두 개를 던질 때 두 눈의 수의 합이 7일 확률은?", a: "6/36 = 1/6" }
+  ]
+}
+);
+
+/* ================= 중3 ================= */
+UNITS.push(
+{
+  id: "m3sqrt", grade: "중3-1", no: "1단원", title: "제곱근과 실수", emoji: "√", color: "#ef4444",
+  cards: [
+    { tag: "제곱근", title: "제곱근의 뜻",
+      body: `<p class="big">어떤 수 x를 제곱하여 a가 될 때, x를 a의 <mark>제곱근</mark>이라고 해요. (x<sup>2</sup> = a)</p>
+             <div class="rule">양수의 제곱근은 <b>2개</b> (절댓값이 같고 부호가 반대) · 0의 제곱근은 <b>0</b> · 음수의 제곱근은 <b>없다</b></div>
+             <p class="eq">9의 제곱근: 3, −3</p>`,
+      quiz: { q: "16의 제곱근은?", opts: ["4", "−4", "4, −4", "8"], a: 2, why: "4² = 16, (−4)² = 16 이므로 ±4예요." } },
+    { tag: "근호", title: "근호(√)",
+      body: `<p>a &gt; 0 일 때 a의 제곱근 중</p>
+             <div class="rule">양수인 것 → <b>√a</b> (양의 제곱근, "루트 a")</div>
+             <div class="rule">음수인 것 → <b>−√a</b> (음의 제곱근)</div>
+             <p class="sub">"a의 제곱근"(±√a)과 "제곱근 a"(√a)는 달라요!</p>`,
+      quiz: { q: "'제곱근 25'의 값은?", opts: ["±5", "5", "−5", "625"], a: 1, why: "제곱근 25 = √25 = 5" } },
+    { tag: "성질", title: "제곱근의 성질",
+      body: `<p class="eq">(√a)<sup>2</sup> = a &nbsp; (−√a)<sup>2</sup> = a &nbsp; √(a<sup>2</sup>) = |a|</p>
+             <div class="rule">a ≥ 0 → √(a<sup>2</sup>) = a · a &lt; 0 → √(a<sup>2</sup>) = <b>−a</b></div>`,
+      quiz: { q: "√((−7)<sup>2</sup>) 의 값은?", opts: ["−7", "7", "49", "±7"], a: 1, why: "√49 = 7 (항상 0 이상)" } },
+    { tag: "대소", title: "제곱근의 대소 관계",
+      body: `<p class="big">a &gt; 0, b &gt; 0 일 때 a &lt; b 이면 <mark>√a &lt; √b</mark></p>
+             <p class="eq">3 = √9 이므로 √8 &lt; 3 &lt; √10</p>`,
+      quiz: { q: "가장 큰 수는?", opts: ["√15", "4", "√17", "3"], a: 2, why: "4 = √16 → √17 &gt; √16 &gt; √15" } },
+    { tag: "무리수", title: "무리수와 실수",
+      body: `<p class="big">순환하지 않는 무한소수를 <mark>무리수</mark>라고 해요. (√2, π, …)</p>
+             <div class="rule"><b>실수</b> = 유리수 + 무리수</div>
+             <p class="sub">√4 = 2는 유리수예요. 근호가 있다고 다 무리수가 아니에요!</p>`,
+      quiz: { q: "무리수인 것은?", opts: ["√9", "0.<span style='text-decoration:overline'>3</span>", "√5", "−3/4"], a: 2, why: "√5는 순환하지 않는 무한소수예요." } },
+    { tag: "수직선", title: "실수와 수직선",
+      body: `<p>한 변이 1인 정사각형의 대각선 길이 = √2 를 컴퍼스로 옮기면 수직선 위에 √2를 나타낼 수 있어요.</p>
+             <div class="rule">수직선은 <b>실수</b>에 대응하는 점들로 완전히 메울 수 있어요.</div>
+             <div class="rule">서로 다른 두 실수 사이에는 무수히 많은 실수가 있어요.</div>`,
+      widget: ["numline", { min: -2, max: 3, pts: [[1.414, "√2"], [-1.414, "−√2"], [2.236, "√5"]] }],
+      quiz: { q: "옳지 않은 것은?", opts: ["수직선은 실수로 메울 수 있다", "√2와 √3 사이에 무리수가 있다", "1과 2 사이에는 유리수가 없다", "모든 실수는 수직선 위의 점에 대응한다"], a: 2, why: "1과 2 사이에도 1.5처럼 유리수가 무수히 많아요." } },
+    { tag: "정수 부분", title: "무리수의 정수 부분과 소수 부분",
+      body: `<p class="eq">2 &lt; √5 &lt; 3 → 정수 부분 2, 소수 부분 √5 − 2</p>
+             <div class="rule">(소수 부분) = (무리수) − (정수 부분)</div>`,
+      quiz: { q: "√10 의 정수 부분은?", opts: ["2", "3", "4", "5"], a: 1, why: "√9 &lt; √10 &lt; √16 → 3" } },
+    { tag: "실수의 대소", title: "실수의 대소 비교",
+      body: `<div class="rule">두 수의 <b>차</b>를 구해 부호 확인: a − b &gt; 0 이면 a &gt; b</div>
+             <p class="eq">√3 + 1 과 3: (√3 + 1) − 3 = √3 − 2 &lt; 0 → √3 + 1 &lt; 3</p>`,
+      quiz: { q: "2 + √2 와 4 중 큰 수는?", opts: ["2 + √2", "4", "같다", "알 수 없다"], a: 1, why: "(2 + √2) − 4 = √2 − 2 &lt; 0 이므로 4가 커요." } }
+  ],
+  summary: [
+    { h: "제곱근", t: `x² = a 일 때 x를 a의 <b class="k">제곱근</b> · 양수의 제곱근은 <b class="k">2개</b>, 음수는 없다` },
+    { h: "근호", t: `양의 제곱근 <b class="k">√a</b>, 음의 제곱근 <b class="k">−√a</b>` },
+    { h: "제곱근의 성질", t: `(√a)² = a · √(a²) = <b class="k">|a|</b>` },
+    { h: "대소 관계", t: `0 &lt; a &lt; b 이면 <b class="k">√a &lt; √b</b>` },
+    { h: "무리수", t: `<b class="k">순환하지 않는 무한소수</b> · 실수 = 유리수 + 무리수` },
+    { h: "수직선", t: `수직선은 <b class="k">실수</b>로 완전히 메울 수 있다` }
+  ],
+  test: [
+    { q: "제곱근의 뜻을 쓰세요.", a: "어떤 수 x를 제곱하여 a가 될 때 x를 a의 제곱근이라 한다" },
+    { q: "0과 음수의 제곱근에 대해 쓰세요.", a: "0의 제곱근은 0, 음수의 제곱근은 없다" },
+    { q: "a &lt; 0 일 때 √(a²) 을 간단히 하세요.", a: "−a" },
+    { q: "무리수의 뜻을 쓰세요.", a: "유리수가 아닌 수, 순환하지 않는 무한소수" },
+    { q: "실수의 분류를 쓰세요.", a: "실수 = 유리수 + 무리수" },
+    { q: "√20 의 정수 부분과 소수 부분을 쓰세요.", a: "정수 부분 4, 소수 부분 √20 − 4" }
+  ]
+},
+{
+  id: "m3rad", grade: "중3-1", no: "2단원", title: "근호를 포함한 식의 계산", emoji: "🧮", color: "#f97316",
+  cards: [
+    { tag: "곱셈", title: "제곱근의 곱셈",
+      body: `<p class="big">√a × √b = <mark>√(ab)</mark> (a &gt; 0, b &gt; 0)</p>
+             <p class="eq">√2 × √3 = √6 &nbsp; 2√3 × 4√5 = 8√15</p>`,
+      quiz: { q: "√3 × √12 = ?", opts: ["√15", "6", "36", "3√2"], a: 1, why: "√36 = 6" } },
+    { tag: "나눗셈", title: "제곱근의 나눗셈",
+      body: `<p class="big">√a ÷ √b = <mark>√(a/b)</mark></p>
+             <p class="eq">√15 ÷ √3 = √5</p>`,
+      quiz: { q: "√24 ÷ √6 = ?", opts: ["2", "4", "√18", "√30"], a: 0, why: "√(24/6) = √4 = 2" } },
+    { tag: "근호 밖으로", title: "근호 안의 제곱인 수 꺼내기",
+      body: `<p class="big">√(a²b) = <mark>a√b</mark> (a &gt; 0)</p>
+             <p class="eq">√12 = √(2² × 3) = 2√3 &nbsp; √50 = 5√2</p>
+             <p class="sub">반대로 2√3 = √12 처럼 근호 안으로 넣을 수도 있어요.</p>`,
+      quiz: { q: "√72 를 a√b 꼴로 나타내면?", opts: ["2√18", "3√8", "6√2", "8√3"], a: 2, why: "72 = 6² × 2 → 6√2" } },
+    { tag: "유리화", title: "분모의 유리화",
+      body: `<p class="big">분모에 근호가 있을 때 분모와 분자에 같은 수를 곱해 분모를 <mark>유리수</mark>로 만드는 것</p>
+             <p class="eq">1/√2 = √2/(√2×√2) = √2/2</p>`,
+      quiz: { q: "6/√3 을 유리화하면?", opts: ["2√3", "√3", "6√3", "3√2"], a: 0, why: "6√3/3 = 2√3" } },
+    { tag: "덧셈·뺄셈", title: "제곱근의 덧셈과 뺄셈",
+      body: `<p class="big">근호 안의 수가 <mark>같은 것</mark>끼리 동류항처럼 계산해요.</p>
+             <p class="eq">3√2 + 5√2 = 8√2 &nbsp; √12 + √3 = 2√3 + √3 = 3√3</p>
+             <p class="sub">⚠ √2 + √3 ≠ √5</p>`,
+      quiz: { q: "√8 + √18 = ?", opts: ["√26", "5√2", "6√2", "13√2"], a: 1, why: "2√2 + 3√2 = 5√2" } },
+    { tag: "혼합 계산", title: "분배법칙과 혼합 계산",
+      body: `<p class="eq">√2(√6 + 3) = √12 + 3√2 = 2√3 + 3√2</p>
+             <div class="rule">순서: ① 괄호 풀기 ② 근호 안 제곱인 수 꺼내기 · 유리화 ③ 곱셈·나눗셈 ④ 덧셈·뺄셈</div>`,
+      quiz: { q: "√3(√3 − 2) = ?", opts: ["3 − 2√3", "3 − 2", "√6 − 2√3", "1"], a: 0, why: "√3×√3 − 2√3 = 3 − 2√3" } },
+    { tag: "근삿값", title: "제곱근표와 근삿값",
+      body: `<p>제곱근표에서 √2 ≈ 1.414, √3 ≈ 1.732 같은 근삿값을 찾을 수 있어요.</p>
+             <p class="eq">√200 = 10√2 ≈ 14.14 &nbsp; √0.02 = √2/10 ≈ 0.1414</p>`,
+      quiz: { q: "√2 ≈ 1.414 일 때 √800 의 근삿값은?", opts: ["14.14", "28.28", "282.8", "2.828"], a: 1, why: "√800 = 20√2 ≈ 28.28" } },
+    { tag: "활용", title: "도형에서의 활용",
+      body: `<div class="rule">넓이가 18 cm²인 정사각형의 한 변 = √18 = <b>3√2 cm</b></div>
+             <div class="rule">한 변이 √2, √8 인 직사각형의 넓이 = √16 = <b>4</b></div>`,
+      quiz: { q: "넓이가 12인 정사각형의 한 변의 길이는?", opts: ["3√2", "2√3", "4√3", "6"], a: 1, why: "√12 = 2√3" } }
+  ],
+  summary: [
+    { h: "곱셈 · 나눗셈", t: `√a×√b = <b class="k">√(ab)</b> · √a÷√b = <b class="k">√(a/b)</b>` },
+    { h: "근호 밖으로", t: `√(a²b) = <b class="k">a√b</b> (a&gt;0)` },
+    { h: "분모의 유리화", t: `분모·분자에 <b class="k">같은 근호</b>를 곱해 분모를 유리수로` },
+    { h: "덧셈 · 뺄셈", t: `근호 안의 수가 <b class="k">같은</b> 것끼리 계산 (√2+√3 ≠ √5)` }
+  ],
+  test: [
+    { q: "√5 × √7 을 계산하세요.", a: "√35" },
+    { q: "√48 을 a√b 꼴로 나타내세요.", a: "4√3" },
+    { q: "분모의 유리화의 뜻을 쓰세요.", a: "분모에 근호가 있을 때 분모와 분자에 같은 수를 곱하여 분모를 유리수로 고치는 것" },
+    { q: "3/√6 을 유리화하세요.", a: "√6/2" },
+    { q: "√27 − √12 를 계산하세요.", a: "√3" },
+    { q: "√2(√8 + √6) 을 계산하세요.", a: "4 + 2√3" }
+  ]
+},
+{
+  id: "m3fact", grade: "중3-1", no: "3단원", title: "다항식의 곱셈과 인수분해", emoji: "🧱", color: "#10b981",
+  cards: [
+    { tag: "곱셈", title: "다항식의 곱셈",
+      body: `<p class="big">분배법칙으로 <mark>모든 항</mark>끼리 곱한 뒤 동류항을 정리해요.</p>
+             <p class="eq">(a + b)(c + d) = ac + ad + bc + bd</p>`,
+      quiz: { q: "(x + 2)(x + 3) = ?", opts: ["x² + 5x + 6", "x² + 6x + 5", "x² + 6", "2x + 5"], a: 0, why: "x² + 3x + 2x + 6 = x² + 5x + 6" } },
+    { tag: "곱셈 공식", title: "곱셈 공식 ① 완전제곱식",
+      body: `<p class="eq">(a + b)² = a² + 2ab + b²</p>
+             <p class="eq">(a − b)² = a² − 2ab + b²</p>
+             <p class="sub">⚠ (a + b)² ≠ a² + b² (가운데 2ab를 빼먹지 마요!)</p>`,
+      quiz: { q: "(x − 3)² = ?", opts: ["x² − 9", "x² − 6x + 9", "x² + 6x + 9", "x² − 3x + 9"], a: 1, why: "x² − 2×3x + 9" } },
+    { tag: "곱셈 공식", title: "곱셈 공식 ② 합차 공식",
+      body: `<p class="eq">(a + b)(a − b) = a² − b²</p>
+             <p class="sub">예) 51 × 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499</p>`,
+      quiz: { q: "(2x + 5)(2x − 5) = ?", opts: ["4x² − 25", "2x² − 25", "4x² − 10", "4x² + 25"], a: 0, why: "(2x)² − 5² = 4x² − 25" } },
+    { tag: "곱셈 공식", title: "곱셈 공식 ③ 일차식의 곱",
+      body: `<p class="eq">(x + a)(x + b) = x² + (a + b)x + ab</p>
+             <p class="eq">(ax + b)(cx + d) = acx² + (ad + bc)x + bd</p>`,
+      quiz: { q: "(2x + 1)(x − 3) = ?", opts: ["2x² − 5x − 3", "2x² − 6x − 3", "2x² + 5x − 3", "2x² − 7x − 3"], a: 0, why: "2x² + (−6 + 1)x − 3" } },
+    { tag: "인수분해", title: "인수분해란?",
+      body: `<p class="big">하나의 다항식을 두 개 이상의 다항식의 <mark>곱</mark>으로 나타내는 것을 <mark>인수분해</mark>라고 해요.</p>
+             <p class="eq">x² + 3x + 2 ⇄ (x + 1)(x + 2)</p>
+             <div class="rule"><b>공통인수</b>로 묶기: ma + mb = m(a + b)</div>`,
+      quiz: { q: "2x² + 6x 를 인수분해하면?", opts: ["2(x² + 3x)", "2x(x + 3)", "x(2x + 6)", "2x(x + 6)"], a: 1, why: "공통인수 2x로 묶으면 2x(x + 3)" } },
+    { tag: "인수분해 공식", title: "완전제곱식 · 합차",
+      body: `<p class="eq">a² + 2ab + b² = (a + b)²</p>
+             <p class="eq">a² − b² = (a + b)(a − b)</p>
+             <div class="rule">x² + ax + b 가 완전제곱식이 되려면 b = <b>(a/2)²</b></div>`,
+      quiz: { q: "x² − 49 를 인수분해하면?", opts: ["(x − 7)²", "(x + 7)(x − 7)", "(x − 49)(x + 1)", "x(x − 49)"], a: 1, why: "x² − 7² = (x + 7)(x − 7)" } },
+    { tag: "인수분해 공식", title: "x² + (a+b)x + ab 꼴",
+      body: `<p>곱해서 <b>상수항</b>, 더해서 <b>x의 계수</b>가 되는 두 수를 찾아요.</p>
+             <p class="eq">x² + 5x + 6: 곱 6, 합 5 → 2, 3 → (x + 2)(x + 3)</p>
+             <p class="sub">acx² + (ad + bc)x + bd 꼴은 십자 모양으로 찾아요.</p>`,
+      quiz: { q: "x² − x − 12 를 인수분해하면?", opts: ["(x − 4)(x + 3)", "(x + 4)(x − 3)", "(x − 6)(x + 2)", "(x − 12)(x + 1)"], a: 0, why: "곱 −12, 합 −1 → −4, 3" } },
+    { tag: "활용", title: "인수분해의 활용",
+      body: `<div class="rule">수의 계산: 99² − 1 = (99 + 1)(99 − 1) = 9800</div>
+             <div class="rule">식의 값: x = 2 + √3 일 때 x² − 4x + 4 = (x − 2)² = 3</div>`,
+      quiz: { q: "53² − 47² = ?", opts: ["36", "600", "6", "100"], a: 1, why: "(53 + 47)(53 − 47) = 100 × 6 = 600" } }
+  ],
+  summary: [
+    { h: "완전제곱 공식", t: `(a±b)² = <b class="k">a² ± 2ab + b²</b>` },
+    { h: "합차 공식", t: `(a+b)(a−b) = <b class="k">a² − b²</b>` },
+    { h: "일차식의 곱", t: `(x+a)(x+b) = x² + <b class="k">(a+b)</b>x + <b class="k">ab</b>` },
+    { h: "인수분해", t: `다항식을 두 개 이상의 다항식의 <b class="k">곱</b>으로 나타내는 것` },
+    { h: "완전제곱식 조건", t: `x² + ax + b → b = <b class="k">(a/2)²</b>` }
+  ],
+  test: [
+    { q: "(a + b)², (a − b)² 의 곱셈 공식을 쓰세요.", a: "a² + 2ab + b², a² − 2ab + b²" },
+    { q: "(a + b)(a − b) 의 곱셈 공식을 쓰세요.", a: "a² − b²" },
+    { q: "(x + 4)(x − 7) 을 전개하세요.", a: "x² − 3x − 28" },
+    { q: "인수분해의 뜻을 쓰세요.", a: "하나의 다항식을 두 개 이상의 다항식의 곱으로 나타내는 것" },
+    { q: "x² + 10x + 25 를 인수분해하세요.", a: "(x + 5)²" },
+    { q: "x² + 2x − 15 를 인수분해하세요.", a: "(x + 5)(x − 3)" },
+    { q: "4x² − 9 를 인수분해하세요.", a: "(2x + 3)(2x − 3)" }
+  ]
+},
+{
+  id: "m3quadeq", grade: "중3-1", no: "4단원", title: "이차방정식", emoji: "🎯", color: "#8b5cf6",
+  cards: [
+    { tag: "뜻", title: "이차방정식",
+      body: `<p class="big">정리했을 때 <mark>ax² + bx + c = 0</mark> (a ≠ 0) 꼴이 되는 방정식</p>
+             <p class="sub">이 방정식을 참이 되게 하는 x의 값을 해(근)라고 해요.</p>`,
+      quiz: { q: "이차방정식인 것은?", opts: ["x² + 1 = x² − x", "2x − 3 = 0", "x² = 4x", "x³ = 1"], a: 2, why: "x² − 4x = 0 으로 이차방정식이에요." } },
+    { tag: "인수분해", title: "인수분해를 이용한 풀이",
+      body: `<p class="big">AB = 0 이면 <mark>A = 0 또는 B = 0</mark></p>
+             <p class="eq">x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 또는 x = 3</p>`,
+      quiz: { q: "x² + x − 6 = 0 의 해는?", opts: ["x = 2 또는 −3", "x = −2 또는 3", "x = 1 또는 −6", "x = 6 또는 −1"], a: 0, why: "(x + 3)(x − 2) = 0" } },
+    { tag: "중근", title: "중근",
+      body: `<p class="big">두 해가 <mark>중복</mark>되어 서로 같을 때 이 해를 <mark>중근</mark>이라고 해요.</p>
+             <p class="eq">x² − 6x + 9 = 0 → (x − 3)² = 0 → x = 3 (중근)</p>
+             <div class="rule">(완전제곱식) = 0 꼴이면 중근을 가져요.</div>`,
+      quiz: { q: "x² + 8x + k = 0 이 중근을 가질 때 k는?", opts: ["4", "8", "16", "64"], a: 2, why: "k = (8/2)² = 16" } },
+    { tag: "제곱근", title: "제곱근을 이용한 풀이",
+      body: `<p class="eq">x² = k (k &gt; 0) → x = ±√k</p>
+             <p class="eq">(x − 1)² = 5 → x − 1 = ±√5 → x = 1 ± √5</p>`,
+      quiz: { q: "(x + 2)² = 9 의 해는?", opts: ["x = 1 또는 −5", "x = 7 또는 −11", "x = ±3", "x = −2 ± 9"], a: 0, why: "x + 2 = ±3 → x = 1 또는 −5" } },
+    { tag: "완전제곱식", title: "완전제곱식을 이용한 풀이",
+      body: `<p class="eq">x² + 4x − 1 = 0<br>x² + 4x = 1<br>x² + 4x + <b style="color:#e2231a">4</b> = 1 + <b style="color:#e2231a">4</b><br>(x + 2)² = 5 → x = −2 ± √5</p>
+             <p class="sub">양변에 (x의 계수의 ½)² 을 더해요.</p>`,
+      quiz: { q: "x² − 6x + 2 = 0 을 (x − p)² = q 꼴로 바꾸면?", opts: ["(x − 3)² = 7", "(x − 3)² = 2", "(x − 6)² = 34", "(x + 3)² = 7"], a: 0, why: "x² − 6x + 9 = −2 + 9 → (x − 3)² = 7" } },
+    { tag: "근의 공식", title: "근의 공식",
+      body: `<p>ax² + bx + c = 0 (a ≠ 0) 의 해는</p>
+             <p class="eq" style="font-size:21px">x = (−b ± √(b² − 4ac)) / 2a</p>
+             <p class="sub">단, b² − 4ac ≥ 0</p>`,
+      quiz: { q: "x² + 3x + 1 = 0 의 해는?", opts: ["(−3 ± √5)/2", "(3 ± √5)/2", "(−3 ± √13)/2", "−3 ± √5"], a: 0, why: "(−3 ± √(9 − 4))/2 = (−3 ± √5)/2" } },
+    { tag: "근의 개수", title: "판별식으로 근의 개수 알기",
+      widget: ["table", { head: ["b² − 4ac", "근의 개수"], rows: [["&gt; 0", "서로 다른 두 근"], ["= 0", "중근 (한 근)"], ["&lt; 0", "근이 없다"]] }],
+      body: `<p>근의 공식에서 근호 안의 값 <b>b² − 4ac</b>의 부호를 봐요.</p>`,
+      quiz: { q: "x² − 2x + 5 = 0 의 근의 개수는?", opts: ["2개", "1개", "0개", "무수히 많다"], a: 2, why: "4 − 20 = −16 &lt; 0 → 근이 없어요." } },
+    { tag: "활용", title: "이차방정식의 활용",
+      body: `<div class="rule">① 미지수 x 정하기 ② 이차방정식 세우기 ③ 풀기 ④ 문제의 조건에 맞는지 <b>확인</b></div>
+             <p>연속하는 두 자연수의 곱이 56 → x(x + 1) = 56 → x = 7 또는 −8 → 자연수이므로 <b>7, 8</b></p>`,
+      quiz: { q: "가로가 세로보다 3 cm 긴 직사각형의 넓이가 40 cm²일 때 세로는?", opts: ["4 cm", "5 cm", "8 cm", "10 cm"], a: 1, why: "x(x + 3) = 40 → (x + 8)(x − 5) = 0 → x = 5" } }
+  ],
+  summary: [
+    { h: "이차방정식", t: `<b class="k">ax² + bx + c = 0</b> (a≠0)` },
+    { h: "인수분해 풀이", t: `AB = 0 이면 <b class="k">A = 0 또는 B = 0</b>` },
+    { h: "중근", t: `두 해가 중복될 때 · <b class="k">(완전제곱식) = 0</b>` },
+    { h: "근의 공식", t: `x = <b class="k">(−b ± √(b²−4ac)) / 2a</b>` },
+    { h: "근의 개수", t: `b²−4ac &gt; 0: <b class="k">2개</b> · = 0: <b class="k">중근</b> · &lt; 0: <b class="k">없다</b>` }
+  ],
+  test: [
+    { q: "이차방정식의 뜻을 쓰세요.", a: "정리하여 ax² + bx + c = 0 (a≠0) 꼴이 되는 방정식" },
+    { q: "중근의 뜻을 쓰세요.", a: "이차방정식의 두 해가 중복되어 서로 같을 때의 해" },
+    { q: "x² − 7x + 10 = 0 을 푸세요.", a: "x = 2 또는 x = 5" },
+    { q: "근의 공식을 쓰세요.", a: "x = (−b ± √(b² − 4ac)) / 2a" },
+    { q: "2x² − 3x − 1 = 0 을 근의 공식으로 푸세요.", a: "x = (3 ± √17)/4" },
+    { q: "b² − 4ac 의 부호에 따른 근의 개수를 쓰세요.", a: "양수: 서로 다른 두 근, 0: 중근, 음수: 근이 없다" }
+  ]
+}
+);
+
+UNITS.push(
+{
+  id: "m3qfunc", grade: "중3-1", no: "5단원", title: "이차함수와 그래프", emoji: "🌈", color: "#0ea5e9",
+  cards: [
+    { tag: "이차함수", title: "이차함수란?",
+      body: `<p class="big">y = <mark>ax² + bx + c</mark> (a ≠ 0) 꼴로 나타낼 수 있는 함수</p>
+             <p class="sub">y = 2x² − 1 ⭕ &nbsp; y = x(x + 1) ⭕ &nbsp; y = x² − x(x − 3) ❌ (일차함수)</p>`,
+      quiz: { q: "이차함수인 것은?", opts: ["y = 3x + 1", "y = x² − (x − 1)²", "y = −x²/2", "y = 1/x²"], a: 2, why: "y = −½x² 은 ax² 꼴이에요. ②는 정리하면 일차함수예요." } },
+    { tag: "y = x²", title: "y = x² 의 그래프",
+      body: `<div class="rule">원점을 지나고 <b>아래로 볼록</b>한 곡선</div>
+             <div class="rule"><b>y축</b>에 대칭 (축: x = 0) · 꼭짓점 (0, 0)</div>
+             <p class="sub">이런 곡선을 <b>포물선</b>이라고 해요.</p>`,
+      widget: ["plot", { kind: "quad0", a: 1, title: "a를 움직여 보세요" }],
+      quiz: { q: "y = x² 의 그래프의 축은?", opts: ["x축", "y축", "y = x", "x = 1"], a: 1, why: "y = x²은 y축에 대칭이에요." } },
+    { tag: "y = ax²", title: "y = ax² 의 그래프",
+      body: `<div class="rule">a &gt; 0: <b>아래로 볼록</b> · a &lt; 0: <b>위로 볼록</b></div>
+             <div class="rule">|a|가 클수록 폭이 <b>좁아진다</b></div>
+             <div class="rule">y = ax² 와 y = −ax² 는 <b>x축</b>에 서로 대칭</div>`,
+      widget: ["plot", { kind: "quad0", a: -2 }],
+      quiz: { q: "그래프의 폭이 가장 좁은 것은?", opts: ["y = x²", "y = −3x²", "y = ½x²", "y = 2x²"], a: 1, why: "|a|가 가장 큰 −3x²의 폭이 가장 좁아요." } },
+    { tag: "평행이동", title: "y = a(x − p)² + q 의 그래프",
+      body: `<p class="big">y = ax² 의 그래프를 <mark>x축 방향으로 p</mark>, <mark>y축 방향으로 q</mark>만큼 평행이동</p>
+             <div class="rule">꼭짓점 <b>(p, q)</b> · 축 <b>x = p</b></div>
+             <p class="sub">점선: y = ax² · 슬라이더 p, q를 움직여 보세요.</p>`,
+      widget: ["plot", { kind: "quad", a: 1, p: 2, q: -1, ghost: true }],
+      quiz: { q: "y = −2(x + 1)² + 3 의 꼭짓점은?", opts: ["(1, 3)", "(−1, 3)", "(−1, −3)", "(1, −3)"], a: 1, why: "x + 1 = x − (−1) → p = −1, q = 3" } },
+    { tag: "일반형", title: "y = ax² + bx + c 를 표준형으로",
+      body: `<p>완전제곱식을 이용해 y = a(x − p)² + q 꼴로 바꿔요.</p>
+             <p class="eq">y = x² − 4x + 1 = (x² − 4x + 4) − 4 + 1 = (x − 2)² − 3</p>
+             <p class="sub">꼭짓점 (2, −3), 축 x = 2</p>`,
+      quiz: { q: "y = x² + 6x + 5 의 꼭짓점은?", opts: ["(3, −4)", "(−3, −4)", "(−3, 5)", "(6, 5)"], a: 1, why: "(x + 3)² − 4 → 꼭짓점 (−3, −4)" } },
+    { tag: "그래프 그리기", title: "y = ax² + bx + c 그래프 그리기",
+      body: `<div class="rule">① a의 부호로 볼록 방향 ② 꼭짓점 ③ <b>y절편 c</b> (점 (0, c))</div>
+             <div class="rule">x절편: y = 0 을 대입한 이차방정식의 해</div>`,
+      quiz: { q: "y = x² − 2x − 3 의 x절편은?", opts: ["1, −3", "−1, 3", "3", "−3"], a: 1, why: "(x − 3)(x + 1) = 0 → x = 3, −1" } },
+    { tag: "a, b, c 부호", title: "a, b, c 의 부호 읽기",
+      widget: ["table", { head: ["", "판단 방법"], rowhead: true, rows: [["a", "아래로 볼록 → a &gt; 0, 위로 볼록 → a &lt; 0"], ["b", "축이 y축 왼쪽 → a, b 같은 부호 / 오른쪽 → 다른 부호"], ["c", "y절편의 부호"]] }],
+      body: `<p>그래프의 모양에서 부호를 알 수 있어요.</p>`,
+      quiz: { q: "아래로 볼록, 축이 y축 오른쪽에 있으면 b의 부호는?", opts: ["b &gt; 0", "b &lt; 0", "b = 0", "알 수 없다"], a: 1, why: "a &gt; 0 이고 a, b가 다른 부호 → b &lt; 0" } },
+    { tag: "식 구하기", title: "이차함수의 식 구하기",
+      body: `<div class="rule"><b>꼭짓점 (p, q)</b>와 다른 한 점 → y = a(x − p)² + q 에 대입</div>
+             <div class="rule"><b>축 x = p</b>와 두 점 → y = a(x − p)² + q 에 두 점 대입</div>
+             <div class="rule"><b>세 점</b> → y = ax² + bx + c 에 대입해 연립</div>`,
+      quiz: { q: "꼭짓점이 (1, 2)이고 점 (0, 5)를 지나는 포물선의 a는?", opts: ["1", "2", "3", "5"], a: 2, why: "5 = a(0 − 1)² + 2 → a = 3" } }
+  ],
+  summary: [
+    { h: "이차함수", t: `<b class="k">y = ax² + bx + c</b> (a≠0)` },
+    { h: "y = ax²", t: `a&gt;0 <b class="k">아래로 볼록</b> · a&lt;0 위로 볼록 · |a|가 클수록 폭이 <b class="k">좁다</b>` },
+    { h: "평행이동", t: `y = a(x−p)² + q → 꼭짓점 <b class="k">(p, q)</b>, 축 <b class="k">x = p</b>` },
+    { h: "일반형 → 표준형", t: `<b class="k">완전제곱식</b>을 이용해 y = a(x−p)² + q 꼴로` },
+    { h: "y절편", t: `y = ax² + bx + c 의 y절편 = <b class="k">c</b>` }
+  ],
+  test: [
+    { q: "이차함수의 뜻을 쓰세요.", a: "y = ax² + bx + c (a≠0) 꼴로 나타낼 수 있는 함수" },
+    { q: "y = ax² 에서 a의 부호와 크기가 뜻하는 것은?", a: "a>0 아래로 볼록, a<0 위로 볼록, |a|가 클수록 폭이 좁다" },
+    { q: "y = 3(x − 2)² + 1 의 꼭짓점과 축을 쓰세요.", a: "꼭짓점 (2, 1), 축 x = 2" },
+    { q: "y = x² + 2x − 3 을 y = a(x−p)²+q 꼴로 바꾸세요.", a: "y = (x + 1)² − 4" },
+    { q: "y = −x² + 4 의 그래프는 y = −x² 의 그래프를 어떻게 평행이동한 것인가요?", a: "y축 방향으로 4만큼" }
+  ]
+},
+{
+  id: "m3trig", grade: "중3-2", no: "6단원", title: "삼각비", emoji: "📐", color: "#ec4899",
+  cards: [
+    { tag: "삼각비", title: "삼각비의 뜻",
+      body: `<div class="fig"><svg viewBox="0 0 240 150"><path d="M20 130 L210 130 L210 25 Z" fill="color-mix(in srgb,var(--c) 10%,#fff)" stroke="#333" stroke-width="2"/><path d="M198 130 v-12 h12" fill="none" stroke="#333"/><g font-size="14"><text x="6" y="146">A</text><text x="214" y="146">C</text><text x="214" y="22">B</text><path d="M50 130 A30 30 0 0 0 47.6 115.4" fill="none" stroke="#e2231a" stroke-width="2"/><text x="104" y="70" fill="#2350c8">빗변</text><text x="100" y="146" fill="#2350c8">밑변</text><text x="216" y="84" fill="#2350c8">높이</text></g></svg></div>
+             <p class="eq">sin A = 높이/빗변 &nbsp; cos A = 밑변/빗변 &nbsp; tan A = 높이/밑변</p>`,
+      quiz: { q: "∠C = 90°, AB = 5, BC = 3, AC = 4일 때 sin A는?", opts: ["3/5", "4/5", "3/4", "4/3"], a: 0, why: "sin A = BC/AB = 3/5" } },
+    { tag: "삼각비", title: "한 삼각비로 나머지 구하기",
+      body: `<p>sin A = 5/13 이면 빗변 13, 높이 5 인 직각삼각형을 그리고 밑변을 피타고라스 정리로 구해요.</p>
+             <p class="eq">밑변 = √(13² − 5²) = 12 → cos A = 12/13, tan A = 5/12</p>`,
+      quiz: { q: "tan A = 3/4 일 때 cos A는? (0° &lt; A &lt; 90°)", opts: ["3/5", "4/5", "5/4", "3/4"], a: 1, why: "높이 3, 밑변 4 → 빗변 5 → cos A = 4/5" } },
+    { tag: "특수각", title: "30°, 45°, 60° 의 삼각비",
+      widget: ["table", { head: ["", "30°", "45°", "60°"], rowhead: true, rows: [["sin", "½", "√2/2", "√3/2"], ["cos", "√3/2", "√2/2", "½"], ["tan", "√3/3", "1", "√3"]] }],
+      body: `<p>꼭 외워야 할 표예요. sin은 커지고, cos는 작아져요.</p>`,
+      quiz: { q: "sin 30° + cos 60° = ?", opts: ["½", "1", "√3", "√3/2"], a: 1, why: "½ + ½ = 1" } },
+    { tag: "사분원", title: "단위원(반지름 1)으로 보는 삼각비",
+      body: `<p>반지름이 1인 사분원에서 예각 x에 대하여</p>
+             <div class="rule">sin x = <b>세로 길이</b> · cos x = <b>가로 길이</b> · tan x = 접선의 길이</div>`,
+      quiz: { q: "반지름 1인 사분원에서 cos x 를 나타내는 것은?", opts: ["세로 길이", "가로 길이", "반지름", "접선의 길이"], a: 1, why: "빗변이 1이라 cos x = 가로 길이예요." } },
+    { tag: "0°, 90°", title: "0°와 90°의 삼각비",
+      widget: ["table", { head: ["", "0°", "90°"], rowhead: true, rows: [["sin", "0", "1"], ["cos", "1", "0"], ["tan", "0", "정할 수 없다"]] }],
+      body: `<p>0° ≤ x ≤ 90° 에서 x가 커지면 sin x 와 tan x 는 <b>커지고</b>, cos x 는 <b>작아져요</b>.</p>`,
+      quiz: { q: "sin 90° − cos 0° = ?", opts: ["0", "1", "−1", "2"], a: 0, why: "1 − 1 = 0" } },
+    { tag: "삼각비의 표", title: "삼각비의 표 읽기",
+      widget: ["table", { head: ["각도", "sin", "cos", "tan"], rows: [["35°", "0.5736", "0.8192", "0.7002"], ["36°", "0.5878", "0.8090", "0.7265"], ["37°", "0.6018", "0.7986", "0.7536"]] }],
+      body: `<p>표에서 각도와 삼각비가 만나는 칸의 값을 읽어요.</p>`,
+      quiz: { q: "위 표에서 sin x = 0.6018 일 때 x는?", opts: ["35°", "36°", "37°", "53°"], a: 2, why: "sin 37° = 0.6018" } },
+    { tag: "활용", title: "길이 구하기",
+      body: `<div class="rule">빗변 c, 한 예각 A → 높이 = <b>c sin A</b>, 밑변 = <b>c cos A</b></div>
+             <div class="rule">밑변 b, 한 예각 A → 높이 = <b>b tan A</b></div>
+             <p>나무에서 10 m 떨어진 곳에서 꼭대기를 올려본각 30° → 높이 = 10 tan 30° = <b>10√3/3 m</b></p>`,
+      quiz: { q: "빗변 8, ∠A = 30°인 직각삼각형에서 ∠A의 대변(높이)은?", opts: ["4", "4√3", "8√3", "16"], a: 0, why: "8 × sin 30° = 8 × ½ = 4" } },
+    { tag: "넓이", title: "삼각형과 사각형의 넓이",
+      body: `<div class="rule">△ABC = <b>½ab sin C</b> (C가 예각) · 둔각이면 ½ab sin(180° − C)</div>
+             <div class="rule">평행사변형 = <b>ab sin x</b> · 사각형(대각선 p, q) = <b>½pq sin x</b></div>`,
+      quiz: { q: "두 변이 6, 8이고 끼인각이 30°인 삼각형의 넓이는?", opts: ["12", "24", "48", "12√3"], a: 0, why: "½ × 6 × 8 × ½ = 12" } }
+  ],
+  summary: [
+    { h: "삼각비", t: `sin A = <b class="k">높이/빗변</b> · cos A = <b class="k">밑변/빗변</b> · tan A = <b class="k">높이/밑변</b>` },
+    { h: "특수각", t: `sin 30°=½, sin 45°=√2/2, sin 60°=<b class="k">√3/2</b> · tan 45° = <b class="k">1</b>` },
+    { h: "0°, 90°", t: `sin 0° = 0, cos 0° = <b class="k">1</b> · sin 90° = <b class="k">1</b>, cos 90° = 0 · tan 90°는 정할 수 없다` },
+    { h: "길이", t: `높이 = c sin A · 밑변 = c cos A · 높이 = <b class="k">b tan A</b>` },
+    { h: "넓이", t: `삼각형 = <b class="k">½ab sin C</b> · 평행사변형 = <b class="k">ab sin x</b>` }
+  ],
+  test: [
+    { q: "sin A, cos A, tan A 의 뜻을 쓰세요.", a: "sin A = 높이/빗변, cos A = 밑변/빗변, tan A = 높이/밑변" },
+    { q: "30°, 45°, 60°의 sin 값을 쓰세요.", a: "½, √2/2, √3/2" },
+    { q: "tan 60° 의 값은?", a: "√3" },
+    { q: "cos 0°, sin 90° 의 값을 쓰세요.", a: "1, 1" },
+    { q: "두 변 a, b와 끼인각 C(예각)인 삼각형의 넓이 공식은?", a: "½ab sin C" },
+    { q: "sin 45° × cos 45° 를 계산하세요.", a: "½" }
+  ]
+},
+{
+  id: "m3circle", grade: "중3-2", no: "7단원", title: "원의 성질", emoji: "⭕", color: "#14b8a6",
+  cards: [
+    { tag: "현", title: "원의 중심과 현의 수직이등분선",
+      body: `<p class="big">원의 중심에서 현에 내린 수선은 그 현을 <mark>이등분</mark>해요.</p>
+             <p class="sub">현의 수직이등분선은 원의 중심을 지나요.</p>
+             <p class="eq">반지름 5, 중심에서 현까지 거리 3 → 현의 절반 4 → 현 8</p>`,
+      quiz: { q: "반지름 13, 중심에서 현까지 거리 5일 때 현의 길이는?", opts: ["12", "24", "8", "18"], a: 1, why: "절반 = √(169 − 25) = 12 → 현 24" } },
+    { tag: "현", title: "현의 길이",
+      body: `<div class="rule">원의 중심에서 같은 거리에 있는 두 현의 길이는 <b>같다</b>.</div>
+             <div class="rule">길이가 같은 두 현은 원의 중심에서 같은 거리에 있다.</div>`,
+      quiz: { q: "한 원에서 길이가 같은 두 현은?", opts: ["평행하다", "중심에서 같은 거리에 있다", "수직이다", "만나지 않는다"], a: 1, why: "길이가 같은 현은 중심에서 같은 거리예요." } },
+    { tag: "접선", title: "원의 접선",
+      body: `<div class="rule">원의 접선은 그 접점을 지나는 반지름에 <b>수직</b>이다.</div>
+             <div class="rule">원 밖의 한 점 P에서 그은 두 접선의 길이는 <b>같다</b>. (PA = PB)</div>`,
+      quiz: { q: "원 밖의 점 P에서 그은 두 접선의 접점이 A, B이고 PA = 7일 때 PB는?", opts: ["3.5", "7", "14", "알 수 없다"], a: 1, why: "두 접선의 길이는 같아요." } },
+    { tag: "원주각", title: "원주각과 중심각",
+      body: `<p class="big">한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 <mark>½</mark>이에요.</p>
+             <div class="fig"><svg viewBox="0 0 220 200"><circle cx="110" cy="105" r="80" fill="none" stroke="#333" stroke-width="2"/><path d="M50 158 L110 25 L170 158" fill="none" stroke="#e2231a" stroke-width="2"/><path d="M50 158 L110 105 L170 158" fill="none" stroke="#2350c8" stroke-width="2"/><circle cx="110" cy="105" r="3"/><g font-size="13"><text x="104" y="18">P</text><text x="36" y="172">A</text><text x="174" y="172">B</text><text x="100" y="98">O</text><text x="120" y="50" fill="#e2231a">원주각 x</text><text x="96" y="140" fill="#2350c8">2x</text></g></svg></div>`,
+      quiz: { q: "중심각이 140°일 때 같은 호에 대한 원주각은?", opts: ["70°", "140°", "280°", "40°"], a: 0, why: "½ × 140° = 70°" } },
+    { tag: "원주각", title: "원주각의 성질",
+      body: `<div class="rule">한 호에 대한 원주각의 크기는 모두 <b>같다</b>.</div>
+             <div class="rule">반원에 대한 원주각은 <b>90°</b>이다. (지름의 원주각)</div>
+             <div class="rule">길이가 같은 호에 대한 원주각의 크기는 같고, 원주각의 크기는 호의 길이에 <b>정비례</b>한다.</div>`,
+      quiz: { q: "AB가 지름일 때 원 위의 점 P에 대해 ∠APB는?", opts: ["45°", "60°", "90°", "180°"], a: 2, why: "반원에 대한 원주각은 90°예요." } },
+    { tag: "네 점", title: "네 점이 한 원 위에 있을 조건",
+      body: `<p>두 점 C, D가 직선 AB에 대해 같은 쪽에 있을 때</p>
+             <p class="big">∠ACB = ∠ADB 이면 네 점 A, B, C, D는 <mark>한 원 위</mark>에 있어요.</p>`,
+      quiz: { q: "∠ACB = ∠ADB = 40° 이면?", opts: ["네 점은 한 원 위에 있다", "AB가 지름이다", "CD ∥ AB", "△ABC ≡ △ABD"], a: 0, why: "같은 쪽에서 본 각이 같으면 네 점은 한 원 위에 있어요." } },
+    { tag: "내접사각형", title: "원에 내접하는 사각형",
+      body: `<div class="rule">한 쌍의 대각의 크기의 합은 <b>180°</b>이다.</div>
+             <div class="rule">한 외각의 크기는 그와 이웃한 내각의 <b>대각</b>의 크기와 같다.</div>`,
+      quiz: { q: "원에 내접하는 사각형 ABCD에서 ∠A = 75°일 때 ∠C는?", opts: ["75°", "105°", "115°", "285°"], a: 1, why: "180° − 75° = 105°" } },
+    { tag: "접선과 현", title: "접선과 현이 이루는 각",
+      body: `<p class="big">원의 접선과 그 접점을 지나는 현이 이루는 각의 크기는 그 각의 내부에 있는 호에 대한 <mark>원주각</mark>의 크기와 같아요.</p>`,
+      quiz: { q: "접선과 현이 이루는 각이 50°일 때 그 호에 대한 원주각은?", opts: ["25°", "50°", "100°", "130°"], a: 1, why: "접선과 현이 이루는 각 = 원주각 → 50°" } }
+  ],
+  summary: [
+    { h: "현의 수직이등분", t: `원의 중심에서 현에 내린 수선은 현을 <b class="k">이등분</b>` },
+    { h: "현의 길이", t: `중심에서 같은 거리의 두 현은 길이가 <b class="k">같다</b>` },
+    { h: "접선", t: `접선 ⊥ 반지름 · 원 밖 한 점에서 그은 두 접선의 길이는 <b class="k">같다</b>` },
+    { h: "원주각", t: `원주각 = 중심각의 <b class="k">½</b> · 한 호의 원주각은 모두 같다 · 반원의 원주각 = <b class="k">90°</b>` },
+    { h: "내접사각형", t: `대각의 합 = <b class="k">180°</b> · 한 외각 = 이웃한 내각의 대각` },
+    { h: "접선과 현", t: `접선과 현이 이루는 각 = 그 호에 대한 <b class="k">원주각</b>` }
+  ],
+  test: [
+    { q: "원의 중심에서 현에 내린 수선의 성질을 쓰세요.", a: "그 현을 이등분한다" },
+    { q: "원의 접선과 반지름의 관계를 쓰세요.", a: "접선은 접점을 지나는 반지름에 수직이다" },
+    { q: "원주각과 중심각의 관계를 쓰세요.", a: "한 호에 대한 원주각의 크기는 중심각의 크기의 ½이다" },
+    { q: "반원에 대한 원주각의 크기는?", a: "90°" },
+    { q: "원에 내접하는 사각형의 성질 두 가지를 쓰세요.", a: "대각의 크기의 합은 180° / 한 외각의 크기는 이웃한 내각의 대각의 크기와 같다" },
+    { q: "접선과 현이 이루는 각의 성질을 쓰세요.", a: "그 각의 내부에 있는 호에 대한 원주각의 크기와 같다" }
+  ]
+},
+{
+  id: "m3stat", grade: "중3-2", no: "8단원", title: "대푯값과 산포도", emoji: "📊", color: "#6366f1",
+  cards: [
+    { tag: "대푯값", title: "대푯값 — 평균",
+      body: `<p><b>대푯값</b>: 자료 전체의 특징을 대표하는 값</p>
+             <p class="big">평균 = <mark>(변량의 총합) ÷ (변량의 개수)</mark></p>
+             <p class="eq">3, 5, 7, 9 → (3+5+7+9) ÷ 4 = 6</p>`,
+      quiz: { q: "2, 4, 6, 8, 10 의 평균은?", opts: ["5", "6", "7", "30"], a: 1, why: "30 ÷ 5 = 6" } },
+    { tag: "대푯값", title: "중앙값",
+      body: `<p class="big">자료를 크기순으로 나열했을 때 <mark>한가운데</mark>에 있는 값</p>
+             <div class="rule">개수가 홀수 → 한가운데 값 · 짝수 → 가운데 <b>두 값의 평균</b></div>
+             <p class="eq">1, 3, 5, 8 → (3 + 5) ÷ 2 = 4</p>`,
+      quiz: { q: "7, 2, 9, 4, 5 의 중앙값은?", opts: ["4", "5", "6", "9"], a: 1, why: "2, 4, 5, 7, 9 → 한가운데 5" } },
+    { tag: "대푯값", title: "최빈값",
+      body: `<p class="big">자료에서 가장 <mark>많이 나타나는</mark> 값</p>
+             <p class="sub">최빈값은 2개 이상일 수도 있고, 숫자가 아닌 자료(좋아하는 색 등)에도 쓸 수 있어요.</p>
+             <p class="eq">2, 3, 3, 5, 5, 5, 7 → 최빈값 5</p>`,
+      quiz: { q: "가장 많이 팔린 신발 치수를 알려면 어떤 대푯값이 알맞을까요?", opts: ["평균", "중앙값", "최빈값", "분산"], a: 2, why: "가장 많이 나타나는 값 → 최빈값" } },
+    { tag: "대푯값", title: "어떤 대푯값을 쓸까?",
+      body: `<div class="rule">극단적인 값(아주 크거나 작은 값)이 있으면 → <b>중앙값</b>이 더 적절</div>
+             <p class="eq">1, 2, 3, 4, 100 → 평균 22, 중앙값 3</p>`,
+      quiz: { q: "자료에 매우 큰 값이 하나 있을 때 대푯값으로 적절한 것은?", opts: ["평균", "중앙값", "최댓값", "합계"], a: 1, why: "중앙값은 극단적인 값의 영향을 덜 받아요." } },
+    { tag: "산포도", title: "편차",
+      body: `<p><b>산포도</b>: 자료가 흩어진 정도를 나타내는 값</p>
+             <p class="big">편차 = <mark>(변량) − (평균)</mark></p>
+             <div class="rule">편차의 총합은 항상 <b>0</b></div>`,
+      widget: ["table", { head: ["변량", "4", "6", "8", "10", "12"], rows: [["편차 (평균 8)", "−4", "−2", "0", "2", "4"]] }],
+      quiz: { q: "평균이 70점일 때 64점의 편차는?", opts: ["6", "−6", "64", "134"], a: 1, why: "64 − 70 = −6" } },
+    { tag: "산포도", title: "분산과 표준편차",
+      body: `<p class="big">분산 = <mark>(편차)²의 평균</mark></p>
+             <p class="big">표준편차 = <mark>√(분산)</mark></p>
+             <p class="eq">위 표: 분산 = (16+4+0+4+16) ÷ 5 = 8, 표준편차 = 2√2</p>`,
+      quiz: { q: "분산이 9일 때 표준편차는?", opts: ["3", "9", "81", "4.5"], a: 0, why: "√9 = 3" } },
+    { tag: "해석", title: "표준편차의 의미",
+      body: `<div class="rule">표준편차가 <b>작을수록</b> 자료가 평균 가까이 모여 있다 → 고르다</div>
+             <div class="rule">표준편차가 <b>클수록</b> 자료가 넓게 흩어져 있다</div>`,
+      quiz: { q: "A반 표준편차 5점, B반 표준편차 8점일 때 성적이 더 고른 반은?", opts: ["A반", "B반", "같다", "알 수 없다"], a: 0, why: "표준편차가 작은 A반이 더 고르게 분포해요." } },
+    { tag: "계산 순서", title: "표준편차 구하는 순서",
+      body: `<div class="rule">① <b>평균</b> 구하기 → ② 각 <b>편차</b> 구하기 → ③ 편차를 <b>제곱</b>해서 평균 내기(분산) → ④ <b>√</b> 씌우기(표준편차)</div>`,
+      quiz: { q: "1, 3, 5 의 분산은?", opts: ["2", "8/3", "4", "√2"], a: 1, why: "평균 3, 편차 −2, 0, 2 → (4+0+4)/3 = 8/3" } }
+  ],
+  summary: [
+    { h: "평균", t: `(변량의 총합) ÷ <b class="k">(변량의 개수)</b>` },
+    { h: "중앙값", t: `크기순 한가운데 값 · 짝수 개면 가운데 <b class="k">두 값의 평균</b>` },
+    { h: "최빈값", t: `가장 <b class="k">많이</b> 나타나는 값` },
+    { h: "편차", t: `(변량) − (평균) · 총합은 항상 <b class="k">0</b>` },
+    { h: "분산 · 표준편차", t: `분산 = <b class="k">(편차)²의 평균</b> · 표준편차 = <b class="k">√분산</b>` },
+    { h: "해석", t: `표준편차가 작을수록 자료가 <b class="k">평균 가까이</b> 모여 있다` }
+  ],
+  test: [
+    { q: "대푯값 세 가지를 쓰세요.", a: "평균, 중앙값, 최빈값" },
+    { q: "자료 개수가 짝수일 때 중앙값은?", a: "가운데 있는 두 값의 평균" },
+    { q: "편차의 뜻과 편차의 총합을 쓰세요.", a: "(변량) − (평균), 편차의 총합은 0" },
+    { q: "분산과 표준편차의 뜻을 쓰세요.", a: "분산: 편차의 제곱의 평균 / 표준편차: 분산의 음이 아닌 제곱근" },
+    { q: "2, 4, 6, 8 의 분산과 표준편차를 구하세요.", a: "분산 5, 표준편차 √5" },
+    { q: "표준편차가 작다는 것은 무엇을 뜻하나요?", a: "자료가 평균 가까이에 모여 있다 (고르다)" }
+  ]
+},
+{
+  id: "m3corr", grade: "중3-2", no: "9단원", title: "상관관계", emoji: "🔗", color: "#22c55e",
+  cards: [
+    { tag: "산점도", title: "산점도",
+      body: `<p class="big">두 변량 x, y의 순서쌍 (x, y)를 좌표평면에 점으로 나타낸 그래프를 <mark>산점도</mark>라고 해요.</p>
+             <div class="fig"><svg viewBox="0 0 260 180"><path d="M30 160 H250 M30 160 V10" stroke="#56607a" stroke-width="1.5"/><text x="246" y="176" font-size="11" text-anchor="end" fill="#56607a">키</text><text x="34" y="14" font-size="11" fill="#56607a">몸무게</text><g fill="var(--c)">${[[50,140],[70,128],[85,120],[95,118],[110,104],[125,100],[140,86],[150,90],[165,72],[180,66],[195,58],[215,44],[230,40],[120,112],[170,80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g></svg></div>`,
+      quiz: { q: "산점도는 무엇을 점으로 나타낸 것인가요?", opts: ["한 변량의 도수", "두 변량의 순서쌍", "평균과 분산", "계급과 도수"], a: 1, why: "두 변량 (x, y)의 순서쌍을 점으로 나타내요." } },
+    { tag: "상관관계", title: "상관관계란?",
+      body: `<p class="big">두 변량 중 한쪽 값이 커질 때 다른 쪽 값이 커지거나 작아지는 경향이 있으면 두 변량 사이에 <mark>상관관계</mark>가 있다고 해요.</p>`,
+      quiz: { q: "상관관계가 있다고 보기 어려운 것은?", opts: ["키와 몸무게", "공부 시간과 성적", "기온과 아이스크림 판매량", "발 크기와 수학 성적"], a: 3, why: "발 크기와 수학 성적은 서로 관련된 경향이 없어요." } },
+    { tag: "양의 상관", title: "양의 상관관계",
+      body: `<p class="big">x가 커질 때 y도 <mark>커지는</mark> 경향 → <mark>양의 상관관계</mark></p>
+             <p class="sub">산점도의 점들이 오른쪽 위로 향하는 모양 (예: 키와 몸무게)</p>`,
+      quiz: { q: "양의 상관관계인 것은?", opts: ["산의 높이와 기온", "운동 시간과 소모 열량", "자동차 속력과 걸리는 시간", "나이와 시력"], a: 1, why: "운동을 오래 할수록 소모 열량이 커지는 경향이 있어요." } },
+    { tag: "음의 상관", title: "음의 상관관계",
+      body: `<p class="big">x가 커질 때 y는 <mark>작아지는</mark> 경향 → <mark>음의 상관관계</mark></p>
+             <p class="sub">산점도의 점들이 오른쪽 아래로 향하는 모양 (예: 산의 높이와 기온)</p>
+             <div class="fig"><svg viewBox="0 0 260 160"><path d="M30 145 H250 M30 145 V10" stroke="#56607a" stroke-width="1.5"/><g fill="var(--c)">${[[50,30],[70,40],[85,52],[100,50],[115,68],[130,72],[145,86],[160,90],[175,104],[195,110],[215,124],[230,128]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g></svg></div>`,
+      quiz: { q: "음의 상관관계인 것은?", opts: ["키와 몸무게", "공부 시간과 성적", "게임 시간과 수면 시간", "가족 수와 생활비"], a: 2, why: "게임 시간이 늘면 수면 시간이 줄어드는 경향이 있어요." } },
+    { tag: "상관 없음", title: "상관관계가 없다",
+      body: `<p class="big">x가 커질 때 y가 커지는지 작아지는지 분명하지 않으면 <mark>상관관계가 없다</mark>고 해요.</p>
+             <div class="fig"><svg viewBox="0 0 260 160"><path d="M30 145 H250 M30 145 V10" stroke="#56607a" stroke-width="1.5"/><g fill="var(--c)">${[[50,60],[70,120],[85,40],[100,95],[115,30],[130,128],[145,70],[160,110],[175,45],[195,90],[215,60],[230,120],[120,80],[200,30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g></svg></div>`,
+      quiz: { q: "점들이 고르게 흩어져 있는 산점도는?", opts: ["양의 상관관계", "음의 상관관계", "상관관계가 없다", "강한 양의 상관관계"], a: 2, why: "일정한 경향이 없으면 상관관계가 없어요." } },
+    { tag: "강약", title: "상관관계의 강약",
+      body: `<div class="rule">점들이 한 직선 <b>가까이</b> 모여 있을수록 → <b>강한</b> 상관관계</div>
+             <div class="rule">점들이 <b>넓게</b> 흩어져 있을수록 → <b>약한</b> 상관관계</div>`,
+      quiz: { q: "점들이 오른쪽 위로 향하는 직선 주변에 아주 가깝게 모여 있으면?", opts: ["약한 양의 상관관계", "강한 양의 상관관계", "강한 음의 상관관계", "상관관계 없음"], a: 1, why: "오른쪽 위 + 직선 가까이 → 강한 양의 상관관계" } },
+    { tag: "해석", title: "산점도 해석하기",
+      body: `<p>기준선(예: y = x)을 그어 위아래의 점을 세면 비교 문제를 쉽게 풀 수 있어요.</p>
+             <div class="rule">1차 점수(x)보다 2차 점수(y)가 높은 학생 → 직선 y = x <b>위쪽</b>의 점</div>`,
+      quiz: { q: "x: 1차 점수, y: 2차 점수일 때 두 점수가 같은 학생의 점은 어디에 있나요?", opts: ["직선 y = x 위쪽", "직선 y = x 위", "직선 y = x 아래쪽", "x축 위"], a: 1, why: "x = y 이므로 직선 y = x 위에 있어요." } },
+    { tag: "주의", title: "상관관계 ≠ 원인과 결과",
+      body: `<p class="big">상관관계가 있어도 한쪽이 다른 쪽의 <mark>원인</mark>이라고 단정할 수는 없어요.</p>
+             <p class="sub">예) 아이스크림 판매량과 물놀이 사고는 양의 상관관계지만, 둘 다 '기온'의 영향을 받은 거예요.</p>`,
+      quiz: { q: "옳은 것은?", opts: ["상관관계가 있으면 항상 원인과 결과이다", "상관관계는 경향을 나타낸다", "산점도로는 상관관계를 알 수 없다", "음의 상관관계는 관계가 없다는 뜻이다"], a: 1, why: "상관관계는 두 변량이 함께 변하는 경향을 보여 줘요." } }
+  ],
+  summary: [
+    { h: "산점도", t: `두 변량의 <b class="k">순서쌍</b>을 좌표평면에 점으로 나타낸 그래프` },
+    { h: "양의 상관관계", t: `x가 커지면 y도 <b class="k">커지는</b> 경향 (오른쪽 위)` },
+    { h: "음의 상관관계", t: `x가 커지면 y는 <b class="k">작아지는</b> 경향 (오른쪽 아래)` },
+    { h: "상관관계가 없다", t: `증가·감소 경향이 <b class="k">분명하지 않다</b>` },
+    { h: "강약", t: `점들이 한 직선 가까이 모일수록 <b class="k">강한</b> 상관관계` }
+  ],
+  test: [
+    { q: "산점도의 뜻을 쓰세요.", a: "두 변량의 순서쌍을 좌표평면 위에 점으로 나타낸 그래프" },
+    { q: "상관관계의 뜻을 쓰세요.", a: "한 변량의 값이 커짐에 따라 다른 변량의 값이 커지거나 작아지는 경향이 있는 관계" },
+    { q: "양의 상관관계의 뜻을 쓰세요.", a: "x의 값이 커짐에 따라 y의 값도 대체로 커지는 관계" },
+    { q: "음의 상관관계의 예를 하나 쓰세요.", a: "산의 높이와 기온 (등)" },
+    { q: "강한 상관관계의 산점도는 어떤 모양인가요?", a: "점들이 한 직선에 가까이 모여 있다" }
+  ]
+}
+);
+
+</script>
+<script>
+(() => {
+const $app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("mwm_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("mwm_" + k, JSON.stringify(v)); } catch {} }
+};
+const GRADES = ["중1", "중2", "중3"];
+let state = { grade: store.get("grade", "중1"), unit: null, tab: "sum", card: 0 };
+
+/* ---------- routing ---------- */
+function go(unitId, tab = "sum") {
+  state.unit = unitId ? UNITS.find(u => u.id === unitId) : null;
+  state.tab = tab; state.card = 0;
+  if (state.unit) { state.card = store.get("card_" + unitId, 0); state.grade = state.unit.grade.slice(0, 2); }
+  try { history.replaceState(null, "", unitId ? "#" + unitId : location.pathname); } catch {}
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (UNITS.some(u => u.id === id) && (!state.unit || state.unit.id !== id)) go(id); });
+
+function render() {
+  if (!state.unit) return renderHome();
+  const u = state.unit;
+  document.documentElement.style.setProperty("--c", u.color);
+  $app.innerHTML = `
+    <header class="top"><button class="back" id="home">← 단원</button>
+      <div class="logo">수학날개 개념노트<small>${u.grade} ${u.no}</small></div></header>
+    <div class="uhead"><div class="g">${u.grade} · ${u.no}</div><h1>${u.emoji} ${u.title}</h1></div>
+    <div class="tabs">
+      <button data-t="sum" class="${state.tab === "sum" ? "on" : ""}">① 핵심 정리<span>네모칸 정리</span></button>
+      <button data-t="learn" class="${state.tab === "learn" ? "on" : ""}">② 개념 배우기<span>기본 개념</span></button>
+      <button data-t="test" class="${state.tab === "test" ? "on" : ""}">③ 백지 테스트<span>스스로 점검</span></button>
+    </div>
+    <div id="body"></div>`;
+  document.getElementById("home").onclick = () => go(null);
+  $app.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.t; render(); });
+  const body = document.getElementById("body");
+  if (state.tab === "learn") renderLearn(body, u);
+  else if (state.tab === "sum") renderSummary(body, u);
+  else renderTest(body, u);
+}
+
+function renderHome() {
+  const list = UNITS.filter(u => u.grade.startsWith(state.grade));
+  $app.innerHTML = `
+    <header class="top"><div class="logo">수학날개 개념노트 <span class="mid">중등</span><small>핵심 정리 → 개념 배우기 → 백지 테스트</small></div></header>
+    <div class="gtabs">${GRADES.map(g => `<button data-g="${g}" class="${g === state.grade ? "on" : ""}">${g}<span>${UNITS.filter(u => u.grade.startsWith(g)).length}단원</span></button>`).join("")}</div>
+    <div class="units">${list.length ? list.map(u => {
+      const done = store.get("card_" + u.id, 0);
+      return `<button class="unit" style="--c:${u.color}" data-u="${u.id}">
+        <div class="em">${u.emoji}</div><div><div class="g">${u.grade} · ${u.no}</div><h2>${u.title}</h2></div>
+        <div class="p">개념 ${u.cards.length}개<br>${done > 0 ? `${Math.min(done + 1, u.cards.length)}번째까지 공부` : "시작 전"}</div></button>`;
+    }).join("") : `<div class="howto" style="text-align:center">준비 중이에요 🛠</div>`}</div>
+    <div class="howto">
+      <b>① 핵심 정리</b> — 꼭 외울 내용만 네모칸에 모았어요. '가리고 외우기'로 스스로 점검해요.<br>
+      <b>② 개념 배우기</b> — 개념을 차례대로 보고, 그래프를 직접 움직여 보고, 확인 문제를 풀어요.<br>
+      <b>③ 백지 테스트</b> — 개념을 종이에 외워 쓰고 정답과 비교해요. 테스트지를 바로 인쇄할 수 있어요.
+    </div>`;
+  $app.querySelectorAll(".gtabs button").forEach(b => b.onclick = () => { state.grade = b.dataset.g; store.set("grade", state.grade); renderHome(); });
+  $app.querySelectorAll(".unit").forEach(b => b.onclick = () => go(b.dataset.u));
+}
+
+/* ---------- ② 개념 배우기 ---------- */
+function renderLearn(body, u) {
+  const i = Math.max(0, Math.min(state.card, u.cards.length - 1));
+  const c = u.cards[i];
+  body.innerHTML = `
+    <div class="dots">${u.cards.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="card">
+      <span class="tag">${i + 1} / ${u.cards.length} · ${c.tag}</span>
+      <h2>${c.title}</h2>
+      ${c.body}
+      ${c.widget ? `<div class="widget" id="w"></div>` : ""}
+      ${c.quiz ? `<div class="quiz" id="q"></div>` : ""}
+    </div>
+    <div class="nav">
+      <button id="prev" ${i === 0 ? "disabled" : ""}>← 이전</button>
+      <button id="next" class="pri">${i === u.cards.length - 1 ? "백지 테스트로 →" : "다음 →"}</button>
+    </div>`;
+  if (c.widget) WIDGETS[c.widget[0]](document.getElementById("w"), c.widget[1]);
+  if (c.quiz) renderQuiz(document.getElementById("q"), c.quiz);
+  const move = k => { state.card = k; store.set("card_" + u.id, k); render(); window.scrollTo(0, 0); };
+  document.getElementById("prev").onclick = () => move(i - 1);
+  document.getElementById("next").onclick = () => {
+    if (i === u.cards.length - 1) { state.tab = "test"; render(); window.scrollTo(0, 0); return; }
+    move(i + 1);
+  };
+}
+
+function renderQuiz(el, q) {
+  el.innerHTML = `<div class="qh">${q.q}</div>
+    <div class="opts">${q.opts.map((o, k) => `<button data-k="${k}">${o}</button>`).join("")}</div>
+    <div class="why"></div>`;
+  const why = el.querySelector(".why");
+  const bs = el.querySelectorAll(".opts button");
+  bs.forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, ok = k === q.a;
+    bs.forEach(x => x.classList.remove("ok", "no"));
+    b.classList.add(ok ? "ok" : "no");
+    if (ok) bs[q.a].classList.add("ok");
+    why.className = "why show " + (ok ? "ok" : "no");
+    why.innerHTML = (ok ? "⭕ 정답! " : "❌ 다시 생각해 봐요. ") + q.why;
+  });
+}
+
+/* ---------- 그림 · 그래프 위젯 ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const fmt = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? "−" : "") + Math.abs(r); };
+function grid(R, S) { // R: 범위, S: 칸 크기(px). 원점 = 중심
+  const W = 2 * R * S, o = R * S; let g = "";
+  for (let k = -R; k <= R; k++) {
+    const p = o + k * S;
+    g += `<line x1="${p}" y1="0" x2="${p}" y2="${W}" stroke="#e8ecf4"/><line x1="0" y1="${p}" x2="${W}" y2="${p}" stroke="#e8ecf4"/>`;
+    if (k && k % (R > 6 ? 2 : 1) === 0) g += `<text x="${p}" y="${o + 14}" font-size="10" text-anchor="middle" fill="#8a93aa">${k}</text><text x="${o - 5}" y="${o - k * S + 3.5}" font-size="10" text-anchor="end" fill="#8a93aa">${k}</text>`;
+  }
+  g += `<line x1="0" y1="${o}" x2="${W}" y2="${o}" stroke="#56607a" stroke-width="1.4"/><line x1="${o}" y1="0" x2="${o}" y2="${W}" stroke="#56607a" stroke-width="1.4"/>
+        <text x="${W - 4}" y="${o - 6}" font-size="12" text-anchor="end" fill="#56607a">x</text><text x="${o + 7}" y="12" font-size="12" fill="#56607a">y</text><text x="${o - 4}" y="${o + 13}" font-size="10" text-anchor="end" fill="#8a93aa">O</text>`;
+  return { W, o, g };
+}
+const WIDGETS = {
+  svg(el, s) { el.innerHTML = `<div class="fig">${s}</div>`; },
+  table(el, t) { el.innerHTML = tableHTML(t); },
+  numline(el, d) {
+    const min = d.min, max = d.max, W = 340, pad = 22, X = v => pad + (v - min) / (max - min) * (W - 2 * pad);
+    let s = `<line x1="8" y1="40" x2="${W - 8}" y2="40" stroke="#56607a" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#al)"/>`;
+    for (let k = Math.ceil(min); k <= max; k++) s += `<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="45" stroke="#56607a"/><text x="${X(k)}" y="60" font-size="12" text-anchor="middle" fill="#56607a">${k < 0 ? "−" + (-k) : k}</text>`;
+    (d.pts || []).forEach(([v, lab, col]) => { s += `<circle cx="${X(v)}" cy="40" r="5" fill="${col || "var(--c)"}"/><text x="${X(v)}" y="25" font-size="13" text-anchor="middle" font-weight="700" fill="${col || "var(--c)"}">${lab}</text>`; });
+    (d.arcs || []).forEach(([a, b, lab]) => { const xa = X(a), xb = X(b), h = 22; s += `<path d="M${xa} 34 Q${(xa + xb) / 2} ${34 - h} ${xb} 34" fill="none" stroke="#e2231a" stroke-width="1.5"/><text x="${(xa + xb) / 2}" y="${20 - h / 2 + 4}" font-size="11.5" text-anchor="middle" fill="#e2231a">${lab}</text>`; });
+    (d.rays || []).forEach(([v, dir, closed]) => { const x = X(v), x2 = dir > 0 ? W - 14 : 14; s += `<line x1="${x}" y1="40" x2="${x2}" y2="40" stroke="var(--c)" stroke-width="4" opacity=".55"/><circle cx="${x}" cy="40" r="5.5" fill="${closed ? "var(--c)" : "#fff"}" stroke="var(--c)" stroke-width="2"/>`; });
+    el.innerHTML = `${d.title ? `<div class="wtitle">${d.title}</div>` : ""}<div class="fig"><svg viewBox="0 0 ${W} 70"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#56607a"/></marker><marker id="al" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto"><path d="M8 0 L0 4 L8 8" fill="#56607a"/></marker></defs>${s}</svg></div>`;
+  },
+  coord(el, d) {
+    const R = d.r || 5, S = Math.floor(300 / (2 * R)), { W, o, g } = grid(R, S);
+    let s = g;
+    (d.pts || []).forEach(([x, y, lab]) => { s += `<circle cx="${o + x * S}" cy="${o - y * S}" r="5" fill="var(--c)"/><text x="${o + x * S + 7}" y="${o - y * S - 6}" font-size="13" font-weight="700" fill="var(--c)">${lab}</text>`; });
+    (d.quad || []).forEach(([x, y, lab]) => { s += `<text x="${o + x * S}" y="${o - y * S}" font-size="13" text-anchor="middle" fill="#8a93aa" font-family="Jua">${lab}</text>`; });
+    el.innerHTML = `${d.title ? `<div class="wtitle">${d.title}</div>` : ""}<div class="fig"><svg viewBox="-2 -2 ${W + 4} ${W + 4}">${s}</svg></div>`;
+  },
+  plot(el, d) {
+    // kind: prop(y=ax) inv(y=a/x) lin(y=ax+b) quad(y=a(x-p)^2+q)
+    const R = d.r || 6, S = Math.floor(300 / (2 * R)), { W, o, g } = grid(R, S);
+    const P = { a: d.a ?? 1, b: d.b ?? 0, p: d.p ?? 0, q: d.q ?? 0 };
+    const spec = { prop: ["a"], inv: ["a"], lin: ["a", "b"], quad: ["a", "p", "q"], quad0: ["a"] }[d.kind];
+    const rng = { a: d.kind === "inv" ? [-8, 8, 1] : d.kind.startsWith("quad") ? [-3, 3, 0.5] : [-3, 3, 0.5], b: [-4, 4, 1], p: [-4, 4, 1], q: [-4, 4, 1] };
+    const f = x => d.kind === "prop" ? P.a * x : d.kind === "inv" ? P.a / x : d.kind === "lin" ? P.a * x + P.b : P.a * (x - P.p) ** 2 + P.q;
+    const eq = () => {
+      const a = P.a, sa = a === 1 ? "" : a === -1 ? "−" : fmt(a);
+      if (d.kind === "prop") return `y = ${sa}x`;
+      if (d.kind === "inv") return `y = ${fmt(a)}/x`;
+      if (d.kind === "lin") return `y = ${sa}x ${P.b < 0 ? "− " + -P.b : P.b > 0 ? "+ " + P.b : ""}`;
+      if (d.kind === "quad0") return `y = ${sa}x²`;
+      const xp = P.p === 0 ? "x²" : `(x ${P.p > 0 ? "− " + P.p : "+ " + -P.p})²`;
+      return `y = ${sa}${xp} ${P.q < 0 ? "− " + -P.q : P.q > 0 ? "+ " + P.q : ""}`;
+    };
+    const ghost = d.ghost ? (() => { const s0 = { ...P }; return s0; })() : null;
+    function path(fn) {
+      let dstr = "", pen = false;
+      for (let px = 0; px <= W; px += 1.5) {
+        const x = (px - o) / S, y = fn(x);
+        if (!isFinite(y) || Math.abs(y) > R * 3 || (d.kind === "inv" && Math.abs(x) < 0.05)) { pen = false; continue; }
+        const py = o - y * S; dstr += (pen ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1); pen = true;
+      }
+      return dstr;
+    }
+    el.innerHTML = `<div class="wtitle">${d.title || "슬라이더를 움직여 그래프의 변화를 살펴봐요"}</div>
+      <div class="eqshow" id="eq"></div>
+      <div class="fig"><svg viewBox="-2 -2 ${W + 4} ${W + 4}"><clipPath id="cl"><rect x="0" y="0" width="${W}" height="${W}"/></clipPath>${g}
+        <g clip-path="url(#cl)">${ghost ? `<path d="${path(x => d.kind === "quad" || d.kind === "quad0" ? ghost.a * x * x : d.kind === "lin" ? ghost.a * x : ghost.a / x)}" fill="none" stroke="#b8c0d4" stroke-width="2" stroke-dasharray="5 4"/>` : ""}
+        <path id="cv" fill="none" stroke="var(--c)" stroke-width="3"/></g><g id="mk"></g></svg></div>
+      ${spec.map(k => `<div class="slider"><b>${k}</b><input type="range" min="${rng[k][0]}" max="${rng[k][1]}" step="${rng[k][2]}" value="${P[k]}" data-k="${k}"><span id="v_${k}"></span></div>`).join("")}
+      <div class="pairs" id="info"></div>`;
+    const upd = () => {
+      if (d.kind === "inv" && P.a === 0) P.a = 1;
+      el.querySelector("#cv").setAttribute("d", path(f));
+      el.querySelector("#eq").textContent = eq();
+      spec.forEach(k => el.querySelector("#v_" + k).textContent = fmt(P[k]));
+      let mk = "", info = "";
+      if (d.kind === "lin") {
+        mk += `<circle cx="${o}" cy="${o - P.b * S}" r="5" fill="#e2231a"/>`;
+        if (P.a) mk += `<circle cx="${o - P.b / P.a * S}" cy="${o}" r="5" fill="#2350c8"/>`;
+        info = `기울기 <b>${fmt(P.a)}</b> · <span style="color:#e2231a">y절편 ${fmt(P.b)}</span>${P.a ? ` · <span style="color:#2350c8">x절편 ${fmt(-P.b / P.a)}</span>` : ""}`;
+      } else if (d.kind === "quad" || d.kind === "quad0") {
+        mk += `<circle cx="${o + P.p * S}" cy="${o - P.q * S}" r="5" fill="#e2231a"/>`;
+        info = P.a === 0 ? "a = 0 이면 이차함수가 아니에요!" : `<span style="color:#e2231a">꼭짓점 (${fmt(P.p)}, ${fmt(P.q)})</span> · 축 x = ${fmt(P.p)} · ${P.a > 0 ? "아래로 볼록 ∪" : "위로 볼록 ∩"}`;
+      } else if (d.kind === "prop") {
+        info = P.a > 0 ? "a > 0 → 오른쪽 위로 향하는 직선 (제1·3사분면)" : P.a < 0 ? "a < 0 → 오른쪽 아래로 향하는 직선 (제2·4사분면)" : "a = 0 이면 정비례가 아니에요!";
+      } else if (d.kind === "inv") {
+        info = P.a > 0 ? "a > 0 → 제1·3사분면을 지나는 곡선" : "a < 0 → 제2·4사분면을 지나는 곡선";
+      }
+      el.querySelector("#mk").innerHTML = mk; el.querySelector("#info").innerHTML = info;
+    };
+    el.querySelectorAll("input").forEach(inp => inp.oninput = () => { P[inp.dataset.k] = +inp.value; upd(); });
+    upd();
+  }
+};
+function tableHTML(t) {
+  return `<table class="tbl">${t.head ? `<tr>${t.head.map(h => `<th>${h}</th>`).join("")}</tr>` : ""}${t.rows.map(r => `<tr>${r.map((c, k) => k === 0 && t.rowhead ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+
+/* ---------- ① 핵심 정리 ---------- */
+function renderSummary(body, u) {
+  const hide = store.get("hide", false);
+  body.innerHTML = `
+    <div class="sumtools"><p>꼭 외워야 할 낱말은 <b>굵게</b> 표시했어요.</p>
+      <button class="toggle ${hide ? "on" : ""}" id="hd">${hide ? "🙈 가리는 중" : "🙈 가리고 외우기"}</button></div>
+    <div class="boxes ${hide ? "hide" : ""}" id="bx">${u.summary.map(s => `<div class="box"><h3>${s.h}</h3><div class="t">${s.t}</div></div>`).join("")}</div>
+    ${hide ? `<p style="font-size:13.5px;color:var(--muted);text-align:center">노란 칸을 누르면 답이 보여요</p>` : ""}
+    <div class="nav"><button id="tt">백지 테스트</button><button class="pri" id="tl">개념 배우기 →</button></div>`;
+  document.getElementById("hd").onclick = () => { store.set("hide", !hide); render(); };
+  body.querySelectorAll("b.k").forEach(k => k.onclick = () => k.classList.toggle("shown"));
+  document.getElementById("tl").onclick = () => { state.tab = "learn"; render(); window.scrollTo(0, 0); };
+  document.getElementById("tt").onclick = () => { state.tab = "test"; render(); window.scrollTo(0, 0); };
+}
+
+/* ---------- ③ 백지 테스트 ---------- */
+function renderTest(body, u) {
+  body.innerHTML = `
+    <div class="panel">
+      <h3>📝 백지 테스트 문제 (${u.test.length}문항)</h3>
+      <ol class="steps">
+        <li>공책이나 백지 테스트지에 <b>문제 번호</b>와 답을 외워서 써요.</li>
+        <li>다 쓴 다음 '정답 보기'를 눌러 빨간 글씨와 비교해요.</li>
+        <li>틀리거나 빠진 낱말은 <span style="color:var(--red)">빨간 펜</span>으로 고쳐 쓰고, 선생님께 보여 드려요.</li>
+      </ol>
+      <button class="ghost" id="pr">🖨 백지 테스트지 인쇄하기</button>
+      <ol class="qlist" id="ql">${u.test.map(t => `<li>${t.q}<div class="ans">${t.a}</div></li>`).join("")}</ol>
+      <button class="bigbtn" id="sa" style="background:var(--c);box-shadow:none">정답 보기</button>
+    </div>`;
+  const ql = document.getElementById("ql");
+  document.getElementById("sa").onclick = e => { ql.classList.toggle("showans"); e.target.textContent = ql.classList.contains("showans") ? "정답 가리기" : "정답 보기"; if (ql.classList.contains("showans")) ql.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  document.getElementById("pr").onclick = () => printSheet(u);
+}
+function printSheet(u) {
+  let ps = document.getElementById("printsheet");
+  if (!ps) { ps = document.createElement("div"); ps.id = "printsheet"; document.body.appendChild(ps); }
+  ps.innerHTML = `<div class="ph"><div><b>쟈스민수학교실</b> · 수학날개 개념노트</div><div>${u.grade} ${u.no} <b>${u.title}</b> 백지 테스트</div></div>
+    <div class="pinfo">이름: ______________ &nbsp; 날짜: ______ 월 ______ 일 &nbsp; 점수: ______ / ${u.test.length}</div>
+    <ol>${u.test.map(t => `<li><div>${t.q}</div><div class="pline"></div><div class="pline"></div></li>`).join("")}</ol>
+    <div class="pkey"><b>정답</b> ${u.test.map((t, k) => `${k + 1}) ${t.a}`).join(" &nbsp; ")}</div>`;
+  ps.insertAdjacentHTML("afterbegin", `<div class="pbar"><button id="pgo">🖨 인쇄하기</button><button id="pcl">닫기</button></div>`);
+  ps.classList.add("show"); window.scrollTo(0, 0);
+  ps.querySelector("#pcl").onclick = () => ps.classList.remove("show");
+  ps.querySelector("#pgo").onclick = () => { try { window.print(); } catch {} toast("인쇄 창이 안 열리면 브라우저 메뉴의 '인쇄'를 써 주세요."); };
+}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+window.__MW = { WIDGETS, tableHTML };
+
+/* ---------- start ---------- */
+const h0 = location.hash.slice(1);
+if (UNITS.some(u => u.id === h0)) go(h0); else render();
+})();
+
+</script>
+</body>
+</html>
